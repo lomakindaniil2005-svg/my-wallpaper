@@ -1,0 +1,42 @@
+name: Update and publish personal wallpaper
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  schedule:
+    # 02:30 UTC = 05:30 МСК: с запасом до запуска команды на iPhone (07:00)
+    - cron: "30 2 * * *"
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+  actions: write
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
+      - run: pip install -r requirements.txt
+      - run: python generate.py
+        env:
+          TIME_ZONE: "Europe/Moscow"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Keep schedule alive (GitHub выключает cron через 60 дней без активности)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update-wallpaper.yml/enable" || true
