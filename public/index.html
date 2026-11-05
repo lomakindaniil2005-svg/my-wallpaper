@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#141416">
+<title>Мои обои — прогресс года</title>
+<style>
+:root{color-scheme:dark;--bg:#141416;--panel:#202023;--muted:#929297;--orange:#f5803b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f4f5;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:720px;margin:auto;padding:28px 18px 48px}
+h1{font-size:25px;margin:8px 0 6px}p{color:var(--muted);line-height:1.5;margin:6px 0 22px}
+.preview{display:flex;justify-content:center;background:#0d0d0f;border-radius:24px;padding:18px}
+.preview img{display:block;width:min(100%,330px);height:auto;border-radius:8px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+a{display:inline-block;text-decoration:none;color:#111;background:#f4f4f5;padding:13px 17px;border-radius:13px;font-weight:650}
+a.secondary{background:var(--panel);color:#f4f4f5;border:1px solid #38383d}
+.card{background:var(--panel);border:1px solid #333338;border-radius:18px;padding:17px;margin-top:18px}
+code{color:#f5a06c;overflow-wrap:anywhere}
+.small{font-size:13px}
+</style>
+</head>
+<body><main>
+<h1>Мои обои — прогресс года</h1>
+<p>Персональные обои для iPhone 17 Pro Max. Изображение обновляется автоматически каждый день в 06:00 по московскому времени.</p>
+<div class="preview"><img id="wall" src="wallpaper.png" alt="Обои с календарём прогресса года"></div>
+<div class="actions">
+<a id="download" href="wallpaper.png" download="wallpaper.png">Скачать обои</a>
+<a class="secondary" href="wallpaper.png" target="_blank">Открыть PNG</a>
+</div>
+<div class="card">
+<strong>Для автоматизации iPhone</strong>
+<p class="small">В действии «Получить содержимое URL» используй прямую ссылку на файл:</p>
+<code id="url"></code>
+<p class="small">Чтобы iPhone не показывал старую копию из кэша, добавь к адресу параметр с текущей датой, например <code>?v=ГГГГММДД</code>.</p>
+</div>
+<div class="card">
+<strong>Настройки</strong>
+<p class="small">Графитовая тема · оранжевый текущий день · 15 столбцов · русский язык · московскому времени · iPhone 17 Pro Max.</p>
+</div>
+</main>
+<script>
+const base = new URL("wallpaper.png", location.href).href;
+const parts = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Europe/Moscow", year: "numeric", month: "2-digit", day: "2-digit"
+}).formatToParts(new Date());
+const part = Object.fromEntries(parts.map(p => [p.type, p.value]));
+const stamp = part.year + part.month + part.day;
+document.getElementById("wall").src = base + "?v=" + stamp;
+document.getElementById("download").href = base + "?v=" + stamp;
+document.getElementById("url").textContent = base + "?v=" + stamp;
+</script>
+</body></html>
