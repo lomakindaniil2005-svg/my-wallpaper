@@ -120,12 +120,12 @@ def main():
     )
 
     # Calendar: one point per day, current day highlighted in champagne gold.
-    cols = 15
-    pitch_x, pitch_y = 62, 43
+    cols = 17
+    pitch_x, pitch_y = 55, 34
     radius = 8
     grid_width = (cols - 1) * pitch_x
     x0 = (WIDTH - grid_width) // 2
-    y0 = 1740
+    y0 = 1730
 
     for day in range(1, total + 1):
         row, col = divmod(day - 1, cols)
@@ -153,12 +153,12 @@ def main():
         "ИЮЛЯ", "АВГУСТА", "СЕНТЯБРЯ", "ОКТЯБРЯ", "НОЯБРЯ", "ДЕКАБРЯ"
     ]
     date_label = f"{now.day:02d} {month_names[now.month - 1]} {year}"
-    centered(draw, 2605, date_label, font(25), MUTED)
+    centered(draw, 2495, date_label, font(25), MUTED)
     if remaining:
         remaining_label = f"{remaining} ДНЕЙ ДО НОВОГО ГОДА"
     else:
         remaining_label = "ПОСЛЕДНИЙ ДЕНЬ ГОДА"
-    centered(draw, 2660, remaining_label, font(29, bold=True), GOLD_BRIGHT)
+    centered(draw, 2550, remaining_label, font(29, bold=True), GOLD_BRIGHT)
 
     out = Path("public/wallpaper.png")
     out.parent.mkdir(parents=True, exist_ok=True)
