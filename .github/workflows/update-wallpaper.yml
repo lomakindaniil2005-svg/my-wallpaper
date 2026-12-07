@@ -4,8 +4,11 @@ on:
   push:
     branches: [main]
   schedule:
-    # 02:30 UTC = 05:30 МСК: с запасом до запуска команды на iPhone (07:00)
-    - cron: "30 2 * * *"
+    # Несколько запусков до iPhone Shortcuts в 06:00 МСК.
+    # GitHub может задерживать cron, поэтому оставляем резервные окна.
+    - cron: "15 0 * * *"  # 03:15 МСК
+    - cron: "15 1 * * *"  # 04:15 МСК
+    - cron: "15 2 * * *"  # 05:15 МСК
 permissions:
   contents: read
   pages: write
@@ -27,16 +30,21 @@ jobs:
           python-version: "3.12"
       - run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
       - run: pip install -r requirements.txt
-      - run: python generate.py
+      - name: Generate wallpaper using Moscow date
+        run: python generate.py
         env:
           TIME_ZONE: "Europe/Moscow"
+      - name: Verify generated wallpaper
+        run: |
+          test -s public/wallpaper.png
+          file public/wallpaper.png
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Keep schedule alive (GitHub выключает cron через 60 дней без активности)
+      - name: Keep schedule enabled
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update-wallpaper.yml/enable" || true
