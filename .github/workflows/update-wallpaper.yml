@@ -27,9 +27,14 @@ jobs:
           python-version: "3.12"
       - run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
       - run: pip install -r requirements.txt
-      - name: Calculate next Moscow calendar date
+      - name: Select wallpaper date
         run: |
-          echo "FAKE_DATE=$(python -c 'from datetime import datetime, timedelta; from zoneinfo import ZoneInfo; print(datetime.now(ZoneInfo("Europe/Moscow")).date() + timedelta(days=1))')" >> "$GITHUB_ENV"
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            DATE_OFFSET=1
+          else
+            DATE_OFFSET=0
+          fi
+          echo "FAKE_DATE=$(python -c "from datetime import datetime, timedelta; from zoneinfo import ZoneInfo; print(datetime.now(ZoneInfo('Europe/Moscow')).date() + timedelta(days=int('$DATE_OFFSET')))")" >> "$GITHUB_ENV"
       - name: Generate wallpaper for midnight
         run: python generate.py
         env:
