@@ -4,11 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # Несколько запусков до iPhone Shortcuts в 06:00 МСК.
-    # GitHub может задерживать cron, поэтому оставляем резервные окна.
-    - cron: "15 0 * * *"  # 03:15 МСК
-    - cron: "15 1 * * *"  # 04:15 МСК
-    - cron: "15 2 * * *"  # 05:15 МСК
+    # 23:50 по Москве (20:50 UTC): заранее готовим обои для следующей даты.
+    - cron: "50 20 * * *"
 permissions:
   contents: read
   pages: write
@@ -30,7 +27,10 @@ jobs:
           python-version: "3.12"
       - run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
       - run: pip install -r requirements.txt
-      - name: Generate wallpaper using Moscow date
+      - name: Calculate next Moscow calendar date
+        run: |
+          echo "FAKE_DATE=$(python -c 'from datetime import datetime, timedelta; from zoneinfo import ZoneInfo; print(datetime.now(ZoneInfo("Europe/Moscow")).date() + timedelta(days=1))')" >> "$GITHUB_ENV"
+      - name: Generate wallpaper for midnight
         run: python generate.py
         env:
           TIME_ZONE: "Europe/Moscow"
