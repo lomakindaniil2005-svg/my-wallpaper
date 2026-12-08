@@ -65,16 +65,35 @@ def procedural_background():
     return Image.alpha_composite(im.convert("RGBA"), glow).convert("RGB")
 
 
+def _fit_background(path):
+    with Image.open(path) as source:
+        source.verify()
+    with Image.open(path) as source:
+        bg = source.convert("RGB")
+    scale = max(WIDTH / bg.width, HEIGHT / bg.height)
+    bg = bg.resize((round(bg.width * scale), round(bg.height * scale)),
+                   Image.Resampling.LANCZOS)
+    left, top = (bg.width - WIDTH) // 2, (bg.height - HEIGHT) // 2
+    return bg.crop((left, top, left + WIDTH, top + HEIGHT))
+
+
 def load_background():
-    path = ROOT / "assets" / "background.webp"
-    if path.exists():
-        bg = Image.open(path).convert("RGB")
-        scale = max(WIDTH / bg.width, HEIGHT / bg.height)
-        bg = bg.resize((round(bg.width * scale), round(bg.height * scale)),
-                       Image.LANCZOS)
-        l, t = (bg.width - WIDTH) // 2, (bg.height - HEIGHT) // 2
-        return bg.crop((l, t, l + WIDTH, t + HEIGHT))
-    print("WARN: assets/background.webp не найден — запасной фон")
+    # Prefer the original high-quality PNG from the project archive.
+    candidates = [
+        ROOT / "assets" / "background.png",
+        ROOT / "assets" / "background.webp",
+    ]
+    for path in candidates:
+        if not path.exists():
+            continue
+        try:
+            bg = _fit_background(path)
+            print(f"OK: фон {path.name}")
+            return bg
+        except Exception as exc:
+            print(f"WARN: фон {path.name} повреждён или не читается ({exc}); пробую следующий")
+
+    print("WARN: корректный assets/background.png или .webp не найден — запасной процедурный фон")
     return procedural_background()
 
 
