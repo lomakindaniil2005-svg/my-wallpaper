@@ -80,10 +80,9 @@ def main():
                         radius=36, outline=(38, 42, 46), width=2)
 
     # Keep the upper area clear for the iOS clock and widgets.
-    text_center(d, 1040, "ORANGE TITANIUM  /  TIME SYSTEM", font(23, True), MUTED)
-    text_center(d, 1095, now.strftime("%d") + " " + MONTHS[now.month - 1] + "  " + str(year),
+    text_center(d, 1065, now.strftime("%d") + " " + MONTHS[now.month - 1],
                 font(43, True), WHITE)
-    text_center(d, 1190, str(year), font(84, True), ORANGE)
+    text_center(d, 1160, str(year), font(84, True), ORANGE)
 
     # Annual progress
     text_center(d, 1320, f"{pct:.1f}%", font(190, True), WHITE)
@@ -161,7 +160,6 @@ def main():
     d.text((WIDTH - 145, 2540), f"ОСТАЛОСЬ {days_left} ДНЕЙ", font=font(17),
            fill=MUTED, anchor="ra")
 
-    text_center(d, 2650, "ОДНА ЗАДАЧА ЗА РАЗ  •  СНАЧАЛА ВАЖНОЕ", font(19, True), MUTED)
 
     out = Path("public/wallpaper.png")
     out.parent.mkdir(parents=True, exist_ok=True)
