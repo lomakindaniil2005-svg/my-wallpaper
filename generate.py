@@ -78,25 +78,24 @@ def main():
 
     # Editorial lock-screen composition: quiet upper space for iOS clock.
     # No frame or branding; only date, annual progress and useful time data.
-    text_center(d, 850, now.strftime("%d") + " " + MONTHS[now.month - 1],
-                font(39, True), (218, 221, 224))
-    text_center(d, 920, str(year), font(68, True), ORANGE)
+    # The iOS lock screen already shows the date, so don't repeat it here.
+    text_center(d, 875, str(year), font(76, True), ORANGE)
 
-    # Annual progress: strong hierarchy, restrained accent.
-    text_center(d, 1075, f"{pct:.1f}%", font(168, True), WHITE)
-    text_center(d, 1255, f"{day_of_year:03d}  /  {total_days} ДНЕЙ",
-                font(23, True), MUTED)
+    # One clear annual metric; remaining days add context without repeating a ratio.
+    text_center(d, 1085, f"{pct:.1f}%", font(190, True), WHITE)
+    text_center(d, 1280, f"{days_left} ДНЕЙ ДО КОНЦА ГОДА",
+                font(27, True), MUTED)
 
-    bx1, bx2, by = 180, WIDTH - 180, 1315
+    bx1, bx2, by = 180, WIDTH - 180, 1340
     d.rounded_rectangle((bx1, by, bx2, by + 5), radius=3, fill=(42, 46, 50))
     fx = bx1 + int((bx2 - bx1) * day_of_year / total_days)
     d.rounded_rectangle((bx1, by, fx, by + 5), radius=3, fill=ORANGE)
     d.ellipse((fx - 7, by - 5, fx + 7, by + 10), fill=ORANGE)
 
     # Year calendar: consistent spacing and a quieter visual rhythm.
-    text_center(d, 1435, "КАЛЕНДАРЬ ГОДА", font(22, True), (198, 202, 206))
-    left, top = 105, 1500
-    cell_w, row_step, gap_x = 350, 142, 30
+    text_center(d, 1460, "КАЛЕНДАРЬ ГОДА", font(27, True), (210, 214, 218))
+    left, top = 105, 1530
+    cell_w, row_step, gap_x = 350, 150, 30
     for m in range(1, 13):
         col = (m - 1) % 3
         row = (m - 1) // 3
@@ -110,25 +109,25 @@ def main():
         else:
             fraction, label_color, fill_color = 0.0, (105, 111, 117), (43, 47, 51)
 
-        d.text((x, y), MONTHS[m - 1], font=font(23, True), fill=label_color)
+        d.text((x, y), MONTHS[m - 1], font=font(28, True), fill=label_color)
         d.text((x + cell_w, y + 1), f"{int(round(fraction * 100)):02d}%",
-               font=font(18), fill=(121, 127, 133), anchor="ra")
-        d.rounded_rectangle((x, y + 45, x + cell_w, y + 51), radius=3, fill=(39, 43, 47))
+               font=font(22), fill=(145, 151, 157), anchor="ra")
+        d.rounded_rectangle((x, y + 52, x + cell_w, y + 60), radius=3, fill=(39, 43, 47))
         if fraction:
             d.rounded_rectangle((x, y + 45,
                                  x + max(7, int(cell_w * fraction)), y + 51),
                                 radius=3, fill=fill_color)
 
     # Minimal utility strip; balanced columns and no heavy card.
-    d.line((105, 2115, WIDTH - 105, 2115), fill=(47, 52, 57), width=2)
-    d.text((110, 2160), "ФОКУС", font=font(17, True), fill=ORANGE)
-    d.text((110, 2200), "50 / 10", font=font(39, True), fill=WHITE)
-    d.text((110, 2250), "МИНУТЫ РАБОТЫ / ОТДЫХА", font=font(14, True), fill=MUTED)
+    d.line((105, 2185, WIDTH - 105, 2185), fill=(47, 52, 57), width=2)
+    d.text((110, 2230), "ФОКУС", font=font(21, True), fill=ORANGE)
+    d.text((110, 2275), "50 / 10", font=font(46, True), fill=WHITE)
+    d.text((110, 2330), "МИНУТЫ РАБОТЫ / ОТДЫХА", font=font(18, True), fill=MUTED)
 
-    d.line((690, 2160, 690, 2280), fill=(47, 52, 57), width=2)
-    d.text((755, 2160), f"НЕДЕЛЯ  {week:02d}", font=font(22, True),
+    d.line((690, 2225, 690, 2370), fill=(47, 52, 57), width=2)
+    d.text((755, 2230), f"НЕДЕЛЯ  {week:02d}", font=font(27, True),
            fill=(218, 221, 224))
-    d.text((755, 2205), f"{days_left} ДНЕЙ ДО КОНЦА ГОДА", font=font(16, True),
+    d.text((755, 2285), "ТЕКУЩАЯ НЕДЕЛЯ", font=font(20, True),
            fill=MUTED)
 
     out = Path("public/wallpaper.png")
