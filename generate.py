@@ -1,7 +1,7 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import os
 import math
 import calendar
@@ -50,91 +50,90 @@ def rounded_panel(draw, box, fill=PANEL, outline=(43, 48, 53), radius=22):
     draw.rounded_rectangle(box, radius=radius, fill=fill, outline=outline, width=2)
 
 
+def bezier(p0, p1, p2, p3, steps=160):
+    points = []
+    for i in range(steps + 1):
+        t = i / steps
+        mt = 1 - t
+        x = mt**3*p0[0] + 3*mt**2*t*p1[0] + 3*mt*t**2*p2[0] + t**3*p3[0]
+        y = mt**3*p0[1] + 3*mt**2*t*p1[1] + 3*mt*t**2*p2[1] + t**3*p3[1]
+        points.append((int(x), int(y)))
+    return points
+
+
 def make_background():
-    im = Image.new("RGB", (WIDTH, HEIGHT))
-    px = im.load()
-    cx, cy = WIDTH * .50, HEIGHT * .58
-    for y in range(HEIGHT):
-        for x in range(WIDTH):
-            dx = (x - cx) / (WIDTH * .88)
-            dy = (y - cy) / (HEIGHT * .82)
-            radial = max(0.0, 1.0 - math.sqrt(dx * dx + dy * dy))
-            vertical = max(0.0, 1.0 - abs(y / HEIGHT - .52) * 1.35)
-            lift = int(radial * 9 + vertical * 2)
-            px[x, y] = (5 + lift, 7 + lift, 9 + lift)
-    return im
+    im = Image.new("RGB", (WIDTH, HEIGHT), (4, 4, 5))
+    paths = [
+        bezier((-100, 850), (180, 850), (40, 1110), (340, 1110)),
+        bezier((340, 1110), (650, 1110), (1080, 1110), (1420, 1110)),
+        bezier((-100, 2250), (150, 2250), (80, 2030), (370, 2030)),
+        bezier((370, 2030), (650, 2030), (1100, 2030), (1420, 2030)),
+        bezier((1420, 470), (1080, 470), (1190, 690), (900, 690)),
+        bezier((900, 690), (680, 690), (200, 690), (-100, 690)),
+        bezier((-100, 2640), (260, 2640), (350, 2480), (650, 2480)),
+        bezier((650, 2480), (950, 2480), (1080, 2650), (1420, 2650)),
+    ]
+    glow = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    for path in paths:
+        gd.line(path, fill=(255, 104, 43, 150), width=24, joint="curve")
+    glow = glow.filter(ImageFilter.GaussianBlur(28))
+    im = Image.alpha_composite(im.convert("RGBA"), glow)
+    line_layer = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    ld = ImageDraw.Draw(line_layer)
+    for path in paths:
+        ld.line(path, fill=(111, 48, 29, 180), width=12, joint="curve")
+        ld.line(path, fill=(255, 178, 126, 235), width=3, joint="curve")
+    return Image.alpha_composite(im, line_layer).convert("RGB")
 
 def main():
     now = now_local()
     year = now.year
     total_days = 366 if calendar.isleap(year) else 365
     day_of_year = now.timetuple().tm_yday
-    days_left = total_days - day_of_year
     pct = day_of_year / total_days * 100
-    week = now.isocalendar().week
 
     im = make_background()
     d = ImageDraw.Draw(im)
 
-    # Editorial lock-screen composition: quiet upper space for iOS clock.
-    # No frame or branding; only date, annual progress and useful time data.
-    # The iOS lock screen already shows the date, so don't repeat it here.
-    text_center(d, 875, str(year), font(76, True), ORANGE)
+    # The iOS date is already visible above the clock.
+    text_center(d, 865, str(year), font(92, True), (226, 190, 169))
+    text_center(d, 1070, f"{pct:.1f}%", font(190, True), (244, 224, 211))
 
-    # One clear annual metric; remaining days add context without repeating a ratio.
-    text_center(d, 1085, f"{pct:.1f}%", font(190, True), WHITE)
-    text_center(d, 1280, f"{days_left} ДНЕЙ ДО КОНЦА ГОДА",
-                font(27, True), MUTED)
-
-    bx1, bx2, by = 180, WIDTH - 180, 1340
-    d.rounded_rectangle((bx1, by, bx2, by + 5), radius=3, fill=(42, 46, 50))
-    fx = bx1 + int((bx2 - bx1) * day_of_year / total_days)
-    d.rounded_rectangle((bx1, by, fx, by + 5), radius=3, fill=ORANGE)
-    d.ellipse((fx - 7, by - 5, fx + 7, by + 10), fill=ORANGE)
-
-    # Year calendar: consistent spacing and a quieter visual rhythm.
-    text_center(d, 1460, "КАЛЕНДАРЬ ГОДА", font(27, True), (210, 214, 218))
-    left, top = 105, 1530
-    cell_w, row_step, gap_x = 350, 150, 30
+    text_center(d, 1370, "ДНИ ГОДА", font(25, True), (174, 151, 139))
+    left, top = 105, 1450
+    cell_w, row_step, gap_x = 350, 170, 30
+    dot_gap, dot_r = 19, 5
     for m in range(1, 13):
         col = (m - 1) % 3
         row = (m - 1) // 3
         x = left + col * (cell_w + gap_x)
         y = top + row * row_step
         days_in_month = calendar.monthrange(year, m)[1]
-        if m < now.month:
-            fraction, label_color, fill_color = 1.0, (119, 125, 131), (100, 107, 114)
-        elif m == now.month:
-            fraction, label_color, fill_color = now.day / days_in_month, ORANGE, ORANGE
-        else:
-            fraction, label_color, fill_color = 0.0, (105, 111, 117), (43, 47, 51)
+        month_start = sum(calendar.monthrange(year, mm)[1] for mm in range(1, m))
+        elapsed_in_month = max(0, min(days_in_month, day_of_year - month_start))
+        d.text((x, y), MONTHS[m - 1], font=font(27, True),
+               fill=(226, 154, 119) if m == now.month else (177, 158, 148))
+        d.text((x + cell_w, y + 2), f"{days_in_month:02d}",
+               font=font(19), fill=(119, 105, 99), anchor="ra")
+        for day in range(1, days_in_month + 1):
+            idx = day - 1
+            dot_col, dot_row = idx % 16, idx // 16
+            dx, dy = x + 7 + dot_col * dot_gap, y + 57 + dot_row * 25
+            absolute_day = month_start + day
+            if absolute_day <= day_of_year:
+                fill = (255, 139, 83) if absolute_day > day_of_year - 8 else (164, 99, 73)
+                radius = dot_r + (1 if absolute_day == day_of_year else 0)
+            else:
+                fill, radius = (55, 48, 45), dot_r
+            d.ellipse((dx-radius, dy-radius, dx+radius, dy+radius), fill=fill)
 
-        d.text((x, y), MONTHS[m - 1], font=font(28, True), fill=label_color)
-        d.text((x + cell_w, y + 1), f"{int(round(fraction * 100)):02d}%",
-               font=font(22), fill=(145, 151, 157), anchor="ra")
-        d.rounded_rectangle((x, y + 52, x + cell_w, y + 60), radius=3, fill=(39, 43, 47))
-        if fraction:
-            d.rounded_rectangle((x, y + 45,
-                                 x + max(7, int(cell_w * fraction)), y + 51),
-                                radius=3, fill=fill_color)
-
-    # Minimal utility strip; balanced columns and no heavy card.
-    d.line((105, 2185, WIDTH - 105, 2185), fill=(47, 52, 57), width=2)
-    d.text((110, 2230), "ФОКУС", font=font(21, True), fill=ORANGE)
-    d.text((110, 2275), "50 / 10", font=font(46, True), fill=WHITE)
-    d.text((110, 2330), "МИНУТЫ РАБОТЫ / ОТДЫХА", font=font(18, True), fill=MUTED)
-
-    d.line((690, 2225, 690, 2370), fill=(47, 52, 57), width=2)
-    d.text((755, 2230), f"НЕДЕЛЯ  {week:02d}", font=font(27, True),
-           fill=(218, 221, 224))
-    d.text((755, 2285), "ТЕКУЩАЯ НЕДЕЛЯ", font=font(20, True),
-           fill=MUTED)
+    # No focus timer, no week panel, no duplicate date.
 
     out = Path("public/wallpaper.png")
     out.parent.mkdir(parents=True, exist_ok=True)
     im.save(out, "PNG", optimize=True)
-    print(f"OK: {year}, day {day_of_year}/{total_days}, {pct:.1f}%, "
-          f"{days_left} days left, ISO week {week}")
+    print(f"OK: {year}, {day_of_year}/{total_days} days, {pct:.1f}%")
 
 
 if __name__ == "__main__":
