@@ -118,46 +118,13 @@ def main():
             d.rounded_rectangle((x, y + 43, x + max(8, int(cell_w * fraction)), y + 52),
                                 radius=5, fill=fill_color)
 
-    # Quarter progress: useful planning context without requiring task entry.
-    text_center(d, 2125, "ПРОГРЕСС ПО КВАРТАЛАМ", font(25, True), WHITE)
-    quarter = (now.month - 1) // 3
-    quarter_starts = [1, 4, 7, 10]
-    quarter_ends = [3, 6, 9, 12]
-    q_left, q_top = 105, 2180
-    q_w, q_h, q_gap = 260, 112, 25
-    for q in range(4):
-        first_month, last_month = quarter_starts[q], quarter_ends[q]
-        start_day = datetime(year, first_month, 1, tzinfo=now.tzinfo)
-        end_day = datetime(year + (1 if last_month == 12 else 0),
-                           1 if last_month == 12 else last_month + 1, 1,
-                           tzinfo=now.tzinfo)
-        total_q_days = (end_day.date() - start_day.date()).days
-        elapsed_q_days = max(0, min(total_q_days, (now.date() - start_day.date()).days + 1))
-        fraction = elapsed_q_days / total_q_days
-        x = q_left + (q % 2) * (q_w + q_gap)
-        y = q_top + (q // 2) * 130
-        bg = (48, 34, 25) if q == quarter else (24, 27, 31)
-        accent = ORANGE if q == quarter else MUTED
-        rounded_panel(d, (x, y, x + q_w, y + q_h), fill=bg, outline=bg, radius=18)
-        d.text((x + 20, y + 15), f"Q{q + 1}", font=font(25, True), fill=accent)
-        d.text((x + q_w - 20, y + 19), f"{int(round(fraction * 100)):02d}%",
-               font=font(20, True), fill=WHITE, anchor="ra")
-        d.rounded_rectangle((x + 20, y + 66, x + q_w - 20, y + 75),
-                            radius=5, fill=TRACK)
-        if fraction > 0:
-            d.rounded_rectangle((x + 20, y + 66,
-                                 x + 20 + int((q_w - 40) * fraction), y + 75),
-                                radius=5, fill=accent)
-        label = "ТЕКУЩИЙ" if q == quarter else ("ЗАВЕРШЁН" if q < quarter else "ВПЕРЕДИ")
-        d.text((x + 20, y + 84), label, font=font(15, True), fill=MUTED)
-
     # Practical rhythm reminder and live date metadata.
-    rounded_panel(d, (105, 2470, WIDTH - 105, 2600), fill=(24, 27, 31))
-    d.text((145, 2490), "ФОКУС  /  ОТДЫХ", font=font(19, True), fill=ORANGE)
-    d.text((145, 2520), "50 МИН  /  10 МИН", font=font(34, True), fill=WHITE)
-    d.text((WIDTH - 145, 2500), f"НЕДЕЛЯ {week:02d}", font=font(23, True),
+    rounded_panel(d, (105, 2200, WIDTH - 105, 2345), fill=(24, 27, 31))
+    d.text((145, 2225), "ФОКУС  /  ОТДЫХ", font=font(19, True), fill=ORANGE)
+    d.text((145, 2260), "50 МИН  /  10 МИН", font=font(34, True), fill=WHITE)
+    d.text((WIDTH - 145, 2228), f"НЕДЕЛЯ {week:02d}", font=font(23, True),
            fill=WHITE, anchor="ra")
-    d.text((WIDTH - 145, 2540), f"ОСТАЛОСЬ {days_left} ДНЕЙ", font=font(17),
+    d.text((WIDTH - 145, 2270), f"ОСТАЛОСЬ {days_left} ДНЕЙ", font=font(17),
            fill=MUTED, anchor="ra")
 
 
