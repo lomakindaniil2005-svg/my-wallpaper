@@ -53,16 +53,16 @@ def rounded_panel(draw, box, fill=PANEL, outline=(43, 48, 53), radius=22):
 def make_background():
     im = Image.new("RGB", (WIDTH, HEIGHT))
     px = im.load()
-    cx, cy = WIDTH * .52, HEIGHT * .58
+    cx, cy = WIDTH * .50, HEIGHT * .58
     for y in range(HEIGHT):
         for x in range(WIDTH):
-            dx = (x - cx) / (WIDTH * .9)
-            dy = (y - cy) / (HEIGHT * .8)
-            glow = max(0, 1 - math.sqrt(dx * dx + dy * dy))
-            lift = int(glow * 7)
-            px[x, y] = (BLACK[0] + lift, BLACK[1] + lift, BLACK[2] + lift)
+            dx = (x - cx) / (WIDTH * .88)
+            dy = (y - cy) / (HEIGHT * .82)
+            radial = max(0.0, 1.0 - math.sqrt(dx * dx + dy * dy))
+            vertical = max(0.0, 1.0 - abs(y / HEIGHT - .52) * 1.35)
+            lift = int(radial * 9 + vertical * 2)
+            px[x, y] = (5 + lift, 7 + lift, 9 + lift)
     return im
-
 
 def main():
     now = now_local()
@@ -76,29 +76,27 @@ def main():
     im = make_background()
     d = ImageDraw.Draw(im)
 
-    d.rounded_rectangle((48, 72, WIDTH - 48, HEIGHT - 72),
-                        radius=36, outline=(38, 42, 46), width=2)
-
-    # Balanced lock-screen layout: clear the clock area, then group information.
+    # Editorial lock-screen composition: quiet upper space for iOS clock.
+    # No frame or branding; only date, annual progress and useful time data.
     text_center(d, 850, now.strftime("%d") + " " + MONTHS[now.month - 1],
-                font(43, True), WHITE)
-    text_center(d, 925, str(year), font(84, True), ORANGE)
+                font(39, True), (218, 221, 224))
+    text_center(d, 920, str(year), font(68, True), ORANGE)
 
-    # Annual progress
-    text_center(d, 1080, f"{pct:.1f}%", font(176, True), WHITE)
-    text_center(d, 1270, f"{day_of_year:03d} / {total_days} ДНЕЙ ПРОШЛО",
-                font(25, True), MUTED)
-    bx1, bx2, by = 180, WIDTH - 180, 1325
-    d.rounded_rectangle((bx1, by, bx2, by + 9), radius=5, fill=TRACK)
+    # Annual progress: strong hierarchy, restrained accent.
+    text_center(d, 1075, f"{pct:.1f}%", font(168, True), WHITE)
+    text_center(d, 1255, f"{day_of_year:03d}  /  {total_days} ДНЕЙ",
+                font(23, True), MUTED)
+
+    bx1, bx2, by = 180, WIDTH - 180, 1315
+    d.rounded_rectangle((bx1, by, bx2, by + 5), radius=3, fill=(42, 46, 50))
     fx = bx1 + int((bx2 - bx1) * day_of_year / total_days)
-    d.rounded_rectangle((bx1, by, fx, by + 9), radius=5, fill=ORANGE)
-    d.ellipse((fx - 10, by - 5, fx + 10, by + 15), fill=ORANGE)
+    d.rounded_rectangle((bx1, by, fx, by + 5), radius=3, fill=ORANGE)
+    d.ellipse((fx - 7, by - 5, fx + 7, by + 10), fill=ORANGE)
 
-    # Three wider columns make month labels and progress easier to read.
-    text_center(d, 1430, "КАРТА ГОДА", font(25, True), WHITE)
-    left, top = 105, 1490
-    cell_w, row_step = 350, 145
-    gap_x = 30
+    # Year calendar: consistent spacing and a quieter visual rhythm.
+    text_center(d, 1435, "КАЛЕНДАРЬ ГОДА", font(22, True), (198, 202, 206))
+    left, top = 105, 1500
+    cell_w, row_step, gap_x = 350, 142, 30
     for m in range(1, 13):
         col = (m - 1) % 3
         row = (m - 1) // 3
@@ -106,28 +104,32 @@ def main():
         y = top + row * row_step
         days_in_month = calendar.monthrange(year, m)[1]
         if m < now.month:
-            fraction, label_color, fill_color = 1.0, PAST, PAST
+            fraction, label_color, fill_color = 1.0, (119, 125, 131), (100, 107, 114)
         elif m == now.month:
             fraction, label_color, fill_color = now.day / days_in_month, ORANGE, ORANGE
         else:
-            fraction, label_color, fill_color = 0.0, MUTED, TRACK
-        d.text((x, y), MONTHS[m - 1], font=font(25, True), fill=label_color)
-        d.text((x + cell_w, y), f"{int(round(fraction * 100)):02d}%",
-               font=font(21), fill=MUTED, anchor="ra")
-        d.rounded_rectangle((x, y + 48, x + cell_w, y + 58), radius=5, fill=TRACK)
+            fraction, label_color, fill_color = 0.0, (105, 111, 117), (43, 47, 51)
+
+        d.text((x, y), MONTHS[m - 1], font=font(23, True), fill=label_color)
+        d.text((x + cell_w, y + 1), f"{int(round(fraction * 100)):02d}%",
+               font=font(18), fill=(121, 127, 133), anchor="ra")
+        d.rounded_rectangle((x, y + 45, x + cell_w, y + 51), radius=3, fill=(39, 43, 47))
         if fraction:
-            d.rounded_rectangle((x, y + 48, x + max(8, int(cell_w * fraction)), y + 58),
-                                radius=5, fill=fill_color)
+            d.rounded_rectangle((x, y + 45,
+                                 x + max(7, int(cell_w * fraction)), y + 51),
+                                radius=3, fill=fill_color)
 
-    # Compact utility panel stays above the lock-screen camera/flashlight controls.
-    rounded_panel(d, (105, 2110, WIDTH - 105, 2260), fill=(24, 27, 31))
-    d.text((145, 2135), "ФОКУС  /  ОТДЫХ", font=font(19, True), fill=ORANGE)
-    d.text((145, 2172), "50 МИН  /  10 МИН", font=font(34, True), fill=WHITE)
-    d.text((WIDTH - 145, 2138), f"НЕДЕЛЯ {week:02d}", font=font(23, True),
-           fill=WHITE, anchor="ra")
-    d.text((WIDTH - 145, 2180), f"ОСТАЛОСЬ {days_left} ДНЕЙ", font=font(17),
-           fill=MUTED, anchor="ra")
+    # Minimal utility strip; balanced columns and no heavy card.
+    d.line((105, 2115, WIDTH - 105, 2115), fill=(47, 52, 57), width=2)
+    d.text((110, 2160), "ФОКУС", font=font(17, True), fill=ORANGE)
+    d.text((110, 2200), "50 / 10", font=font(39, True), fill=WHITE)
+    d.text((110, 2250), "МИНУТЫ РАБОТЫ / ОТДЫХА", font=font(14, True), fill=MUTED)
 
+    d.line((690, 2160, 690, 2280), fill=(47, 52, 57), width=2)
+    d.text((755, 2160), f"НЕДЕЛЯ  {week:02d}", font=font(22, True),
+           fill=(218, 221, 224))
+    d.text((755, 2205), f"{days_left} ДНЕЙ ДО КОНЦА ГОДА", font=font(16, True),
+           fill=MUTED)
 
     out = Path("public/wallpaper.png")
     out.parent.mkdir(parents=True, exist_ok=True)
