@@ -4,8 +4,8 @@ on:
   push:
     branches: [main]
   schedule:
-    # 00:00 по Москве: обновляем изображение при переходе на новую дату.
-    - cron: "0 21 * * *"
+    # 23:50 по Москве: заранее готовим обои для следующего дня.
+    - cron: "50 20 * * *"
 permissions:
   contents: read
   pages: write
@@ -27,7 +27,10 @@ jobs:
           python-version: "3.12"
       - run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
       - run: pip install -r requirements.txt
-      - name: Generate wallpaper for midnight
+      - name: Select wallpaper date
+        if: github.event_name == 'schedule'
+        run: echo "FAKE_DATE=$(TZ=Europe/Moscow date -d 'tomorrow' +%F)" >> "$GITHUB_ENV"
+      - name: Generate wallpaper
         run: python generate.py
         env:
           TIME_ZONE: "Europe/Moscow"
