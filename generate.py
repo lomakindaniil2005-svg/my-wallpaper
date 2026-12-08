@@ -96,14 +96,15 @@ def main():
     im = make_background()
     d = ImageDraw.Draw(im)
 
-    # The iOS date is already visible above the clock.
+    # Minimal year overview: year, annual percentage, and every calendar day as a dot.
     text_center(d, 865, str(year), font(92, True), (226, 190, 169))
     text_center(d, 1070, f"{pct:.1f}%", font(190, True), (244, 224, 211))
 
-    text_center(d, 1370, "ДНИ ГОДА", font(25, True), (174, 151, 139))
-    left, top = 105, 1450
-    cell_w, row_step, gap_x = 350, 170, 30
-    dot_gap, dot_r = 19, 5
+    left, top = 105, 1290
+    cell_w, row_step, gap_x = 350, 270, 30
+    dot_cols, dot_gap, dot_r = 11, 29, 6
+    dot_row_gap = 31
+
     for m in range(1, 13):
         col = (m - 1) % 3
         row = (m - 1) // 3
@@ -111,21 +112,26 @@ def main():
         y = top + row * row_step
         days_in_month = calendar.monthrange(year, m)[1]
         month_start = sum(calendar.monthrange(year, mm)[1] for mm in range(1, m))
-        elapsed_in_month = max(0, min(days_in_month, day_of_year - month_start))
-        d.text((x, y), MONTHS[m - 1], font=font(27, True),
-               fill=(226, 154, 119) if m == now.month else (177, 158, 148))
-        d.text((x + cell_w, y + 2), f"{days_in_month:02d}",
-               font=font(19), fill=(119, 105, 99), anchor="ra")
+
+        d.text((x, y), MONTHS[m - 1], font=font(29, True),
+               fill=(239, 177, 143) if m == now.month else (184, 171, 164))
+
+        # One dot per real day of the month; no placeholders for nonexistent dates.
         for day in range(1, days_in_month + 1):
             idx = day - 1
-            dot_col, dot_row = idx % 16, idx // 16
-            dx, dy = x + 7 + dot_col * dot_gap, y + 57 + dot_row * 25
+            dot_col = idx % dot_cols
+            dot_row = idx // dot_cols
+            dx = x + 8 + dot_col * dot_gap
+            dy = y + 72 + dot_row * dot_row_gap
             absolute_day = month_start + day
-            if absolute_day <= day_of_year:
-                fill = (255, 139, 83) if absolute_day > day_of_year - 8 else (164, 99, 73)
-                radius = dot_r + (1 if absolute_day == day_of_year else 0)
+
+            if absolute_day < day_of_year:
+                fill, radius = (235, 119, 62), dot_r
+            elif absolute_day == day_of_year:
+                fill, radius = (255, 158, 91), dot_r + 2
             else:
-                fill, radius = (55, 48, 45), dot_r
+                fill, radius = (62, 55, 51), dot_r
+
             d.ellipse((dx-radius, dy-radius, dx+radius, dy+radius), fill=fill)
 
     # No focus timer, no week panel, no duplicate date.
