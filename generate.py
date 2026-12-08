@@ -1,37 +1,34 @@
 from datetime import datetime
 from zoneinfo import ZoneInfo
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont
 import os
 import math
+import calendar
 
-# iPhone 17 Pro Max wallpaper
 WIDTH, HEIGHT = 1320, 2868
 TIME_ZONE = os.getenv("TIME_ZONE", "Europe/Moscow")
 
-# Dark Luxury palette
-BLACK = (7, 8, 10)
-GRAPHITE = (17, 18, 21)
-GOLD = (198, 169, 112)
-GOLD_BRIGHT = (226, 204, 157)
-SILVER = (220, 220, 218)
-MUTED = (119, 121, 124)
-DOT_FUTURE = (39, 41, 44)
+BLACK = (7, 9, 11)
+WHITE = (235, 237, 239)
+ORANGE = (255, 132, 45)
+ORANGE_SOFT = (196, 99, 43)
+GRAPHITE = (27, 30, 34)
+PANEL = (20, 23, 27)
+MUTED = (137, 143, 149)
+TRACK = (55, 60, 65)
+PAST = (113, 120, 126)
+
+MONTHS = ["ЯНВ", "ФЕВ", "МАР", "АПР", "МАЙ", "ИЮН",
+          "ИЮЛ", "АВГ", "СЕН", "ОКТ", "НОЯ", "ДЕК"]
 
 
 def font(size, bold=False):
-    candidates = (
-        ["DejaVuSans-Bold.ttf", "DejaVuSans.ttf"]
-        if bold else ["DejaVuSans.ttf"]
-    )
-    for directory in (
-        "/usr/share/fonts/truetype/dejavu/",
-        "/usr/share/fonts/dejavu/",
-    ):
-        for name in candidates:
-            path = Path(directory) / name
-            if path.exists():
-                return ImageFont.truetype(str(path), size)
+    name = "DejaVuSans-Bold.ttf" if bold else "DejaVuSans.ttf"
+    for directory in ("/usr/share/fonts/truetype/dejavu/", "/usr/share/fonts/dejavu/"):
+        path = Path(directory) / name
+        if path.exists():
+            return ImageFont.truetype(str(path), size)
     return ImageFont.load_default()
 
 
@@ -44,129 +41,116 @@ def now_local():
     return datetime.now(ZoneInfo(TIME_ZONE))
 
 
-def centered(draw, y, text, used_font, fill, width=WIDTH):
-    box = draw.textbbox((0, 0), text, font=used_font)
-    x = (width - (box[2] - box[0])) / 2
-    draw.text((x, y), text, font=used_font, fill=fill)
+def text_center(draw, y, value, fnt, color, x_center=WIDTH // 2):
+    box = draw.textbbox((0, 0), value, font=fnt)
+    draw.text((x_center - (box[2] - box[0]) / 2, y), value, font=fnt, fill=color)
+
+
+def rounded_panel(draw, box, fill=PANEL, outline=(43, 48, 53), radius=22):
+    draw.rounded_rectangle(box, radius=radius, fill=fill, outline=outline, width=2)
 
 
 def make_background():
-    # Soft graphite vertical gradient with a restrained warm glow.
     im = Image.new("RGB", (WIDTH, HEIGHT))
     px = im.load()
-    glow_x, glow_y = WIDTH * 0.52, HEIGHT * 0.53
+    cx, cy = WIDTH * .52, HEIGHT * .58
     for y in range(HEIGHT):
-        vertical = y / HEIGHT
         for x in range(WIDTH):
-            dx = (x - glow_x) / (WIDTH * 0.78)
-            dy = (y - glow_y) / (HEIGHT * 0.72)
-            glow = max(0.0, 1.0 - math.sqrt(dx * dx + dy * dy))
-            lift = int(8 * glow + 3 * (1 - vertical))
-            px[x, y] = (
-                min(255, BLACK[0] + lift),
-                min(255, BLACK[1] + lift),
-                min(255, BLACK[2] + lift),
-            )
+            dx = (x - cx) / (WIDTH * .9)
+            dy = (y - cy) / (HEIGHT * .8)
+            glow = max(0, 1 - math.sqrt(dx * dx + dy * dy))
+            lift = int(glow * 7)
+            px[x, y] = (BLACK[0] + lift, BLACK[1] + lift, BLACK[2] + lift)
     return im
 
 
 def main():
     now = now_local()
     year = now.year
-    total = (datetime(year + 1, 1, 1) - datetime(year, 1, 1)).days
-    elapsed = (now.date() - datetime(year, 1, 1).date()).days + 1
-    elapsed = max(1, min(total, elapsed))
-    remaining = total - elapsed
-    progress = elapsed / total
-    progress_pct = round(progress * 100)
+    total_days = 366 if calendar.isleap(year) else 365
+    day_of_year = now.timetuple().tm_yday
+    days_left = total_days - day_of_year
+    pct = day_of_year / total_days * 100
+    week = now.isocalendar().week
 
     im = make_background()
-    draw = ImageDraw.Draw(im)
+    d = ImageDraw.Draw(im)
 
-    # Very subtle inset frame and top/bottom hairlines.
-    draw.rounded_rectangle(
-        (54, 72, WIDTH - 54, HEIGHT - 72),
-        radius=34, outline=(34, 35, 37), width=2
-    )
-    draw.line((170, 1000, WIDTH - 170, 1000), fill=(42, 40, 35), width=2)
+    d.rounded_rectangle((48, 72, WIDTH - 48, HEIGHT - 72),
+                        radius=36, outline=(38, 42, 46), width=2)
 
-    # Main information block. The upper third stays clear for the iOS clock.
-    centered(draw, 1050, "YEAR IN REVIEW", font(27), MUTED)
-    centered(draw, 1110, str(year), font(76), SILVER)
+    # Keep the upper area clear for the iOS clock and widgets.
+    text_center(d, 1040, "ORANGE TITANIUM  /  TIME SYSTEM", font(23, True), MUTED)
+    text_center(d, 1095, now.strftime("%d") + " " + MONTHS[now.month - 1] + "  " + str(year),
+                font(43, True), WHITE)
+    text_center(d, 1190, str(year), font(84, True), ORANGE)
 
-    # Oversized completion percentage.
-    centered(draw, 1235, f"{progress_pct}%", font(220, bold=True), GOLD_BRIGHT)
-    centered(draw, 1480, "ГОД ПРОЙДЕН", font(31, bold=True), SILVER)
-    centered(
-        draw, 1540,
-        f"{elapsed:03d} / {total} ДНЕЙ",
-        font(25), MUTED
-    )
+    # Annual progress
+    text_center(d, 1320, f"{pct:.1f}%", font(190, True), WHITE)
+    text_center(d, 1530, f"{day_of_year:03d} / {total_days} ДНЕЙ ПРОШЛО",
+                font(26, True), MUTED)
+    bx1, bx2, by = 180, WIDTH - 180, 1600
+    d.rounded_rectangle((bx1, by, bx2, by + 9), radius=5, fill=TRACK)
+    fx = bx1 + int((bx2 - bx1) * day_of_year / total_days)
+    d.rounded_rectangle((bx1, by, fx, by + 9), radius=5, fill=ORANGE)
+    d.ellipse((fx - 10, by - 5, fx + 10, by + 15), fill=ORANGE)
 
-    # Thin progress line with a small gold endpoint.
-    bar_x1, bar_x2, bar_y = 230, WIDTH - 230, 1620
-    draw.rounded_rectangle(
-        (bar_x1, bar_y, bar_x2, bar_y + 5),
-        radius=3, fill=(47, 48, 50)
-    )
-    filled_x = bar_x1 + int((bar_x2 - bar_x1) * progress)
-    draw.rounded_rectangle(
-        (bar_x1, bar_y, max(bar_x1 + 5, filled_x), bar_y + 5),
-        radius=3, fill=GOLD
-    )
-    draw.ellipse(
-        (filled_x - 7, bar_y - 5, filled_x + 7, bar_y + 9),
-        fill=GOLD_BRIGHT
-    )
-
-    # Calendar: one point per day, current day highlighted in champagne gold.
-    cols = 17
-    pitch_x, pitch_y = 55, 34
-    radius = 8
-    grid_width = (cols - 1) * pitch_x
-    x0 = (WIDTH - grid_width) // 2
-    y0 = 1730
-
-    for day in range(1, total + 1):
-        row, col = divmod(day - 1, cols)
-        cx = x0 + col * pitch_x
-        cy = y0 + row * pitch_y
-        if day < elapsed:
-            fill = SILVER
-        elif day == elapsed:
-            # Small halo, then the highlighted day.
-            draw.ellipse(
-                (cx - 17, cy - 17, cx + 17, cy + 17),
-                fill=(57, 48, 34)
-            )
-            fill = GOLD_BRIGHT
+    # 12-month year map: past months full, current month proportional, future empty.
+    text_center(d, 1680, "КАРТА ГОДА", font(25, True), WHITE)
+    left, top = 105, 1740
+    cell_w, cell_h, gap_x, gap_y = 260, 100, 25, 18
+    for m in range(1, 13):
+        col = (m - 1) % 4
+        row = (m - 1) // 4
+        x = left + col * (cell_w + gap_x)
+        y = top + row * (cell_h + gap_y)
+        days_in_month = calendar.monthrange(year, m)[1]
+        if m < now.month:
+            fraction, label_color, fill_color = 1.0, PAST, PAST
+        elif m == now.month:
+            fraction, label_color, fill_color = now.day / days_in_month, ORANGE, ORANGE
         else:
-            fill = DOT_FUTURE
-        draw.ellipse(
-            (cx - radius, cy - radius, cx + radius, cy + radius),
-            fill=fill
-        )
+            fraction, label_color, fill_color = 0.0, MUTED, TRACK
+        d.text((x, y), MONTHS[m - 1], font=font(22, True), fill=label_color)
+        d.text((x + cell_w - 54, y), f"{int(round(fraction * 100)):02d}%",
+               font=font(19), fill=MUTED)
+        d.rounded_rectangle((x, y + 43, x + cell_w, y + 52), radius=5, fill=TRACK)
+        if fraction:
+            d.rounded_rectangle((x, y + 43, x + max(8, int(cell_w * fraction)), y + 52),
+                                radius=5, fill=fill_color)
 
-    # Footer with remaining days and Moscow-local date.
-    month_names = [
-        "ЯНВАРЯ", "ФЕВРАЛЯ", "МАРТА", "АПРЕЛЯ", "МАЯ", "ИЮНЯ",
-        "ИЮЛЯ", "АВГУСТА", "СЕНТЯБРЯ", "ОКТЯБРЯ", "НОЯБРЯ", "ДЕКАБРЯ"
+    # Compact time-management reference.
+    section_y = 2125
+    text_center(d, section_y, "ЭЙЗЕНХАУЭР  /  РЕШАЙ ПО ВАЖНОСТИ", font(23, True), WHITE)
+    cards = [
+        ("СДЕЛАТЬ", "Важно + срочно", (63, 48, 39), (255, 166, 112)),
+        ("ЗАПЛАНИРОВАТЬ", "Важно, не срочно", (35, 48, 58), (153, 195, 225)),
+        ("ДЕЛЕГИРОВАТЬ", "Срочно, не важно", (49, 48, 36), (218, 198, 132)),
+        ("УБРАТЬ", "Не важно + не срочно", (39, 42, 46), (174, 180, 186)),
     ]
-    date_label = f"{now.day:02d} {month_names[now.month - 1]} {year}"
-    centered(draw, 2495, date_label, font(25), MUTED)
-    if remaining:
-        remaining_label = f"{remaining} ДНЕЙ ДО НОВОГО ГОДА"
-    else:
-        remaining_label = "ПОСЛЕДНИЙ ДЕНЬ ГОДА"
-    centered(draw, 2550, remaining_label, font(29, bold=True), GOLD_BRIGHT)
+    card_w, card_h = 530, 112
+    positions = [(105, 2180), (685, 2180), (105, 2310), (685, 2310)]
+    for (title, subtitle, bg, accent), (x, y) in zip(cards, positions):
+        rounded_panel(d, (x, y, x + card_w, y + card_h), fill=bg, outline=bg, radius=18)
+        d.text((x + 24, y + 20), title, font=font(22, True), fill=accent)
+        d.text((x + 24, y + 60), subtitle, font=font(18), fill=WHITE)
+
+    # Practical rhythm reminder and live date metadata.
+    rounded_panel(d, (105, 2470, WIDTH - 105, 2600), fill=(24, 27, 31))
+    d.text((145, 2490), "ФОКУС  /  ОТДЫХ", font=font(19, True), fill=ORANGE)
+    d.text((145, 2520), "50 МИН  /  10 МИН", font=font(34, True), fill=WHITE)
+    d.text((WIDTH - 145, 2500), f"НЕДЕЛЯ {week:02d}", font=font(23, True),
+           fill=WHITE, anchor="ra")
+    d.text((WIDTH - 145, 2540), f"ОСТАЛОСЬ {days_left} ДНЕЙ", font=font(17),
+           fill=MUTED, anchor="ra")
+
+    text_center(d, 2650, "ОДНА ЗАДАЧА ЗА РАЗ  •  СНАЧАЛА ВАЖНОЕ", font(19, True), MUTED)
 
     out = Path("public/wallpaper.png")
     out.parent.mkdir(parents=True, exist_ok=True)
     im.save(out, "PNG", optimize=True)
-    print(
-        f"OK: день {elapsed}/{total}, год пройден {progress_pct}%, "
-        f"осталось {remaining}"
-    )
+    print(f"OK: {year}, day {day_of_year}/{total_days}, {pct:.1f}%, "
+          f"{days_left} days left, ISO week {week}")
 
 
 if __name__ == "__main__":
