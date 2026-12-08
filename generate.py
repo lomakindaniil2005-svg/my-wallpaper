@@ -62,29 +62,46 @@ def bezier(p0, p1, p2, p3, steps=160):
 
 
 def make_background():
-    im = Image.new("RGB", (WIDTH, HEIGHT), (4, 4, 5))
-    paths = [
-        bezier((-100, 850), (180, 850), (40, 1110), (340, 1110)),
-        bezier((340, 1110), (650, 1110), (1080, 1110), (1420, 1110)),
-        bezier((-100, 2250), (150, 2250), (80, 2030), (370, 2030)),
-        bezier((370, 2030), (650, 2030), (1100, 2030), (1420, 2030)),
-        bezier((1420, 470), (1080, 470), (1190, 690), (900, 690)),
-        bezier((900, 690), (680, 690), (200, 690), (-100, 690)),
-        bezier((-100, 2640), (260, 2640), (350, 2480), (650, 2480)),
-        bezier((650, 2480), (950, 2480), (1080, 2650), (1420, 2650)),
+    # Glossy black liquid-metal background with broad sculpted ribbons.
+    im = Image.new("RGB", (WIDTH, HEIGHT), (3, 3, 4))
+
+    ribbons = [
+        bezier((-180, 600), (170, 590), (180, 900), (570, 900)),
+        bezier((570, 900), (930, 900), (1120, 850), (1500, 1020)),
+        bezier((-180, 2100), (180, 2100), (120, 2390), (500, 2390)),
+        bezier((500, 2390), (850, 2390), (1160, 2220), (1500, 2390)),
+        bezier((1450, 280), (1110, 430), (1210, 650), (900, 690)),
+        bezier((900, 690), (590, 720), (260, 610), (-120, 830)),
+        bezier((-120, 2680), (220, 2510), (420, 2530), (650, 2620)),
+        bezier((650, 2620), (930, 2720), (1160, 2600), (1450, 2750)),
     ]
+
+    # Ambient copper light around the ribbon edges.
     glow = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
     gd = ImageDraw.Draw(glow)
-    for path in paths:
-        gd.line(path, fill=(255, 104, 43, 150), width=24, joint="curve")
-    glow = glow.filter(ImageFilter.GaussianBlur(28))
+    for path in ribbons:
+        gd.line(path, fill=(255, 91, 24, 170), width=105, joint="curve")
+    glow = glow.filter(ImageFilter.GaussianBlur(75))
     im = Image.alpha_composite(im.convert("RGBA"), glow)
-    line_layer = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
-    ld = ImageDraw.Draw(line_layer)
-    for path in paths:
-        ld.line(path, fill=(111, 48, 29, 180), width=12, joint="curve")
-        ld.line(path, fill=(255, 178, 126, 235), width=3, joint="curve")
-    return Image.alpha_composite(im, line_layer).convert("RGB")
+
+    # Deep glossy ribbon body and layered metallic bevels.
+    body = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(body)
+    for path in ribbons:
+        bd.line(path, fill=(5, 5, 6, 250), width=78, joint="curve")
+        bd.line(path, fill=(54, 35, 28, 235), width=18, joint="curve")
+        bd.line(path, fill=(18, 15, 14, 255), width=10, joint="curve")
+        bd.line(path, fill=(255, 153, 91, 235), width=3, joint="curve")
+    im = Image.alpha_composite(im, body)
+
+    # Soft reflected highlights beside the main edges.
+    shine = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(shine)
+    for path in ribbons:
+        sd.line(path, fill=(255, 111, 47, 110), width=9, joint="curve")
+    shine = shine.filter(ImageFilter.GaussianBlur(13))
+    im = Image.alpha_composite(im, shine)
+    return im.convert("RGB")
 
 def main():
     now = now_local()
@@ -96,13 +113,13 @@ def main():
     im = make_background()
     d = ImageDraw.Draw(im)
 
-    # Minimal year overview: year, annual percentage, and every calendar day as a dot.
-    text_center(d, 865, str(year), font(92, True), (226, 190, 169))
-    text_center(d, 1070, f"{pct:.1f}%", font(190, True), (244, 224, 211))
+    # Minimal metallic year and percentage, matching the reference composition.
+    text_center(d, 690, str(year), font(170, True), (231, 183, 151))
+    text_center(d, 1010, f"{pct:.1f}%", font(190, False), (244, 224, 211))
 
-    left, top = 105, 1290
-    cell_w, row_step, gap_x = 350, 270, 30
-    dot_cols, dot_gap, dot_r = 11, 29, 6
+    left, top = 105, 1300
+    cell_w, row_step, gap_x = 350, 280, 30
+    dot_cols, dot_gap, dot_r = 8, 34, 7
     dot_row_gap = 31
 
     for m in range(1, 13):
