@@ -119,21 +119,38 @@ def main():
             d.rounded_rectangle((x, y + 43, x + max(8, int(cell_w * fraction)), y + 52),
                                 radius=5, fill=fill_color)
 
-    # Compact time-management reference.
-    section_y = 2125
-    text_center(d, section_y, "ЭЙЗЕНХАУЭР  /  РЕШАЙ ПО ВАЖНОСТИ", font(23, True), WHITE)
-    cards = [
-        ("СДЕЛАТЬ", "Важно + срочно", (63, 48, 39), (255, 166, 112)),
-        ("ЗАПЛАНИРОВАТЬ", "Важно, не срочно", (35, 48, 58), (153, 195, 225)),
-        ("ДЕЛЕГИРОВАТЬ", "Срочно, не важно", (49, 48, 36), (218, 198, 132)),
-        ("УБРАТЬ", "Не важно + не срочно", (39, 42, 46), (174, 180, 186)),
-    ]
-    card_w, card_h = 530, 112
-    positions = [(105, 2180), (685, 2180), (105, 2310), (685, 2310)]
-    for (title, subtitle, bg, accent), (x, y) in zip(cards, positions):
-        rounded_panel(d, (x, y, x + card_w, y + card_h), fill=bg, outline=bg, radius=18)
-        d.text((x + 24, y + 20), title, font=font(22, True), fill=accent)
-        d.text((x + 24, y + 60), subtitle, font=font(18), fill=WHITE)
+    # Quarter progress: useful planning context without requiring task entry.
+    text_center(d, 2125, "ПРОГРЕСС ПО КВАРТАЛАМ", font(25, True), WHITE)
+    quarter = (now.month - 1) // 3
+    quarter_starts = [1, 4, 7, 10]
+    quarter_ends = [3, 6, 9, 12]
+    q_left, q_top = 105, 2180
+    q_w, q_h, q_gap = 260, 112, 25
+    for q in range(4):
+        first_month, last_month = quarter_starts[q], quarter_ends[q]
+        start_day = datetime(year, first_month, 1, tzinfo=now.tzinfo)
+        end_day = datetime(year + (1 if last_month == 12 else 0),
+                           1 if last_month == 12 else last_month + 1, 1,
+                           tzinfo=now.tzinfo)
+        total_q_days = (end_day.date() - start_day.date()).days
+        elapsed_q_days = max(0, min(total_q_days, (now.date() - start_day.date()).days + 1))
+        fraction = elapsed_q_days / total_q_days
+        x = q_left + (q % 2) * (q_w + q_gap)
+        y = q_top + (q // 2) * 130
+        bg = (48, 34, 25) if q == quarter else (24, 27, 31)
+        accent = ORANGE if q == quarter else MUTED
+        rounded_panel(d, (x, y, x + q_w, y + q_h), fill=bg, outline=bg, radius=18)
+        d.text((x + 20, y + 15), f"Q{q + 1}", font=font(25, True), fill=accent)
+        d.text((x + q_w - 20, y + 19), f"{int(round(fraction * 100)):02d}%",
+               font=font(20, True), fill=WHITE, anchor="ra")
+        d.rounded_rectangle((x + 20, y + 66, x + q_w - 20, y + 75),
+                            radius=5, fill=TRACK)
+        if fraction > 0:
+            d.rounded_rectangle((x + 20, y + 66,
+                                 x + 20 + int((q_w - 40) * fraction), y + 75),
+                                radius=5, fill=accent)
+        label = "ТЕКУЩИЙ" if q == quarter else ("ЗАВЕРШЁН" if q < quarter else "ВПЕРЕДИ")
+        d.text((x + 20, y + 84), label, font=font(15, True), fill=MUTED)
 
     # Practical rhythm reminder and live date metadata.
     rounded_panel(d, (105, 2470, WIDTH - 105, 2600), fill=(24, 27, 31))
