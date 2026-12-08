@@ -79,30 +79,31 @@ def main():
     d.rounded_rectangle((48, 72, WIDTH - 48, HEIGHT - 72),
                         radius=36, outline=(38, 42, 46), width=2)
 
-    # Keep the upper area clear for the iOS clock and widgets.
-    text_center(d, 1065, now.strftime("%d") + " " + MONTHS[now.month - 1],
+    # Balanced lock-screen layout: clear the clock area, then group information.
+    text_center(d, 850, now.strftime("%d") + " " + MONTHS[now.month - 1],
                 font(43, True), WHITE)
-    text_center(d, 1160, str(year), font(84, True), ORANGE)
+    text_center(d, 925, str(year), font(84, True), ORANGE)
 
     # Annual progress
-    text_center(d, 1320, f"{pct:.1f}%", font(190, True), WHITE)
-    text_center(d, 1530, f"{day_of_year:03d} / {total_days} ДНЕЙ ПРОШЛО",
-                font(26, True), MUTED)
-    bx1, bx2, by = 180, WIDTH - 180, 1600
+    text_center(d, 1080, f"{pct:.1f}%", font(176, True), WHITE)
+    text_center(d, 1270, f"{day_of_year:03d} / {total_days} ДНЕЙ ПРОШЛО",
+                font(25, True), MUTED)
+    bx1, bx2, by = 180, WIDTH - 180, 1325
     d.rounded_rectangle((bx1, by, bx2, by + 9), radius=5, fill=TRACK)
     fx = bx1 + int((bx2 - bx1) * day_of_year / total_days)
     d.rounded_rectangle((bx1, by, fx, by + 9), radius=5, fill=ORANGE)
     d.ellipse((fx - 10, by - 5, fx + 10, by + 15), fill=ORANGE)
 
-    # 12-month year map: past months full, current month proportional, future empty.
-    text_center(d, 1680, "КАРТА ГОДА", font(25, True), WHITE)
-    left, top = 105, 1740
-    cell_w, cell_h, gap_x, gap_y = 260, 100, 25, 18
+    # Three wider columns make month labels and progress easier to read.
+    text_center(d, 1430, "КАРТА ГОДА", font(25, True), WHITE)
+    left, top = 105, 1490
+    cell_w, row_step = 350, 145
+    gap_x = 30
     for m in range(1, 13):
-        col = (m - 1) % 4
-        row = (m - 1) // 4
+        col = (m - 1) % 3
+        row = (m - 1) // 3
         x = left + col * (cell_w + gap_x)
-        y = top + row * (cell_h + gap_y)
+        y = top + row * row_step
         days_in_month = calendar.monthrange(year, m)[1]
         if m < now.month:
             fraction, label_color, fill_color = 1.0, PAST, PAST
@@ -110,21 +111,21 @@ def main():
             fraction, label_color, fill_color = now.day / days_in_month, ORANGE, ORANGE
         else:
             fraction, label_color, fill_color = 0.0, MUTED, TRACK
-        d.text((x, y), MONTHS[m - 1], font=font(22, True), fill=label_color)
-        d.text((x + cell_w - 54, y), f"{int(round(fraction * 100)):02d}%",
-               font=font(19), fill=MUTED)
-        d.rounded_rectangle((x, y + 43, x + cell_w, y + 52), radius=5, fill=TRACK)
+        d.text((x, y), MONTHS[m - 1], font=font(25, True), fill=label_color)
+        d.text((x + cell_w, y), f"{int(round(fraction * 100)):02d}%",
+               font=font(21), fill=MUTED, anchor="ra")
+        d.rounded_rectangle((x, y + 48, x + cell_w, y + 58), radius=5, fill=TRACK)
         if fraction:
-            d.rounded_rectangle((x, y + 43, x + max(8, int(cell_w * fraction)), y + 52),
+            d.rounded_rectangle((x, y + 48, x + max(8, int(cell_w * fraction)), y + 58),
                                 radius=5, fill=fill_color)
 
-    # Practical rhythm reminder and live date metadata.
-    rounded_panel(d, (105, 2200, WIDTH - 105, 2345), fill=(24, 27, 31))
-    d.text((145, 2225), "ФОКУС  /  ОТДЫХ", font=font(19, True), fill=ORANGE)
-    d.text((145, 2260), "50 МИН  /  10 МИН", font=font(34, True), fill=WHITE)
-    d.text((WIDTH - 145, 2228), f"НЕДЕЛЯ {week:02d}", font=font(23, True),
+    # Compact utility panel stays above the lock-screen camera/flashlight controls.
+    rounded_panel(d, (105, 2110, WIDTH - 105, 2260), fill=(24, 27, 31))
+    d.text((145, 2135), "ФОКУС  /  ОТДЫХ", font=font(19, True), fill=ORANGE)
+    d.text((145, 2172), "50 МИН  /  10 МИН", font=font(34, True), fill=WHITE)
+    d.text((WIDTH - 145, 2138), f"НЕДЕЛЯ {week:02d}", font=font(23, True),
            fill=WHITE, anchor="ra")
-    d.text((WIDTH - 145, 2270), f"ОСТАЛОСЬ {days_left} ДНЕЙ", font=font(17),
+    d.text((WIDTH - 145, 2180), f"ОСТАЛОСЬ {days_left} ДНЕЙ", font=font(17),
            fill=MUTED, anchor="ra")
 
 
