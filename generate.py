@@ -185,6 +185,35 @@ def draw_calendar(base, year, today):
     return Image.alpha_composite(base.convert("RGBA"), layer), counts
 
 
+
+def draw_year_countdown(base, days_left):
+    """Компактный счётчик полных дней до 1 января следующего года."""
+    layer = Image.new("RGBA", (WIDTH, HEIGHT), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    number_font = font(48)
+    label_font = font(25)
+
+    n = days_left % 100
+    if 11 <= n <= 14:
+        word = "ДНЕЙ"
+    elif days_left % 10 == 1:
+        word = "ДЕНЬ"
+    elif days_left % 10 in (2, 3, 4):
+        word = "ДНЯ"
+    else:
+        word = "ДНЕЙ"
+
+    number = str(days_left)
+    label = f" {word} ДО КОНЦА ГОДА"
+    nw = d.textlength(number, font=number_font)
+    lw = d.textlength(label, font=label_font)
+    x = (WIDTH - nw - lw) / 2
+    y = 1190
+
+    d.text((x, y), number, font=number_font, fill=COPPER_HI, anchor="lm")
+    d.text((x + nw, y + 2), label, font=label_font, fill=LABEL, anchor="lm")
+    return Image.alpha_composite(base.convert("RGBA"), layer)
+
 def build(now=None):
     now = now or now_local()
     year = now.year
@@ -200,6 +229,8 @@ def build(now=None):
     im = Image.alpha_composite(
         im, metal_text(f"{pct:.1f}%", PCT_SIZE, PCT_CENTER_Y,
                        ((255, 140, 50), SILVER), spacing=4))
+    days_left = total - doy
+    im = draw_year_countdown(im, days_left)
     im, counts = draw_calendar(im.convert("RGB"), year, now)
     return im.convert("RGB"), counts, doy, total, pct
 
