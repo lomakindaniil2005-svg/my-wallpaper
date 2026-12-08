@@ -28,10 +28,11 @@ FUTURE = (58, 58, 60)
 LABEL = (232, 226, 222)
 
 # Раскладка в координатах итогового изображения.
-YEAR_CENTER_Y, YEAR_SIZE = 760, 300
-PCT_CENTER_Y, PCT_SIZE = 1030, 215
+SHOW_YEAR = False  # True вернёт крупный год над процентом
+YEAR_CENTER_Y, YEAR_SIZE = 880, 290
+PCT_CENTER_Y, PCT_SIZE = 1000, 240
 COL_X = [118, 510, 913]
-LABEL_Y = [1249, 1543, 1833, 2118]
+LABEL_Y = [1340, 1600, 1860, 2120]
 DOT_OFFSET_Y = 56
 DOT_STEP, DOT_R, DOT_COLS = 35, 8, 8
 
@@ -192,9 +193,10 @@ def build(now=None):
     pct = doy / total * 100
 
     im = load_background().convert("RGBA")
-    im = Image.alpha_composite(
-        im, metal_text(str(year), YEAR_SIZE, YEAR_CENTER_Y,
-                       ((255, 140, 50), (210, 205, 205)), spacing=6))
+    if SHOW_YEAR:
+        im = Image.alpha_composite(
+            im, metal_text(str(year), YEAR_SIZE, YEAR_CENTER_Y,
+                           ((255, 140, 50), (210, 205, 205)), spacing=6))
     im = Image.alpha_composite(
         im, metal_text(f"{pct:.1f}%", PCT_SIZE, PCT_CENTER_Y,
                        ((255, 140, 50), SILVER), spacing=4))
