@@ -280,7 +280,7 @@ def main():
         "generated_at": datetime.now(ZoneInfo(TIME_ZONE)).isoformat(),
     }
     manifest_tmp = out_dir / "manifest.tmp.json"
-    manifest_tmp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n",
+    manifest_tmp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
                             encoding="utf-8")
     manifest_tmp.replace(out_dir / "manifest.json")
     print(f"OK: {doy}/{total} дней, {pct:.1f}%, осталось {manifest['days_remaining']}, "
