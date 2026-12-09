@@ -1,61 +1,85 @@
 name: Update and publish personal wallpaper
+
 on:
   workflow_dispatch:
   push:
     branches: [main]
   schedule:
-    # 23:50 по Москве: заранее готовим обои для следующего дня.
-    - cron: "50 20 * * *"
+    # 00:05 Moscow time; use today's date even if GitHub starts the job late.
+    - cron: "5 21 * * *"
+
 permissions:
   contents: read
   pages: write
   id-token: write
   actions: write
+
 concurrency:
-  group: "pages"
-  cancel-in-progress: true
+  group: pages
+  cancel-in-progress: false
+
 jobs:
   build-and-deploy:
+    timeout-minutes: 20
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: sudo apt-get update && sudo apt-get install -y fonts-dejavu-core
-      - run: pip install -r requirements.txt
+      - name: Install system font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core
+      - name: Install Python dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
       - name: Select wallpaper date
         if: github.event_name == 'schedule'
-        run: echo "FAKE_DATE=$(TZ=Europe/Moscow date -d 'tomorrow' +%F)" >> "$GITHUB_ENV"
+        run: echo "FAKE_DATE=$(TZ=Europe/Moscow date +%F)" >> "$GITHUB_ENV"
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
       - name: Generate wallpaper
         run: python generate.py
         env:
-          TIME_ZONE: "Europe/Moscow"
-      - name: Verify generated wallpaper
+          TIME_ZONE: Europe/Moscow
+      - name: Verify generated wallpaper and manifest
         run: |
-          test -s public/wallpaper.png
-          file public/wallpaper.png
-      # При повторном запуске GitHub сохраняет артефакт предыдущей попытки.
-      # Удаляем его, иначе deploy-pages видит два github-pages и падает.
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+          image_path = Path("public/wallpaper.png")
+          manifest_path = Path("public/manifest.json")
+          assert image_path.is_file() and image_path.stat().st_size > 100_000
+          assert manifest_path.is_file()
+          with Image.open(image_path) as image:
+              image.verify()
+          with Image.open(image_path) as image:
+              assert image.format == "PNG" and image.size == (1320, 2868), image.size
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          assert manifest["timezone"] == "Europe/Moscow"
+          assert manifest["width"] == 1320 and manifest["height"] == 2868
+          assert 0 <= manifest["days_remaining"] <= 366
+          print("Verified manifest:", json.dumps(manifest, ensure_ascii=False))
+          PY
       - name: Remove stale Pages artifacts from previous attempts
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?per_page=100" \\
-            --jq '.artifacts[] | select(.name == "github-pages") | .id' \\
-            | while IFS= read -r artifact_id; do
-                gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}"
-              done
-      - uses: actions/upload-pages-artifact@v3
+          artifact_ids="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?per_page=100" --jq '.artifacts[] | select(.name == "github-pages") | .id')"
+          while IFS= read -r artifact_id; do
+            [ -n "$artifact_id" ] || continue
+            gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}"
+          done <<< "$artifact_ids"
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
         with:
           path: public
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Keep schedule enabled
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update-wallpaper.yml/enable" || true
