@@ -6,8 +6,9 @@
   3. Календарь 12 месяцев, одна точка = один день.
 """
 import calendar
+import json
 import os
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -45,15 +46,26 @@ def font(size):
     for p in candidates:
         if p.exists():
             return ImageFont.truetype(str(p), size)
-    return ImageFont.load_default()
+    raise RuntimeError("No TrueType font found; install fonts-dejavu-core")
 
 
 def now_local():
+    """Return a timezone-aware local datetime; FAKE_DATE must be YYYY-MM-DD."""
     override = os.getenv("FAKE_DATE")
     if override:
-        return datetime.fromisoformat(override).replace(
-            hour=12, tzinfo=ZoneInfo(TIME_ZONE))
+        try:
+            target = date.fromisoformat(override)
+        except ValueError as exc:
+            raise ValueError(f"FAKE_DATE must be YYYY-MM-DD, got {override!r}") from exc
+        return datetime(target.year, target.month, target.day, 12,
+                        tzinfo=ZoneInfo(TIME_ZONE))
     return datetime.now(ZoneInfo(TIME_ZONE))
+
+
+def countdown_days(now):
+    """Whole calendar days remaining after today until next January 1."""
+    total = 366 if calendar.isleap(now.year) else 365
+    return total - now.timetuple().tm_yday
 
 
 def procedural_background():
@@ -229,20 +241,50 @@ def build(now=None):
     im = Image.alpha_composite(
         im, metal_text(f"{pct:.1f}%", PCT_SIZE, PCT_CENTER_Y,
                        ((255, 140, 50), SILVER), spacing=4))
-    days_left = total - doy
+    days_left = countdown_days(now)
     im = draw_year_countdown(im, days_left)
     im, counts = draw_calendar(im.convert("RGB"), year, now)
     return im.convert("RGB"), counts, doy, total, pct
 
 
 def main():
-    im, counts, doy, total, pct = build()
+    now = now_local()
+    im, counts, doy, total, pct = build(now)
     assert im.size == (WIDTH, HEIGHT)
     assert sum(counts.values()) == total
-    out = ROOT / "public" / "wallpaper.png"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    im.save(out, "PNG", optimize=True)
-    print(f"OK: {doy}/{total} дней, {pct:.1f}%, точек {sum(counts.values())}")
+
+    out_dir = ROOT / "public"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / "wallpaper.png"
+    tmp = out_dir / "wallpaper.tmp.png"
+    im.save(tmp, "PNG", optimize=True)
+
+    # Verify the encoded PNG before replacing the last known-good image.
+    with Image.open(tmp) as check:
+        check.verify()
+    with Image.open(tmp) as check:
+        if check.format != "PNG" or check.size != (WIDTH, HEIGHT):
+            raise RuntimeError(f"Invalid wallpaper output: {check.format}, {check.size}")
+    tmp.replace(out)
+
+    manifest = {
+        "date": now.date().isoformat(),
+        "timezone": TIME_ZONE,
+        "year": now.year,
+        "day_of_year": doy,
+        "days_in_year": total,
+        "days_remaining": countdown_days(now),
+        "year_progress_percent": round(pct, 2),
+        "width": WIDTH,
+        "height": HEIGHT,
+        "generated_at": datetime.now(ZoneInfo(TIME_ZONE)).isoformat(),
+    }
+    manifest_tmp = out_dir / "manifest.tmp.json"
+    manifest_tmp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n",
+                            encoding="utf-8")
+    manifest_tmp.replace(out_dir / "manifest.json")
+    print(f"OK: {doy}/{total} дней, {pct:.1f}%, осталось {manifest['days_remaining']}, "
+          f"точек {sum(counts.values())}")
 
 
 if __name__ == "__main__":
