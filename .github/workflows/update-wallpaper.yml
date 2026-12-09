@@ -77,6 +77,7 @@ jobs:
           print("Verified manifest:", json.dumps(manifest, ensure_ascii=False))
           PY
       - name: Remove stale Pages artifacts from previous attempts
+        if: github.run_attempt > 1
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -89,6 +90,22 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: public
+      - name: Wait for Pages artifact indexing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          endpoint="repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?per_page=100"
+          for attempt in $(seq 1 15); do
+            count="$(gh api --paginate "$endpoint" --jq '[.artifacts[] | select(.name == "github-pages")] | length')"
+            echo "Pages artifacts visible to API: $count (check $attempt/15)"
+            if [ "$count" -ge 1 ]; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Pages artifact did not become visible after 30 seconds."
+          exit 1
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
@@ -104,4 +121,4 @@ jobs:
       - name: Retry failed jobs once
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh run rerun --failed "$GITHUB_RUN_ID"
+        run: gh run rerun --repo "$GITHUB_REPOSITORY" --failed "$GITHUB_RUN_ID"
