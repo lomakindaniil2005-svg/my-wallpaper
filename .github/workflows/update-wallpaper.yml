@@ -77,15 +77,26 @@ jobs:
           print("Verified manifest:", json.dumps(manifest, ensure_ascii=False))
           PY
       - name: Remove stale Pages artifacts from previous attempts
-        if: github.run_attempt > 1
+        if: ${{ github.run_attempt > 1 }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          artifact_ids="$(gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?per_page=100" --jq '.artifacts[] | select(.name == "github-pages") | .id')"
-          while IFS= read -r artifact_id; do
-            [ -n "$artifact_id" ] || continue
-            gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}"
-          done <<< "$artifact_ids"
+          endpoint="repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?per_page=100"
+          for attempt in $(seq 1 10); do
+            artifact_ids="$(gh api --paginate "$endpoint" --jq '.artifacts[] | select(.name == "github-pages") | .id')"
+            while IFS= read -r artifact_id; do
+              [ -n "$artifact_id" ] || continue
+              gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}"
+            done <<< "$artifact_ids"
+            count="$(gh api --paginate "$endpoint" --jq '[.artifacts[] | select(.name == "github-pages")] | length')"
+            echo "Stale Pages artifacts remaining: $count (check $attempt/10)"
+            if [ "$count" -eq 0 ]; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Could not clear stale Pages artifacts."
+          exit 1
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
