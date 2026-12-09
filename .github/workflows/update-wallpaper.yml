@@ -83,3 +83,16 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  recover-once:
+    # Automatically retry a failed build/deploy once. Never create an endless loop.
+    if: ${{ failure() && github.run_attempt < 2 }}
+    needs: build-and-deploy
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Retry failed jobs once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run rerun --failed "$GITHUB_RUN_ID"
