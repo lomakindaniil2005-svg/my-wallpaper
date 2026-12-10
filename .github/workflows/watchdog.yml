@@ -2,8 +2,8 @@ name: Wallpaper publication watchdog
 
 on:
   schedule:
-    # 00:15 Moscow time: verify that the pre-midnight publication is live.
-    - cron: "15 21 * * *"
+    # 23:35 Moscow time: verify tomorrow's wallpaper before the iPhone fetches at 00:00.
+    - cron: "35 20 * * *"
   workflow_dispatch:
 
 permissions:
@@ -15,22 +15,28 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Check today's published manifest
+      - name: Check the expected published manifest
         id: check
         run: |
-          today="$(TZ=Europe/Moscow date +%F)"
+          local_hour="$(TZ=Europe/Moscow date +%H)"
+          if [ "$local_hour" -ge 23 ]; then
+            expected_date="$(TZ=Europe/Moscow date -d tomorrow +%F)"
+          else
+            expected_date="$(TZ=Europe/Moscow date +%F)"
+          fi
+          echo "Expected wallpaper date: $expected_date (Moscow)"
           url="https://lomakindaniil2005-svg.github.io/my-wallpaper/manifest.json?watchdog=$(date +%s)"
           if ! curl --fail --silent --show-error --location --retry 3 --retry-delay 5 "$url" -o /tmp/manifest.json; then
             echo "stale=true" >> "$GITHUB_OUTPUT"
             echo "Manifest could not be fetched; recovery is required."
             exit 0
           fi
-          if python -c 'import json,sys; sys.exit(0 if json.load(open("/tmp/manifest.json", encoding="utf-8")).get("date") == sys.argv[1] else 1)' "$today"; then
+          if python -c 'import json,sys; sys.exit(0 if json.load(open("/tmp/manifest.json", encoding="utf-8")).get("date") == sys.argv[1] else 1)' "$expected_date"; then
             echo "stale=false" >> "$GITHUB_OUTPUT"
-            echo "Published wallpaper is current for $today (Moscow)."
+            echo "Published wallpaper is current for $expected_date (Moscow)."
           else
             echo "stale=true" >> "$GITHUB_OUTPUT"
-            echo "Published wallpaper is stale; expected $today (Moscow)."
+            echo "Published wallpaper is stale; expected $expected_date (Moscow)."
           fi
       - name: Trigger recovery generation
         if: steps.check.outputs.stale == 'true'
