@@ -18,7 +18,7 @@ on:
     - cron: "50 20 * * *"
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
   actions: write
@@ -251,6 +251,45 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+      - name: Record daily heartbeat to keep scheduled workflows active
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git checkout -B wallpaper-heartbeat origin/main
+            mkdir -p .github/wallpaper
+            python - <<'PY'
+            import json
+            from datetime import datetime
+            from zoneinfo import ZoneInfo
+            from pathlib import Path
+            data = {
+                "last_successful_publication": datetime.now(ZoneInfo("Europe/Moscow")).isoformat(),
+                "timezone": "Europe/Moscow",
+                "workflow_run_id": "${{ github.run_id }}",
+                "source_commit": "${{ github.sha }}",
+                "site": "https://lomakindaniil2005-svg.github.io/my-wallpaper/",
+                "image": "https://lomakindaniil2005-svg.github.io/my-wallpaper/wallpaper.png"
+            }
+            Path(".github/wallpaper/last-success.json").write_text(
+                json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+            )
+            PY
+            git add .github/wallpaper/last-success.json
+            git commit -m "chore: wallpaper publication heartbeat [skip ci]"
+            if git push origin HEAD:main; then
+              echo "Daily repository heartbeat committed; scheduled workflows will not become inactive."
+              exit 0
+            fi
+            echo "Heartbeat push conflict; retry $attempt/3."
+            sleep 3
+          done
+          echo "Could not write repository heartbeat."
+          exit 1
 
   recover-once:
     if: ${{ failure() && github.run_attempt < 2 && needs.build-and-deploy.result == 'failure' }}
