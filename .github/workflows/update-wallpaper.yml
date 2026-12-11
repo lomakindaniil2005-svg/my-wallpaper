@@ -5,8 +5,11 @@ on:
   push:
     branches: [main]
   schedule:
-    # 23:15 Moscow time: leave time for generation and a pre-midnight recovery check.
-    - cron: "15 20 * * *"
+    # Moscow: prepare tomorrow before midnight, then retry after midnight if GitHub delays a run.
+    - cron: "50 20 * * *"
+    - cron: "55 20 * * *"
+    - cron: "5 21 * * *"
+    - cron: "15 21 * * *"
 
 permissions:
   contents: read
@@ -19,7 +22,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  test-only:
+    # Ordinary code pushes must never overwrite the already-published daily wallpaper.
+    if: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, '[wallpaper-now]') }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install system font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core
+      - name: Install Python dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
   build-and-deploy:
+    # Publish only on schedule/manual dispatch, or on an explicitly marked one-time refresh.
+    if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, '[wallpaper-now]') }}
     timeout-minutes: 20
     environment:
       name: github-pages
@@ -39,13 +64,13 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install --disable-pip-version-check -r requirements.txt
       - name: Select wallpaper date
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[wallpaper-now]')
         run: |
           local_hour="$(TZ=Europe/Moscow date +%H)"
           if [ "$local_hour" -ge 23 ]; then
             target_date="$(TZ=Europe/Moscow date -d 'tomorrow' +%F)"
           else
-            # GitHub may start the scheduled job just after midnight.
+            # A delayed run after midnight must publish today's date.
             target_date="$(TZ=Europe/Moscow date +%F)"
           fi
           echo "FAKE_DATE=$target_date" >> "$GITHUB_ENV"
@@ -60,7 +85,9 @@ jobs:
         run: |
           python - <<'PY'
           import json
+          from datetime import datetime
           from pathlib import Path
+          from zoneinfo import ZoneInfo
           from PIL import Image
           image_path = Path("public/wallpaper.png")
           manifest_path = Path("public/manifest.json")
@@ -71,6 +98,9 @@ jobs:
           with Image.open(image_path) as image:
               assert image.format == "PNG" and image.size == (1320, 2868), image.size
           manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          today = datetime.now(ZoneInfo("Europe/Moscow")).date()
+          expected = today.fromisoformat(__import__("os").environ.get("FAKE_DATE", today.isoformat()))
+          assert manifest["date"] == expected.isoformat(), (manifest["date"], expected.isoformat())
           assert manifest["timezone"] == "Europe/Moscow"
           assert manifest["width"] == 1320 and manifest["height"] == 2868
           assert 0 <= manifest["days_remaining"] <= 366
@@ -116,14 +146,12 @@ jobs:
           done
           echo "Pages artifact did not become visible after 30 seconds."
           exit 1
-
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
 
   recover-once:
-    # Automatically retry a failed build/deploy once. Never create an endless loop.
-    if: ${{ failure() && github.run_attempt < 2 }}
+    if: ${{ failure() && github.run_attempt < 2 && needs.build-and-deploy.result == 'failure' }}
     needs: build-and-deploy
     runs-on: ubuntu-latest
     permissions:
