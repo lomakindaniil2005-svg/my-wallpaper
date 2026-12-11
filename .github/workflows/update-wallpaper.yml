@@ -184,6 +184,33 @@ jobs:
               done = list(pool.map(download, files))
           print(f"Preserved {len(done)} archive files and verified every SHA-256.")
           PY
+      - name: Optimize annual archive and refresh integrity hashes
+        run: python optimize_archive.py
+      - name: Verify published files and archive integrity
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          from PIL import Image
+          public = Path("public")
+          archive = json.loads((public / "archive-2026-2027.json").read_text(encoding="utf-8"))
+          assert archive["total_days"] == 385 and len(archive["files"]) == 385
+          total_bytes = 0
+          for item in archive["files"]:
+              path = public / item["url"].lstrip("/")
+              data = path.read_bytes()
+              assert hashlib.sha256(data).hexdigest() == item["sha256"], path
+              assert len(data) == item["bytes"], path
+              with Image.open(path) as image:
+                  assert image.format == "PNG" and image.size == (1320, 2868), path
+              total_bytes += len(data)
+          manifest = json.loads((public / "manifest.json").read_text(encoding="utf-8"))
+          wallpaper = (public / "wallpaper.png").read_bytes()
+          assert hashlib.sha256(wallpaper).hexdigest() == manifest["png_sha256"]
+          assert len(wallpaper) == manifest["png_bytes"]
+          assert total_bytes < 350_000_000, total_bytes
+          print(f"Verified live PNG and 385 archive images; archive is {total_bytes:,} bytes.")
+          PY
       - name: Remove stale Pages artifacts from previous attempts
         if: ${{ github.run_attempt > 1 }}
         env:
