@@ -53,7 +53,7 @@ jobs:
 
   build-and-deploy:
     # Publish only on schedule/manual dispatch, or on an explicitly marked one-time refresh.
-    if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, '[wallpaper-now]') }}
+    if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, '[wallpaper-now]') || contains(github.event.head_commit.message, '[year2027]') }}
     timeout-minutes: 360
     environment:
       name: github-pages
@@ -73,7 +73,7 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install --disable-pip-version-check -r requirements.txt
       - name: Select wallpaper date
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.generation_mode != 'year2027') || contains(github.event.head_commit.message, '[wallpaper-now]')
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.generation_mode != 'year2027') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[wallpaper-now]'))
         run: |
           local_hour="$(TZ=Europe/Moscow date +%H)"
           if [ "$local_hour" -ge 23 ]; then
@@ -87,12 +87,12 @@ jobs:
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Generate wallpaper
-        if: github.event_name != 'workflow_dispatch' || inputs.generation_mode != 'year2027'
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.generation_mode != 'year2027') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[wallpaper-now]'))
         run: python generate.py
         env:
           TIME_ZONE: Europe/Moscow
       - name: Generate complete 2027 archive
-        if: github.event_name == 'workflow_dispatch' && inputs.generation_mode == 'year2027'
+        if: (github.event_name == 'workflow_dispatch' && inputs.generation_mode == 'year2027') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[year2027]'))
         timeout-minutes: 350
         run: python generate_year.py
         env:
@@ -124,7 +124,7 @@ jobs:
           print("Verified manifest:", json.dumps(manifest, ensure_ascii=False))
           PY
       - name: Verify complete 2027 archive
-        if: github.event_name == 'workflow_dispatch' && inputs.generation_mode == 'year2027'
+        if: (github.event_name == 'workflow_dispatch' && inputs.generation_mode == 'year2027') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[year2027]'))
         run: |
           python - <<'PY'
           import json
