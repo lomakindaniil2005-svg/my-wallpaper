@@ -6,6 +6,7 @@
   3. Календарь 12 месяцев, одна точка = один день.
 """
 import calendar
+import hashlib
 import json
 import os
 from datetime import date, datetime
@@ -279,6 +280,8 @@ def main():
         "height": HEIGHT,
         "generated_at": datetime.now(ZoneInfo(TIME_ZONE)).isoformat(),
     }
+    manifest["png_sha256"] = hashlib.sha256(out.read_bytes()).hexdigest()
+    manifest["png_bytes"] = out.stat().st_size
     manifest_tmp = out_dir / "manifest.tmp.json"
     manifest_tmp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
                             encoding="utf-8")
