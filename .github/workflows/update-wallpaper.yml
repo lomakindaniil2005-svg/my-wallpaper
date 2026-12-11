@@ -4,12 +4,12 @@ on:
   workflow_dispatch:
     inputs:
       generation_mode:
-        description: 'daily = one image; year2027 = complete 2027 archive'
+        description: 'daily = one image; archive385 = 20 remaining 2026 days + all 365 days of 2027'
         required: true
         type: choice
         options:
           - daily
-          - year2027
+          - archive385
         default: daily
   push:
     branches: [main]
@@ -53,7 +53,7 @@ jobs:
 
   build-and-deploy:
     # Publish only on schedule/manual dispatch, or on an explicitly marked one-time refresh.
-    if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, '[wallpaper-now]') || contains(github.event.head_commit.message, '[year2027]') }}
+    if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, '[wallpaper-now]') || contains(github.event.head_commit.message, '[archive385]') }}
     timeout-minutes: 360
     environment:
       name: github-pages
@@ -73,7 +73,7 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install --disable-pip-version-check -r requirements.txt
       - name: Select wallpaper date
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.generation_mode != 'year2027') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[wallpaper-now]'))
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.generation_mode != 'archive385') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[wallpaper-now]'))
         run: |
           local_hour="$(TZ=Europe/Moscow date +%H)"
           if [ "$local_hour" -ge 23 ]; then
@@ -87,18 +87,18 @@ jobs:
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Generate wallpaper
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.generation_mode != 'year2027') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[wallpaper-now]'))
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.generation_mode != 'archive385') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[wallpaper-now]'))
         run: python generate.py
         env:
           TIME_ZONE: Europe/Moscow
-      - name: Generate complete 2027 archive
-        if: (github.event_name == 'workflow_dispatch' && inputs.generation_mode == 'year2027') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[year2027]'))
+      - name: Generate complete 2026–2027 archive (385 images)
+        if: (github.event_name == 'workflow_dispatch' && inputs.generation_mode == 'archive385') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[archive385]'))
         timeout-minutes: 350
         run: python generate_year.py
         env:
           TIME_ZONE: Europe/Moscow
       - name: Verify generated wallpaper and manifest
-        if: github.event_name != 'workflow_dispatch' || inputs.generation_mode != 'year2027'
+        if: github.event_name != 'workflow_dispatch' || inputs.generation_mode != 'archive385'
         run: |
           python - <<'PY'
           import json
@@ -123,24 +123,32 @@ jobs:
           assert 0 <= manifest["days_remaining"] <= 366
           print("Verified manifest:", json.dumps(manifest, ensure_ascii=False))
           PY
-      - name: Verify complete 2027 archive
-        if: (github.event_name == 'workflow_dispatch' && inputs.generation_mode == 'year2027') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[year2027]'))
+      - name: Verify complete 2026–2027 archive
+        if: (github.event_name == 'workflow_dispatch' && inputs.generation_mode == 'archive385') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[archive385]'))
         run: |
           python - <<'PY'
           import json
           from pathlib import Path
           from PIL import Image
-          root = Path("public/2027")
-          manifest = json.loads(Path("public/year-2027.json").read_text(encoding="utf-8"))
-          assert manifest["year"] == 2027 and manifest["days"] == 365
-          assert len(manifest["files"]) == 365
-          assert len(list(root.glob("wallpaper-2027-*.png"))) == 365
-          for item in manifest["files"]:
-              path = root / Path(item["url"]).name
+          archive = json.loads(Path("public/archive-2026-2027.json").read_text(encoding="utf-8"))
+          assert archive["start_date"] == "2026-12-12"
+          assert archive["end_date"] == "2027-12-31"
+          assert archive["total_days"] == 385
+          assert len(archive["files"]) == 385
+          assert len({item["date"] for item in archive["files"]}) == 385
+          expected_by_year = {2026: 20, 2027: 365}
+          for year, expected in expected_by_year.items():
+              manifest = json.loads(Path(f"public/year-{year}.json").read_text(encoding="utf-8"))
+              assert manifest["year"] == year and manifest["days"] == expected
+              assert len(manifest["files"]) == expected
+          for item in archive["files"]:
+              path = Path("public") / item["url"].lstrip("/")
               assert path.is_file() and path.stat().st_size > 100_000, path
+              import hashlib
+              assert hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"], path
               with Image.open(path) as im:
                   assert im.format == "PNG" and im.size == (1320, 2868), path
-          print("Verified all 365 wallpapers for 2027.")
+          print("Verified 385 wallpapers: 20 for 2026 and 365 for 2027.")
           PY
       - name: Remove stale Pages artifacts from previous attempts
         if: ${{ github.run_attempt > 1 }}
