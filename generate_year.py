@@ -56,7 +56,7 @@ def main():
         "files": entries,
     }
     tmp = OUT / f"year-{YEAR}.tmp.json"
-    tmp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    tmp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(OUT / f"year-{YEAR}.json")
     assert len(entries) == total
     assert len({item["date"] for item in entries}) == total
