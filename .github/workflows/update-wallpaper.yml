@@ -2,6 +2,15 @@ name: Update and publish personal wallpaper
 
 on:
   workflow_dispatch:
+    inputs:
+      generation_mode:
+        description: 'daily = one image; year2027 = complete 2027 archive'
+        required: true
+        type: choice
+        options:
+          - daily
+          - year2027
+        default: daily
   push:
     branches: [main]
   schedule:
@@ -64,7 +73,7 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install --disable-pip-version-check -r requirements.txt
       - name: Select wallpaper date
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[wallpaper-now]')
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.generation_mode != 'year2027') || contains(github.event.head_commit.message, '[wallpaper-now]')
         run: |
           local_hour="$(TZ=Europe/Moscow date +%H)"
           if [ "$local_hour" -ge 23 ]; then
@@ -78,10 +87,18 @@ jobs:
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Generate wallpaper
+        if: github.event_name != 'workflow_dispatch' || inputs.generation_mode != 'year2027'
         run: python generate.py
         env:
           TIME_ZONE: Europe/Moscow
+      - name: Generate complete 2027 archive
+        if: github.event_name == 'workflow_dispatch' && inputs.generation_mode == 'year2027'
+        timeout-minutes: 350
+        run: python generate_year.py
+        env:
+          TIME_ZONE: Europe/Moscow
       - name: Verify generated wallpaper and manifest
+        if: github.event_name != 'workflow_dispatch' || inputs.generation_mode != 'year2027'
         run: |
           python - <<'PY'
           import json
@@ -105,6 +122,25 @@ jobs:
           assert manifest["width"] == 1320 and manifest["height"] == 2868
           assert 0 <= manifest["days_remaining"] <= 366
           print("Verified manifest:", json.dumps(manifest, ensure_ascii=False))
+          PY
+      - name: Verify complete 2027 archive
+        if: github.event_name == 'workflow_dispatch' && inputs.generation_mode == 'year2027'
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from PIL import Image
+          root = Path("public/2027")
+          manifest = json.loads(Path("public/year-2027.json").read_text(encoding="utf-8"))
+          assert manifest["year"] == 2027 and manifest["days"] == 365
+          assert len(manifest["files"]) == 365
+          assert len(list(root.glob("wallpaper-2027-*.png"))) == 365
+          for item in manifest["files"]:
+              path = root / Path(item["url"]).name
+              assert path.is_file() and path.stat().st_size > 100_000, path
+              with Image.open(path) as im:
+                  assert im.format == "PNG" and im.size == (1320, 2868), path
+          print("Verified all 365 wallpapers for 2027.")
           PY
       - name: Remove stale Pages artifacts from previous attempts
         if: ${{ github.run_attempt > 1 }}
