@@ -15,6 +15,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      - name: Checkout
+        uses: actions/checkout@v4
       - name: Check the expected published manifest
         id: check
         run: |
@@ -42,10 +44,10 @@ jobs:
         if: steps.check.outputs.stale == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run update-wallpaper.yml --ref main
+        run: gh workflow run update-wallpaper.yml --repo "$GITHUB_REPOSITORY" --ref main
       - name: Report healthy publication
         if: steps.check.outputs.stale == 'false'
         run: echo "Wallpaper publication is healthy." >> "$GITHUB_STEP_SUMMARY"
       - name: Report recovery request
         if: steps.check.outputs.stale == 'true'
-        run: echo "A recovery generation was queued because the published manifest was missing or outdated." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "A recovery generation was queued because the nightly publication was missing or outdated." >> "$GITHUB_STEP_SUMMARY"
