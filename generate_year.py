@@ -65,7 +65,7 @@ def main():
             "files": entries,
         }
         tmp = OUT / f"year-{year}.tmp.json"
-        tmp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+        tmp.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         tmp.replace(OUT / f"year-{year}.json")
         year_manifests[str(year)] = {
             "days": len(entries),
@@ -89,7 +89,7 @@ def main():
         "files": all_entries,
     }
     tmp = OUT / "archive-2026-2027.tmp.json"
-    tmp.write_text(json.dumps(archive, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    tmp.write_text(json.dumps(archive, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     tmp.replace(OUT / "archive-2026-2027.json")
     print("ARCHIVE READY: 20 wallpapers for 2026 + 365 for 2027 = 385", flush=True)
 
