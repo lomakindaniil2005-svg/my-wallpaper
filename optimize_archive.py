@@ -34,6 +34,11 @@ def optimize(item):
         source.load()
         if source.format != "PNG" or source.size != (1320, 2868):
             raise ValueError(f"Unexpected image: {rel}: {source.format} {source.size}")
+        # Palette PNGs are already optimized. Avoid re-quantizing 385 files every night.
+        if source.mode == "P":
+            item["sha256"] = hashlib.sha256(original).hexdigest()
+            item["bytes"] = len(original)
+            return len(original), len(original)
         rgb = source.convert("RGB")
     palette = rgb.quantize(colors=256, method=Image.Quantize.MEDIANCUT,
                            dither=Image.Dither.FLOYDSTEINBERG)
