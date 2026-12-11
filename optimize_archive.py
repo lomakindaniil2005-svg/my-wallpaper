@@ -21,7 +21,7 @@ def atomic_json(path, value):
     tmp.replace(path)
 
 
-def optimize(item):
+def optimize(item, colors=256, force=False):
     rel = item["url"].lstrip("/")
     path = PUBLIC / rel
     if not path.is_file():
@@ -35,12 +35,12 @@ def optimize(item):
         if source.format != "PNG" or source.size != (1320, 2868):
             raise ValueError(f"Unexpected image: {rel}: {source.format} {source.size}")
         # Palette PNGs are already optimized. Avoid re-quantizing 385 files every night.
-        if source.mode == "P":
+        if source.mode == "P" and not force:
             item["sha256"] = hashlib.sha256(original).hexdigest()
             item["bytes"] = len(original)
             return len(original), len(original)
         rgb = source.convert("RGB")
-    palette = rgb.quantize(colors=256, method=Image.Quantize.MEDIANCUT,
+    palette = rgb.quantize(colors=colors, method=Image.Quantize.MEDIANCUT,
                            dither=Image.Dither.FLOYDSTEINBERG)
     tmp = path.with_suffix(".optimized.png")
     palette.save(tmp, format="PNG", optimize=True, compress_level=9)
@@ -67,9 +67,19 @@ def main():
         raise ValueError("Expected the complete 385-image archive")
     totals = [0, 0]
     for item in archive["files"]:
-        old, new = optimize(item)
+        old, new = optimize(item, colors=256)
         totals[0] += old
         totals[1] += new
+
+    # A fallback palette protects Pages size limits if a future design adds detail.
+    for colors in (128, 64):
+        if totals[1] <= 350_000_000:
+            break
+        print(f"Archive still exceeds 350 MB; reducing palette to {colors} colors.", flush=True)
+        totals[1] = 0
+        for item in archive["files"]:
+            _, new = optimize(item, colors=colors, force=True)
+            totals[1] += new
 
     for year, expected in EXPECTED.items():
         path = PUBLIC / f"year-{year}.json"
