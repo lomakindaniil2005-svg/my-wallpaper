@@ -252,8 +252,10 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
       - name: Record daily heartbeat to keep scheduled workflows active
+        if: always()
         env:
           GH_TOKEN: ${{ github.token }}
+          PUBLISH_STATUS: ${{ steps.deployment.outcome || 'not_reached' }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -268,7 +270,8 @@ jobs:
             from zoneinfo import ZoneInfo
             from pathlib import Path
             data = {
-                "last_successful_publication": datetime.now(ZoneInfo("Europe/Moscow")).isoformat(),
+                "last_workflow_activity": datetime.now(ZoneInfo("Europe/Moscow")).isoformat(),
+                "publication_step_status": "${{ env.PUBLISH_STATUS }}",
                 "timezone": "Europe/Moscow",
                 "workflow_run_id": "${{ github.run_id }}",
                 "source_commit": "${{ github.sha }}",
