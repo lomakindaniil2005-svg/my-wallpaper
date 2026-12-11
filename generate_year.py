@@ -6,7 +6,7 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from PIL import PngImagePlugin
+from PIL import Image, PngImagePlugin
 
 import generate
 
@@ -16,8 +16,41 @@ START = date(2026, 12, 12)
 END = date(2027, 12, 31)
 
 
+def write_current_wallpaper(current):
+    """Also publish the stable wallpaper.png + manifest.json used by iPhone shortcuts."""
+    moment = datetime(current.year, current.month, current.day, 12, tzinfo=ZONE)
+    image, counts, doy, days, pct = generate.build(moment)
+    target = OUT / "wallpaper.png"
+    tmp = OUT / "wallpaper.tmp.png"
+    image.save(tmp, "PNG", optimize=True)
+    with Image.open(tmp) as check:
+        check.verify()
+    with Image.open(tmp) as check:
+        assert check.format == "PNG" and check.size == (generate.WIDTH, generate.HEIGHT)
+    tmp.replace(target)
+    manifest = {
+        "date": current.isoformat(),
+        "timezone": "Europe/Moscow",
+        "year": current.year,
+        "day_of_year": doy,
+        "days_in_year": days,
+        "days_remaining": generate.countdown_days(moment),
+        "year_progress_percent": round(pct, 2),
+        "width": generate.WIDTH,
+        "height": generate.HEIGHT,
+        "generated_at": datetime.now(ZONE).isoformat(),
+        "calendar_days": sum(counts.values()),
+    }
+    tmp_json = OUT / "manifest.tmp.json"
+    tmp_json.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp_json.replace(OUT / "manifest.json")
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    today = datetime.now(ZONE).date()
+    if START <= today <= END:
+        write_current_wallpaper(today)
     by_year = {2026: [], 2027: []}
     total = (END - START).days + 1
     current = START
