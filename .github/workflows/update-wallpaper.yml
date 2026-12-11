@@ -34,6 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -58,6 +59,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -252,7 +254,7 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
       - name: Record daily heartbeat to keep scheduled workflows active
-        if: always()
+        if: always() && steps.checkout.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           PUBLISH_STATUS: ${{ steps.deployment.outcome || 'not_reached' }}
