@@ -1,0 +1,93 @@
+name: Extend committed wallpaper archive
+
+on:
+  schedule:
+    # 00:00 Moscow on January 1 and July 1.
+    - cron: "0 21 31 12 *"
+    - cron: "0 21 30 6 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: wallpaper-archive-extension
+  cancel-in-progress: false
+
+jobs:
+  extend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install system font
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fonts-dejavu-core
+      - name: Install Python dependencies
+        run: python -m pip install --disable-pip-version-check -r requirements.txt
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Generate rolling 18-month archive
+        run: python build_archive.py
+        env:
+          TIME_ZONE: Europe/Moscow
+      - name: Verify every committed archive image
+        run: |
+          python - <<'PY'
+          import hashlib, json
+          from datetime import date, timedelta
+          from pathlib import Path
+          from PIL import Image
+          root = Path("archive")
+          manifest = json.loads((root / "index.json").read_text(encoding="utf-8"))
+          assert manifest["timezone"] == "Europe/Moscow"
+          assert manifest["horizon_months"] == 18
+          assert manifest["width"] == 1320 and manifest["height"] == 2868
+          entries = manifest["files"]
+          assert len(entries) == manifest["total_days"] and entries
+          expected = date.fromisoformat(manifest["start_date"])
+          end = date.fromisoformat(manifest["end_date"])
+          assert entries[0]["date"] == expected.isoformat()
+          assert entries[-1]["date"] == end.isoformat()
+          assert len(entries) == (end - expected).days + 1
+          total = 0
+          for item in entries:
+              assert item["date"] == expected.isoformat(), item["date"]
+              path = Path(item["path"])
+              data = path.read_bytes()
+              assert len(data) == item["bytes"]
+              assert hashlib.sha256(data).hexdigest() == item["sha256"]
+              with Image.open(path) as image:
+                  image.verify()
+              with Image.open(path) as image:
+                  assert image.format == "PNG" and image.size == (1320, 2868)
+              total += len(data)
+              expected += timedelta(days=1)
+          assert total == manifest["total_bytes"]
+          print(f"Verified {len(entries)} committed PNGs ({total:,} bytes), "
+                f"{manifest['start_date']} to {manifest['end_date']}.")
+          PY
+      - name: Commit archive to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive/
+          if git diff --cached --quiet; then
+            echo "Archive content unchanged."
+          else
+            git commit -m "chore: extend committed wallpaper archive 18 months"
+            git push origin HEAD:main
+          fi
+      - name: Publish updated archive through GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run update-wallpaper.yml --repo "$GITHUB_REPOSITORY" --ref main -f generation_mode=daily
