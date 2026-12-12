@@ -53,7 +53,7 @@ jobs:
           else
             echo "No previous archive found; creating the initial 18-month archive."
           fi
-      - name: Generate rolling 18-month archive
+      - name: Generate rolling 12-month archive
         run: python build_archive.py
         env:
           TIME_ZONE: Europe/Moscow
@@ -107,7 +107,7 @@ jobs:
           mkdir -p archive
           cp -a "$RUNNER_TEMP/wallpaper-archive/." archive/
           git add archive/
-          git commit -m "chore: refresh rolling 18-month wallpaper archive"
+          git commit -m "chore: refresh rolling 12-month wallpaper archive"
           git push --force origin HEAD:wallpaper-archive
           git fetch origin main
           git checkout -B main origin/main
