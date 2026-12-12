@@ -108,3 +108,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run update-wallpaper.yml --repo "$GITHUB_REPOSITORY" --ref main -f generation_mode=daily
+
+  recover-once:
+    if: ${{ failure() && github.run_attempt < 2 && needs.extend.result == 'failure' }}
+    needs: extend
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Retry failed archive extension jobs once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run rerun --repo "$GITHUB_REPOSITORY" --failed "$GITHUB_RUN_ID"
