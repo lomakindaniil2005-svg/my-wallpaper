@@ -21,13 +21,13 @@ permissions:
   actions: write
 
 concurrency:
-  group: wallpaper-archive-extension
+  group: wallpaper-archive-extension-v2
   cancel-in-progress: false
 
 jobs:
   extend:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 120
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
