@@ -12,6 +12,8 @@ on:
       - "build_archive.py"
       - "generate.py"
       - "requirements.txt"
+      - "assets/**"
+      - "fonts/**"
 
 permissions:
   contents: write
