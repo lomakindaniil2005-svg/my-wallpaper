@@ -13,7 +13,7 @@ on:
   push:
     branches: [main]
   schedule:
-    # Prepare tomorrow before midnight Moscow time.
+    # Prepare tomorrow before midnight Moscow time; heartbeat heredoc is aligned for bash.
     - cron: "50 20 * * *"
 
 permissions:
