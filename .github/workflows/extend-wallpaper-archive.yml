@@ -79,6 +79,7 @@ jobs:
               total += len(data)
               expected += timedelta(days=1)
           assert total == manifest["total_bytes"]
+          assert total < 350_000_000, f"Archive exceeds safe Pages size: {total:,} bytes"
           print(f"Verified {len(entries)} committed PNGs ({total:,} bytes), "
                 f"{manifest['start_date']} to {manifest['end_date']}.")
           PY
