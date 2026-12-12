@@ -80,8 +80,10 @@ jobs:
           echo "Wallpaper target date: $target_date (Moscow)"
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
-      - name: Copy committed archive into Pages output
+      - name: Fetch committed archive branch into Pages output
         run: |
+          git fetch origin wallpaper-archive --depth=1
+          git archive origin/wallpaper-archive archive | tar -x
           test -s archive/index.json
           mkdir -p public/archive
           cp -a archive/. public/archive/
