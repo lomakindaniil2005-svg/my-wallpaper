@@ -1,6 +1,6 @@
 """Build a committed rolling archive of pre-rendered daily wallpapers.
 
-The archive always covers today through 12 calendar months ahead (exclusive end),
+The archive covers today through the day before the same date next year (12 calendar months),
 using Moscow dates. Existing valid PNGs from the previous archive are reused;
 only newly added dates are rendered.
 """
