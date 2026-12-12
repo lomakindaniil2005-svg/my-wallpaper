@@ -67,7 +67,7 @@ jobs:
           root = Path("archive")
           manifest = json.loads((root / "index.json").read_text(encoding="utf-8"))
           assert manifest["timezone"] == "Europe/Moscow"
-          assert manifest["horizon_months"] == 18
+          assert manifest["horizon_months"] == 12
           assert manifest["width"] == 1320 and manifest["height"] == 2868
           entries = manifest["files"]
           assert len(entries) == manifest["total_days"] and entries
