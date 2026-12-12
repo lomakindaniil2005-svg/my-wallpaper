@@ -100,10 +100,12 @@ jobs:
           git push --force origin HEAD:wallpaper-archive
           git fetch origin main
           git checkout -B main origin/main
-          if [ -d archive ]; then
+          if git ls-files --error-unmatch archive/index.json >/dev/null 2>&1; then
             git rm -r archive/
             git commit -m "chore: keep generated wallpaper PNGs on archive branch"
             git push origin HEAD:main
+          else
+            echo "Main branch is already free of generated archive binaries."
           fi
       - name: Publish updated archive through GitHub Pages
         env:
