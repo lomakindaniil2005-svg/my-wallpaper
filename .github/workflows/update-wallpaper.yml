@@ -108,6 +108,7 @@ jobs:
           with Image.open(public / "wallpaper.png") as image:
               assert image.format == "PNG" and image.size == (1320, 2868)
           archive = json.loads((public / "archive" / "index.json").read_text(encoding="utf-8"))
+          assert archive["horizon_months"] == 12
           assert archive["start_date"] <= expected <= archive["end_date"]
           assert expected in {item["date"] for item in archive["files"]}
           print(f"Verified pre-generated wallpaper {expected} and {archive['total_days']} committed archive dates.")
