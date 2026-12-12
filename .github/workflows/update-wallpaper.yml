@@ -4,17 +4,16 @@ on:
   workflow_dispatch:
     inputs:
       generation_mode:
-        description: 'daily = one image; archive385 = 20 remaining 2026 days + all 365 days of 2027'
+        description: 'daily = publish the pre-generated image for today'
         required: true
         type: choice
         options:
           - daily
-          - archive385
         default: daily
   push:
     branches: [main]
   schedule:
-    # Moscow: prepare tomorrow before midnight, then retry after midnight if GitHub delays a run.
+    # Prepare tomorrow before midnight Moscow time.
     - cron: "50 20 * * *"
 
 permissions:
@@ -29,12 +28,10 @@ concurrency:
 
 jobs:
   test-only:
-    # Ordinary code pushes must never overwrite the already-published daily wallpaper.
     if: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, '[wallpaper-now]') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        id: checkout
         uses: actions/checkout@v4
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -50,9 +47,8 @@ jobs:
         run: python -m unittest discover -s tests -v
 
   build-and-deploy:
-    # Publish only on schedule/manual dispatch, or on an explicitly marked one-time refresh.
-    if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, '[wallpaper-now]') || contains(github.event.head_commit.message, '[archive385]') }}
-    timeout-minutes: ${{ (github.event_name == 'workflow_dispatch' && inputs.generation_mode == 'archive385' || github.event_name == 'push' && contains(github.event.head_commit.message, '[archive385]')) && 350 || 60 }}
+    if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, '[wallpaper-now]') }}
+    timeout-minutes: 60
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -72,191 +68,58 @@ jobs:
       - name: Install Python dependencies
         run: python -m pip install --disable-pip-version-check -r requirements.txt
       - name: Select wallpaper date
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.generation_mode != 'archive385') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[wallpaper-now]'))
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[wallpaper-now]'))
         run: |
           local_hour="$(TZ=Europe/Moscow date +%H)"
           if [ "$local_hour" -ge 23 ]; then
             target_date="$(TZ=Europe/Moscow date -d 'tomorrow' +%F)"
           else
-            # A delayed run after midnight must publish today's date.
             target_date="$(TZ=Europe/Moscow date +%F)"
           fi
           echo "FAKE_DATE=$target_date" >> "$GITHUB_ENV"
-          echo "Wallpaper target date: $target_date (Moscow time)"
+          echo "Wallpaper target date: $target_date (Moscow)"
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
-      - name: Generate wallpaper
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.generation_mode != 'archive385') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[wallpaper-now]'))
-        run: python generate.py
-        env:
-          TIME_ZONE: Europe/Moscow
-      - name: Generate complete 2026–2027 archive (385 images)
-        if: (github.event_name == 'workflow_dispatch' && inputs.generation_mode == 'archive385') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[archive385]'))
-        timeout-minutes: 350
-        run: python generate_year.py
-        env:
-          TIME_ZONE: Europe/Moscow
-      - name: Verify generated wallpaper and manifest
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.generation_mode != 'archive385') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[wallpaper-now]'))
+      - name: Copy committed archive into Pages output
+        run: |
+          test -s archive/index.json
+          mkdir -p public/archive
+          cp -a archive/. public/archive/
+      - name: Publish pre-generated wallpaper
+        run: python publish_daily.py
+      - name: Verify exact daily PNG and archive
         run: |
           python - <<'PY'
-          import json
-          from datetime import datetime
-          from pathlib import Path
-          from zoneinfo import ZoneInfo
-          from PIL import Image
-          image_path = Path("public/wallpaper.png")
-          manifest_path = Path("public/manifest.json")
-          assert image_path.is_file() and image_path.stat().st_size > 100_000
-          assert manifest_path.is_file()
-          with Image.open(image_path) as image:
-              image.verify()
-          with Image.open(image_path) as image:
-              assert image.format == "PNG" and image.size == (1320, 2868), image.size
-          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-          today = datetime.now(ZoneInfo("Europe/Moscow")).date()
-          expected = today.fromisoformat(__import__("os").environ.get("FAKE_DATE", today.isoformat()))
-          assert manifest["date"] == expected.isoformat(), (manifest["date"], expected.isoformat())
-          assert manifest["timezone"] == "Europe/Moscow"
-          assert manifest["width"] == 1320 and manifest["height"] == 2868
-          assert 0 <= manifest["days_remaining"] <= 366
-          print("Verified manifest:", json.dumps(manifest, ensure_ascii=False))
-          PY
-      - name: Verify complete 2026–2027 archive
-        if: (github.event_name == 'workflow_dispatch' && inputs.generation_mode == 'archive385') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[archive385]'))
-        run: |
-          python - <<'PY'
-          import json
-          from pathlib import Path
-          from PIL import Image
-          archive = json.loads(Path("public/archive-2026-2027.json").read_text(encoding="utf-8"))
-          assert archive["start_date"] == "2026-12-12"
-          assert archive["end_date"] == "2027-12-31"
-          assert archive["total_days"] == 385
-          assert len(archive["files"]) == 385
-          assert len({item["date"] for item in archive["files"]}) == 385
-          expected_by_year = {2026: 20, 2027: 365}
-          for year, expected in expected_by_year.items():
-              manifest = json.loads(Path(f"public/year-{year}.json").read_text(encoding="utf-8"))
-              assert manifest["year"] == year and manifest["days"] == expected
-              assert len(manifest["files"]) == expected
-          for item in archive["files"]:
-              path = Path("public") / item["url"].lstrip("/")
-              assert path.is_file() and path.stat().st_size > 100_000, path
-              import hashlib
-              assert hashlib.sha256(path.read_bytes()).hexdigest() == item["sha256"], path
-              with Image.open(path) as im:
-                  assert im.format == "PNG" and im.size == (1320, 2868), path
-          print("Verified 385 wallpapers: 20 for 2026 and 365 for 2027.")
-          PY
-      - name: Preserve published annual archive during daily updates
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.generation_mode != 'archive385') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[wallpaper-now]'))
-        run: |
-          python - <<'PY'
-          import concurrent.futures, hashlib, json, urllib.request
-          from pathlib import Path
-          base = "https://lomakindaniil2005-svg.github.io/my-wallpaper"
-          out = Path("public")
-          req = urllib.request.Request(base + "/archive-2026-2027.json?refresh=" + str(__import__("time").time_ns()), headers={"Cache-Control":"no-cache"})
-          with urllib.request.urlopen(req, timeout=60) as response:
-              archive = json.load(response)
-          assert archive["total_days"] == 385 and len(archive["files"]) == 385
-          files = list(archive["files"])
-          files += [
-              {"url": "/archive-2026-2027.json"},
-              {"url": "/year-2026.json"},
-              {"url": "/year-2027.json"},
-          ]
-          def download(item):
-              rel = item["url"].lstrip("/")
-              target = out / rel
-              target.parent.mkdir(parents=True, exist_ok=True)
-              url = base + item["url"] + "?preserve=" + str(__import__("time").time_ns())
-              with urllib.request.urlopen(url, timeout=120) as response:
-                  data = response.read()
-              if "sha256" in item:
-                  assert hashlib.sha256(data).hexdigest() == item["sha256"], rel
-              assert len(data) > 100_000 if "sha256" in item else len(data) > 20
-              target.write_bytes(data)
-              return rel
-          with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
-              done = list(pool.map(download, files))
-          print(f"Preserved {len(done)} archive files and verified every SHA-256.")
-          PY
-      - name: Optimize annual archive and refresh integrity hashes
-        run: python optimize_archive.py
-      - name: Verify published files and archive integrity
-        run: |
-          python - <<'PY'
-          import hashlib, json
+          import hashlib, json, os
           from pathlib import Path
           from PIL import Image
           public = Path("public")
-          archive = json.loads((public / "archive-2026-2027.json").read_text(encoding="utf-8"))
-          assert archive["total_days"] == 385 and len(archive["files"]) == 385
-          total_bytes = 0
-          for item in archive["files"]:
-              path = public / item["url"].lstrip("/")
-              data = path.read_bytes()
-              assert hashlib.sha256(data).hexdigest() == item["sha256"], path
-              assert len(data) == item["bytes"], path
-              with Image.open(path) as image:
-                  assert image.format == "PNG" and image.size == (1320, 2868), path
-              total_bytes += len(data)
           manifest = json.loads((public / "manifest.json").read_text(encoding="utf-8"))
-          wallpaper = (public / "wallpaper.png").read_bytes()
-          assert hashlib.sha256(wallpaper).hexdigest() == manifest["png_sha256"]
-          assert len(wallpaper) == manifest["png_bytes"]
-          assert total_bytes < 350_000_000, total_bytes
-          print(f"Verified live PNG and 385 archive images; archive is {total_bytes:,} bytes.")
+          expected = os.environ["FAKE_DATE"]
+          assert manifest["date"] == expected, (manifest["date"], expected)
+          assert manifest["timezone"] == "Europe/Moscow"
+          png = (public / "wallpaper.png").read_bytes()
+          assert hashlib.sha256(png).hexdigest() == manifest["png_sha256"]
+          assert len(png) == manifest["png_bytes"]
+          with Image.open(public / "wallpaper.png") as image:
+              image.verify()
+          with Image.open(public / "wallpaper.png") as image:
+              assert image.format == "PNG" and image.size == (1320, 2868)
+          archive = json.loads((public / "archive" / "index.json").read_text(encoding="utf-8"))
+          assert archive["start_date"] <= expected <= archive["end_date"]
+          assert expected in {item["date"] for item in archive["files"]}
+          print(f"Verified pre-generated wallpaper {expected} and {archive['total_days']} committed archive dates.")
           PY
-      - name: Remove stale Pages artifacts from previous attempts
-        if: ${{ github.run_attempt > 1 }}
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          endpoint="repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?per_page=100"
-          for attempt in $(seq 1 10); do
-            artifact_ids="$(gh api --paginate "$endpoint" --jq '.artifacts[] | select(.name == "github-pages") | .id')"
-            while IFS= read -r artifact_id; do
-              [ -n "$artifact_id" ] || continue
-              gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}"
-            done <<< "$artifact_ids"
-            count="$(gh api --paginate "$endpoint" --jq '[.artifacts[] | select(.name == "github-pages")] | length')"
-            echo "Stale Pages artifacts remaining: $count (check $attempt/10)"
-            if [ "$count" -eq 0 ]; then
-              exit 0
-            fi
-            sleep 2
-          done
-          echo "Could not clear stale Pages artifacts."
-          exit 1
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: public
-      - name: Wait for Pages artifact indexing
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          endpoint="repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?per_page=100"
-          for attempt in $(seq 1 15); do
-            count="$(gh api --paginate "$endpoint" --jq '[.artifacts[] | select(.name == "github-pages")] | length')"
-            echo "Pages artifacts visible to API: $count (check $attempt/15)"
-            if [ "$count" -ge 1 ]; then
-              exit 0
-            fi
-            sleep 2
-          done
-          echo "Pages artifact did not become visible after 30 seconds."
-          exit 1
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-      - name: Record daily heartbeat to keep scheduled workflows active
+      - name: Record daily heartbeat
         if: always() && steps.checkout.outcome == 'success'
         env:
-          GH_TOKEN: ${{ github.token }}
           PUBLISH_STATUS: ${{ steps.deployment.outcome || 'not_reached' }}
         run: |
           set -euo pipefail
@@ -267,13 +130,13 @@ jobs:
             git checkout -B wallpaper-heartbeat origin/main
             mkdir -p .github/wallpaper
             python - <<'PY'
-            import json
+            import json, os
             from datetime import datetime
-            from zoneinfo import ZoneInfo
             from pathlib import Path
+            from zoneinfo import ZoneInfo
             data = {
                 "last_workflow_activity": datetime.now(ZoneInfo("Europe/Moscow")).isoformat(),
-                "publication_step_status": "${{ env.PUBLISH_STATUS }}",
+                "publication_step_status": os.environ["PUBLISH_STATUS"],
                 "timezone": "Europe/Moscow",
                 "workflow_run_id": "${{ github.run_id }}",
                 "source_commit": "${{ github.sha }}",
@@ -287,7 +150,7 @@ jobs:
             git add .github/wallpaper/last-success.json
             git commit -m "chore: wallpaper publication heartbeat [skip ci]"
             if git push origin HEAD:main; then
-              echo "Daily repository heartbeat committed; scheduled workflows will not become inactive."
+              echo "Daily repository heartbeat committed."
               exit 0
             fi
             echo "Heartbeat push conflict; retry $attempt/3."
