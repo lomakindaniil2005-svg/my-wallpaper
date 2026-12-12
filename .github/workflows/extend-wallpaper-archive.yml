@@ -12,7 +12,6 @@ on:
       - "build_archive.py"
       - "generate.py"
       - "requirements.txt"
-      - ".github/workflows/extend-wallpaper-archive.yml"
 
 permissions:
   contents: write
@@ -90,6 +89,7 @@ jobs:
           cp -a archive/. "$RUNNER_TEMP/wallpaper-archive/"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git branch -D wallpaper-archive 2>/dev/null || true
           git checkout --orphan wallpaper-archive
           git rm -rf . >/dev/null 2>&1 || true
           mkdir -p archive
