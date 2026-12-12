@@ -6,6 +6,13 @@ on:
     - cron: "0 21 31 12 *"
     - cron: "0 21 30 6 *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "build_archive.py"
+      - "generate.py"
+      - "requirements.txt"
+      - ".github/workflows/extend-wallpaper-archive.yml"
 
 permissions:
   contents: write
