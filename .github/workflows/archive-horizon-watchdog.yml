@@ -30,7 +30,11 @@ jobs:
             echo "Archive branch is missing."
             exit 0
           fi
-          git show origin/wallpaper-archive:archive/index.json > /tmp/archive-index.json
+          if ! git show origin/wallpaper-archive:archive/index.json > /tmp/archive-index.json; then
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+            echo "Archive index is missing."
+            exit 0
+          fi
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import json
           from datetime import date, timedelta
