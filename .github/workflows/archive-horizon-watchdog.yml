@@ -1,0 +1,94 @@
+name: Wallpaper archive horizon watchdog
+
+on:
+  schedule:
+    # 00:30 Moscow on the first day of each month.
+    - cron: "30 21 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: wallpaper-archive-watchdog
+  cancel-in-progress: false
+
+jobs:
+  verify-horizon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Inspect committed archive branch
+        id: check
+        run: |
+          set -euo pipefail
+          if ! git fetch origin wallpaper-archive --depth=1; then
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+            echo "Archive branch is missing."
+            exit 0
+          fi
+          git show origin/wallpaper-archive:archive/index.json > /tmp/archive-index.json
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from datetime import date, timedelta
+          from pathlib import Path
+          import calendar
+          from zoneinfo import ZoneInfo
+          from datetime import datetime
+          data = json.loads(Path("/tmp/archive-index.json").read_text(encoding="utf-8"))
+          today = datetime.now(ZoneInfo("Europe/Moscow")).date()
+          month_index = today.year * 12 + today.month - 1 + 12
+          year, month0 = divmod(month_index, 12)
+          month = month0 + 1
+          end_month = date(year, month, min(today.day, calendar.monthrange(year, month)[1]))
+          required_end = end_month - timedelta(days=1)
+          dates = {item["date"] for item in data.get("files", [])}
+          healthy = (
+              data.get("timezone") == "Europe/Moscow"
+              and data.get("horizon_months") == 18
+              and data.get("start_date") <= today.isoformat() <= data.get("end_date")
+              and data.get("end_date", "") >= required_end.isoformat()
+              and today.isoformat() in dates
+              and len(dates) == data.get("total_days")
+          )
+          print(f"stale={'false' if healthy else 'true'}")
+          print(f"expected_end={required_end.isoformat()}")
+          print(f"actual_end={data.get('end_date')}")
+          print(f"archive_days={data.get('total_days')}")
+          PY
+      - name: Avoid duplicate archive extension runs
+        if: steps.check.outputs.stale == 'true'
+        id: active
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for status in queued in_progress; do
+            count="$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/extend-wallpaper-archive.yml/runs?branch=main&status=$status&per_page=20" --jq '.workflow_runs | length')"
+            echo "$status extension runs: $count"
+            if [ "$count" -gt 0 ]; then
+              echo "active=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          done
+          echo "active=false" >> "$GITHUB_OUTPUT"
+      - name: Request archive recovery
+        if: steps.check.outputs.stale == 'true' && steps.active.outputs.active == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run extend-wallpaper-archive.yml --repo "$GITHUB_REPOSITORY" --ref main
+      - name: Report result
+        if: always()
+        run: |
+          if [ "${{ steps.check.outputs.stale }}" = "false" ]; then
+            echo "Committed archive horizon is healthy." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "${{ steps.active.outputs.active }}" = "true" ]; then
+            echo "Archive is short or missing; an extension run is already active." >> "$GITHUB_STEP_SUMMARY"
+          elif [ "${{ steps.check.outputs.stale }}" = "true" ]; then
+            echo "Archive was short or missing; an extension run was requested." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Watchdog could not complete; the next monthly check will retry." >> "$GITHUB_STEP_SUMMARY"
+          fi
