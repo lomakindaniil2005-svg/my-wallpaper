@@ -83,15 +83,25 @@ jobs:
           print(f"Verified {len(entries)} committed PNGs ({total:,} bytes), "
                 f"{manifest['start_date']} to {manifest['end_date']}.")
           PY
-      - name: Commit archive to repository
+      - name: Store archive in its dedicated repository branch
         run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/wallpaper-archive"
+          cp -a archive/. "$RUNNER_TEMP/wallpaper-archive/"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan wallpaper-archive
+          git rm -rf . >/dev/null 2>&1 || true
+          mkdir -p archive
+          cp -a "$RUNNER_TEMP/wallpaper-archive/." archive/
           git add archive/
-          if git diff --cached --quiet; then
-            echo "Archive content unchanged."
-          else
-            git commit -m "chore: extend committed wallpaper archive 18 months"
+          git commit -m "chore: refresh rolling 18-month wallpaper archive"
+          git push --force origin HEAD:wallpaper-archive
+          git fetch origin main
+          git checkout -B main origin/main
+          if [ -d archive ]; then
+            git rm -r archive/
+            git commit -m "chore: keep generated wallpaper PNGs on archive branch"
             git push origin HEAD:main
           fi
       - name: Publish updated archive through GitHub Pages
