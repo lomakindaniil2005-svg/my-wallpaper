@@ -2,7 +2,7 @@ name: Wallpaper archive horizon watchdog
 
 on:
   schedule:
-    # 00:30 Moscow every day; only dispatches an extension if the 18-month horizon is short.
+    # 00:30 Moscow every day; only dispatches an extension if the 12-month horizon is short.
     - cron: "30 21 * * *"
   workflow_dispatch:
 
