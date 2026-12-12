@@ -1,12 +1,12 @@
 """Build a committed rolling archive of pre-rendered daily wallpapers.
 
 The archive always covers today through 18 calendar months ahead (exclusive end),
-using Moscow dates. Files are committed to the repository and then served by Pages.
+using Moscow dates. Existing valid PNGs from the previous archive are reused;
+only newly added dates are rendered.
 """
 import calendar
 import hashlib
 import json
-import shutil
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -34,6 +34,27 @@ def date_range(start, end):
     while current <= end:
         yield current
         current += timedelta(days=1)
+
+
+def valid_existing_entry(entry, target_date):
+    try:
+        if entry.get("date") != target_date.isoformat():
+            return False
+        relative = Path(entry["path"])
+        if relative.parts[0] != "archive" or ".." in relative.parts:
+            return False
+        path = ROOT / relative
+        data = path.read_bytes()
+        if len(data) != entry["bytes"]:
+            return False
+        if hashlib.sha256(data).hexdigest() != entry["sha256"]:
+            return False
+        with Image.open(path) as check:
+            check.verify()
+        with Image.open(path) as check:
+            return check.format == "PNG" and check.size == (generate.WIDTH, generate.HEIGHT)
+    except (KeyError, OSError, ValueError, TypeError):
+        return False
 
 
 def render_optimized(target_date):
@@ -92,24 +113,54 @@ def main():
     if not dates or dates[0] != today:
         raise RuntimeError("Archive date range is invalid")
 
-    if ARCHIVE.exists():
-        shutil.rmtree(ARCHIVE)
-    ARCHIVE.mkdir(parents=True)
+    previous = {}
+    old_index = ARCHIVE / "index.json"
+    if old_index.is_file():
+        try:
+            old_manifest = json.loads(old_index.read_text(encoding="utf-8"))
+            if (old_manifest.get("timezone") == "Europe/Moscow"
+                    and old_manifest.get("width") == generate.WIDTH
+                    and old_manifest.get("height") == generate.HEIGHT):
+                previous = {item["date"]: item for item in old_manifest.get("files", [])}
+        except (OSError, ValueError, TypeError):
+            print("Previous archive index is invalid; all dates will be regenerated.", flush=True)
 
+    ARCHIVE.mkdir(parents=True, exist_ok=True)
     entries = []
+    reused = 0
+    generated = 0
     total_bytes = 0
+    keep_paths = set()
+
     for number, target_date in enumerate(dates, 1):
-        entry = render_optimized(target_date)
+        old = previous.get(target_date.isoformat())
+        if old and valid_existing_entry(old, target_date):
+            entry = old
+            reused += 1
+        else:
+            entry = render_optimized(target_date)
+            generated += 1
         entries.append(entry)
+        keep_paths.add(entry["path"])
         total_bytes += entry["bytes"]
         if number % 25 == 0 or number == len(dates):
-            print(f"Generated {number}/{len(dates)}: {target_date.isoformat()} "
-                  f"({total_bytes:,} PNG bytes)", flush=True)
+            print(f"Prepared {number}/{len(dates)}: {target_date.isoformat()} "
+                  f"(reused {reused}, rendered {generated}, {total_bytes:,} PNG bytes)",
+                  flush=True)
 
     expected_dates = [item.isoformat() for item in dates]
     actual_dates = [item["date"] for item in entries]
     if actual_dates != expected_dates:
         raise RuntimeError("Archive contains missing, duplicate, or unordered dates")
+
+    # Drop expired dates only after the new rolling window is complete.
+    for path in ARCHIVE.rglob("*.png"):
+        if path.relative_to(ROOT).as_posix() not in keep_paths:
+            path.unlink()
+    for directory in sorted((p for p in ARCHIVE.rglob("*") if p.is_dir()),
+                            key=lambda p: len(p.parts), reverse=True):
+        if not any(directory.iterdir()):
+            directory.rmdir()
 
     manifest = {
         "schema_version": 1,
@@ -122,14 +173,16 @@ def main():
         "width": generate.WIDTH,
         "height": generate.HEIGHT,
         "total_bytes": total_bytes,
+        "reused_files": reused,
+        "rendered_files": generated,
         "files": entries,
     }
     tmp_manifest = ARCHIVE / "index.tmp.json"
     tmp_manifest.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
                             encoding="utf-8")
     tmp_manifest.replace(ARCHIVE / "index.json")
-    print(f"ARCHIVE READY: {len(entries)} daily PNG files, {today} through {end}, "
-          f"{total_bytes:,} bytes.", flush=True)
+    print(f"ARCHIVE READY: {len(entries)} daily PNG files, {today} through {end}; "
+          f"{reused} reused, {generated} rendered, {total_bytes:,} bytes.", flush=True)
 
 
 if __name__ == "__main__":
