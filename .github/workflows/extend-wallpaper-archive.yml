@@ -13,6 +13,8 @@ on:
       - "requirements.txt"
       - "assets/**"
       - "fonts/**"
+      - "build_archive.py"
+      - ".github/workflows/extend-wallpaper-archive.yml"
 
 permissions:
   contents: write
@@ -51,7 +53,7 @@ jobs:
           elif [ -s archive/index.json ]; then
             echo "Existing archive on main restored; it will be migrated to the dedicated archive branch."
           else
-            echo "No previous archive found; creating the initial 18-month archive."
+            echo "No previous archive found; creating the initial 12-month archive."
           fi
       - name: Generate rolling 12-month archive
         run: python build_archive.py
