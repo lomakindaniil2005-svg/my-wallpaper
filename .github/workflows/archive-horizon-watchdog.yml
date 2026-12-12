@@ -2,8 +2,8 @@ name: Wallpaper archive horizon watchdog
 
 on:
   schedule:
-    # 00:30 Moscow on the first day of each month.
-    - cron: "30 21 1 * *"
+    # 00:30 Moscow every day; only dispatches an extension if the 18-month horizon is short.
+    - cron: "30 21 * * *"
   workflow_dispatch:
 
 permissions:
@@ -49,8 +49,10 @@ jobs:
           healthy = (
               data.get("timezone") == "Europe/Moscow"
               and data.get("horizon_months") == 18
-              and data.get("start_date") <= today.isoformat() <= data.get("end_date")
-              and data.get("end_date", "") >= required_end.isoformat()
+              and isinstance(data.get("start_date"), str)
+              and isinstance(data.get("end_date"), str)
+              and data["start_date"] <= today.isoformat() <= data["end_date"]
+              and data["end_date"] >= required_end.isoformat()
               and today.isoformat() in dates
               and len(dates) == data.get("total_days")
           )
