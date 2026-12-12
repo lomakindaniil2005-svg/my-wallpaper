@@ -47,9 +47,11 @@ jobs:
         run: |
           if git fetch origin wallpaper-archive --depth=1; then
             git archive origin/wallpaper-archive archive | tar -x
-            echo "Previous archive restored; overlapping daily PNGs will be reused."
+            echo "Previous archive branch restored; overlapping daily PNGs will be reused."
+          elif [ -s archive/index.json ]; then
+            echo "Existing archive on main restored; it will be migrated to the dedicated archive branch."
           else
-            echo "No previous archive branch; creating the initial 18-month archive."
+            echo "No previous archive found; creating the initial 18-month archive."
           fi
       - name: Generate rolling 18-month archive
         run: python build_archive.py
