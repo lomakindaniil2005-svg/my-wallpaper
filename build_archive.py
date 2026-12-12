@@ -18,7 +18,7 @@ import generate
 ROOT = Path(__file__).parent
 ARCHIVE = ROOT / "archive"
 ZONE = ZoneInfo("Europe/Moscow")
-HORIZON_MONTHS = 18
+HORIZON_MONTHS = 12
 
 
 def add_months(value, months):
