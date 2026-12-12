@@ -52,7 +52,7 @@ jobs:
           dates = {item["date"] for item in data.get("files", [])}
           healthy = (
               data.get("timezone") == "Europe/Moscow"
-              and data.get("horizon_months") == 18
+              and data.get("horizon_months") == 12
               and isinstance(data.get("start_date"), str)
               and isinstance(data.get("end_date"), str)
               and data["start_date"] <= today.isoformat() <= data["end_date"]
