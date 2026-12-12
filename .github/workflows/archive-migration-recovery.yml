@@ -1,0 +1,42 @@
+name: Recover and migrate wallpaper archive
+
+on:
+  workflow_run:
+    workflows:
+      - Extend committed wallpaper archive
+    types:
+      - completed
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  ensure-dedicated-archive:
+    if: github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout latest main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check whether dedicated archive exists
+        id: state
+        run: |
+          set -euo pipefail
+          if git ls-remote --exit-code --heads origin wallpaper-archive >/dev/null 2>&1; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+            echo "Dedicated archive branch already exists."
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            if [ -s archive/index.json ]; then
+              echo "Archive is on main and will be migrated."
+            else
+              echo "No committed archive exists; extension workflow will build it."
+            fi
+          fi
+      - name: Dispatch archive migration or recovery
+        if: steps.state.outputs.ready == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run extend-wallpaper-archive.yml --repo "$GITHUB_REPOSITORY" --ref main
