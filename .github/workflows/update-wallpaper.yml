@@ -1,6 +1,7 @@
 name: Update and publish personal wallpaper
 
 on:
+  pull_request:
   workflow_dispatch:
     inputs:
       generation_mode:
@@ -30,7 +31,7 @@ concurrency:
 
 jobs:
   test-only:
-    if: ${{ github.event_name == 'push' && !contains(github.event.head_commit.message, '[wallpaper-now]') }}
+    if: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && !contains(github.event.head_commit.message, '[wallpaper-now]')) }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -49,7 +50,7 @@ jobs:
         run: python -m unittest discover -s tests -v
 
   build-and-deploy:
-    if: ${{ github.event_name != 'push' || contains(github.event.head_commit.message, '[wallpaper-now]') }}
+    if: ${{ github.event_name != 'pull_request' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[wallpaper-now]')) }}
     timeout-minutes: 60
     environment:
       name: github-pages

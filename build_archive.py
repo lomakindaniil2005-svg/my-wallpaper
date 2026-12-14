@@ -51,8 +51,16 @@ def valid_existing_entry(entry, target_date):
             return False
         with Image.open(path) as check:
             check.verify()
+        expected_moment = datetime(target_date.year, target_date.month, target_date.day, 12, tzinfo=ZONE)
+        expected_countdown = str(generate.countdown_days(expected_moment))
         with Image.open(path) as check:
-            return check.format == "PNG" and check.size == (generate.WIDTH, generate.HEIGHT)
+            return (
+                check.format == "PNG"
+                and check.size == (generate.WIDTH, generate.HEIGHT)
+                and check.info.get("wallpaper_date") == target_date.isoformat()
+                and check.info.get("timezone") == "Europe/Moscow"
+                and check.info.get("days_remaining") == expected_countdown
+            )
     except (KeyError, OSError, ValueError, TypeError):
         return False
 
@@ -71,6 +79,7 @@ def render_optimized(target_date):
     metadata = PngImagePlugin.PngInfo()
     metadata.add_text("wallpaper_date", target_date.isoformat())
     metadata.add_text("timezone", "Europe/Moscow")
+    metadata.add_text("days_remaining", str(generate.countdown_days(moment)))
     metadata.add_text("year_progress_percent", f"{pct:.2f}")
 
     image.save(tmp, format="PNG", optimize=True, pnginfo=metadata)

@@ -64,9 +64,9 @@ def now_local():
 
 
 def countdown_days(now):
-    """Whole calendar days remaining after today until next January 1."""
-    total = 366 if calendar.isleap(now.year) else 365
-    return total - now.timetuple().tm_yday
+    """Calendar-day difference from the local date to the next January 1."""
+    next_new_year = date(now.year + 1, 1, 1)
+    return (next_new_year - now.date()).days
 
 
 def procedural_background():
