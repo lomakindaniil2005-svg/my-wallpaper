@@ -1,6 +1,8 @@
+import json
 import os
 import unittest
 from datetime import datetime
+from pathlib import Path
 from unittest.mock import patch
 from zoneinfo import ZoneInfo
 
@@ -40,6 +42,13 @@ class WallpaperDateTests(unittest.TestCase):
         self.assertEqual(result.date().isoformat(), "2026-12-10")
         self.assertEqual(result.hour, 12)
         self.assertEqual(str(result.tzinfo), "Europe/Moscow")
+
+    def test_last_success_heartbeat_is_valid_json(self):
+        path = Path(__file__).parents[1] / ".github" / "wallpaper" / "last-success.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(data["timezone"], "Europe/Moscow")
+        self.assertIn(data["publication_step_status"], {"success", "failure", "not_reached"})
+        self.assertTrue(data["workflow_run_id"])
 
     def test_invalid_fake_date_fails_loudly(self):
         with patch.dict(os.environ, {"FAKE_DATE": "10.12.2026"}):

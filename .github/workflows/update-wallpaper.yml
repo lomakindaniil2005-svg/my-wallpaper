@@ -150,8 +150,9 @@ jobs:
               "image": "https://lomakindaniil2005-svg.github.io/my-wallpaper/wallpaper.png"
           }
           Path(".github/wallpaper/last-success.json").write_text(
-              json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+              json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
           )
+          python -m json.tool .github/wallpaper/last-success.json >/dev/null
           PY
             git add .github/wallpaper/last-success.json
             git commit -m "chore: wallpaper publication heartbeat [skip ci]"
