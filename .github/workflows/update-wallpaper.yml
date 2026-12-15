@@ -14,7 +14,7 @@ on:
   push:
     branches: [main]
   schedule:
-    # Prepare tomorrow before midnight Moscow time; heartbeat heredoc is aligned for bash.
+    # Prepare tomorrow before midnight Moscow time; heartbeat is written with python -c to avoid heredoc indentation failures.
     - cron: "50 20 * * *"
     # Fallback after Moscow midnight: publish the current calendar day if the pre-midnight run was missed.
     - cron: "5 21 * * *"
@@ -135,25 +135,8 @@ jobs:
             git fetch origin main
             git checkout -B wallpaper-heartbeat origin/main
             mkdir -p .github/wallpaper
-            python - <<'PY'
-          import json, os
-          from datetime import datetime
-          from pathlib import Path
-          from zoneinfo import ZoneInfo
-          data = {
-              "last_workflow_activity": datetime.now(ZoneInfo("Europe/Moscow")).isoformat(),
-              "publication_step_status": os.environ["PUBLISH_STATUS"],
-              "timezone": "Europe/Moscow",
-              "workflow_run_id": "${{ github.run_id }}",
-              "source_commit": "${{ github.sha }}",
-              "site": "https://lomakindaniil2005-svg.github.io/my-wallpaper/",
-              "image": "https://lomakindaniil2005-svg.github.io/my-wallpaper/wallpaper.png"
-          }
-          Path(".github/wallpaper/last-success.json").write_text(
-              json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-          )
-          python -m json.tool .github/wallpaper/last-success.json >/dev/null
-          PY
+            python -c 'import json, os; from datetime import datetime; from pathlib import Path; from zoneinfo import ZoneInfo; data = {"last_workflow_activity": datetime.now(ZoneInfo("Europe/Moscow")).isoformat(), "publication_step_status": os.environ["PUBLISH_STATUS"], "timezone": "Europe/Moscow", "workflow_run_id": "${{ github.run_id }}", "source_commit": "${{ github.sha }}", "site": "https://lomakindaniil2005-svg.github.io/my-wallpaper/", "image": "https://lomakindaniil2005-svg.github.io/my-wallpaper/wallpaper.png"}; Path(".github/wallpaper/last-success.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")'
+            python -m json.tool .github/wallpaper/last-success.json >/dev/null
             git add .github/wallpaper/last-success.json
             git commit -m "chore: wallpaper publication heartbeat [skip ci]"
             if git push origin HEAD:main; then
