@@ -14,7 +14,7 @@ on:
   push:
     branches: [main]
   schedule:
-    # Prepare tomorrow before midnight Moscow time; heartbeat is written with python -c to avoid heredoc indentation failures.
+    # Prepare tomorrow before midnight Moscow time; heartbeat uses python -c to avoid heredoc indentation failures.
     - cron: "50 20 * * *"
     # Fallback after Moscow midnight: publish the current calendar day if the pre-midnight run was missed.
     - cron: "5 21 * * *"
