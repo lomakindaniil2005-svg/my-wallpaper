@@ -1,0 +1,1 @@
+Manual refresh trigger for 2026-12-16. The daily publication workflow should publish the pre-generated Europe/Moscow image for the current date.
