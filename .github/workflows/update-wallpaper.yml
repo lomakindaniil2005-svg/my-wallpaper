@@ -11,6 +11,10 @@ on:
         options:
           - daily
         default: daily
+      target_date:
+        description: 'Optional explicit Moscow publication date (YYYY-MM-DD), used by the watchdog'
+        required: false
+        type: string
   push:
     branches: [main]
   schedule:
@@ -72,12 +76,28 @@ jobs:
         run: python -m pip install --disable-pip-version-check -r requirements.txt
       - name: Select wallpaper date
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[wallpaper-now]'))
+        env:
+          REQUESTED_TARGET_DATE: ${{ inputs.target_date }}
+          EVENT_NAME: ${{ github.event_name }}
+          SCHEDULE_CRON: ${{ github.event.schedule }}
         run: |
-          local_hour="$(TZ=Europe/Moscow date +%H)"
-          if [ "$local_hour" -ge 23 ]; then
-            target_date="$(TZ=Europe/Moscow date -d 'tomorrow' +%F)"
+          echo "Event: $EVENT_NAME"
+          echo "Schedule cron: ${SCHEDULE_CRON:-<none>}"
+          echo "Started UTC: $(date -u --iso-8601=seconds)"
+          echo "Started Moscow: $(TZ=Europe/Moscow date --iso-8601=seconds)"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$REQUESTED_TARGET_DATE" ]; then
+            if ! [[ "$REQUESTED_TARGET_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || [ "$(date -u -d "$REQUESTED_TARGET_DATE" +%F 2>/dev/null || true)" != "$REQUESTED_TARGET_DATE" ]; then
+              echo "Invalid target_date: $REQUESTED_TARGET_DATE"
+              exit 1
+            fi
+            target_date="$REQUESTED_TARGET_DATE"
           else
-            target_date="$(TZ=Europe/Moscow date +%F)"
+            local_hour="$(TZ=Europe/Moscow date +%H)"
+            if [ "$local_hour" -ge 23 ]; then
+              target_date="$(TZ=Europe/Moscow date -d 'tomorrow' +%F)"
+            else
+              target_date="$(TZ=Europe/Moscow date +%F)"
+            fi
           fi
           echo "FAKE_DATE=$target_date" >> "$GITHUB_ENV"
           echo "Wallpaper target date: $target_date (Moscow)"
