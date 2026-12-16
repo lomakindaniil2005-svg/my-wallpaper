@@ -90,6 +90,13 @@ jobs:
               echo "Invalid target_date: $REQUESTED_TARGET_DATE"
               exit 1
             fi
+            moscow_today="$(TZ=Europe/Moscow date +%F)"
+            moscow_yesterday="$(TZ=Europe/Moscow date -d 'yesterday' +%F)"
+            moscow_tomorrow="$(TZ=Europe/Moscow date -d 'tomorrow' +%F)"
+            if [ "$REQUESTED_TARGET_DATE" != "$moscow_yesterday" ] && [ "$REQUESTED_TARGET_DATE" != "$moscow_today" ] && [ "$REQUESTED_TARGET_DATE" != "$moscow_tomorrow" ]; then
+              echo "target_date must be within one day of Moscow today ($moscow_today): $REQUESTED_TARGET_DATE"
+              exit 1
+            fi
             target_date="$REQUESTED_TARGET_DATE"
           else
             local_hour="$(TZ=Europe/Moscow date +%H)"
