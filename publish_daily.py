@@ -90,7 +90,7 @@ def main():
         "generated_at": datetime.now(ZONE).isoformat(),
     }
     tmp_json = PUBLIC / "manifest.tmp.json"
-    tmp_json.write_text(json.dumps(output_manifest, ensure_ascii=False, indent=2) + "\\n",
+    tmp_json.write_text(json.dumps(output_manifest, ensure_ascii=False, indent=2) + "\n",
                         encoding="utf-8")
     tmp_json.replace(PUBLIC / "manifest.json")
     print(f"Published pre-generated {target_date} PNG: {len(data):,} bytes, SHA-256 {digest}")
