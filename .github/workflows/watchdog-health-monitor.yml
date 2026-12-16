@@ -39,9 +39,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          existing="$(gh issue list --state open --search 'in:title [wallpaper-watchdog]' --json number --jq '.[0].number // empty')"
+          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title [wallpaper-watchdog]' --json number --jq '.[0].number // empty')"
           if [ -z "$existing" ]; then
-            gh issue create \
+            gh issue create --repo "$GITHUB_REPOSITORY" \
               --title "[wallpaper-watchdog] Worker health check failed" \
               --body "The external 15-minute monitor received a non-200 response from https://broken-cake-ac4d.lomakindaniil2005.workers.dev/health. Check the latest workflow run and Worker logs."
             echo "created=true" >> "$GITHUB_OUTPUT"
@@ -72,7 +72,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          existing="$(gh issue list --state open --search 'in:title [wallpaper-watchdog]' --json number --jq '.[0].number // empty')"
+          existing="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search 'in:title [wallpaper-watchdog]' --json number --jq '.[0].number // empty')"
           if [ -n "$existing" ]; then
-            gh issue close "$existing" --comment "External health monitor recovered: /health returned HTTP 200."
+            gh issue close "$existing" --repo "$GITHUB_REPOSITORY" --comment "External health monitor recovered: /health returned HTTP 200."
           fi
