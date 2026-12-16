@@ -9,6 +9,8 @@ from zoneinfo import ZoneInfo
 
 from PIL import Image
 
+from wallpaper_dates import is_newer_date
+
 ROOT = Path(__file__).parent
 ARCHIVE = ROOT / "archive"
 PUBLIC = ROOT / "public"
@@ -19,6 +21,20 @@ def main():
     target_date = date.fromisoformat(os.environ.get(
         "FAKE_DATE", datetime.now(ZONE).date().isoformat()
     ))
+    existing_manifest_path = PUBLIC / "manifest.json"
+    if existing_manifest_path.exists():
+        try:
+            existing_manifest = json.loads(existing_manifest_path.read_text(encoding="utf-8"))
+            existing_date = existing_manifest.get("date")
+            if isinstance(existing_date, str) and is_newer_date(existing_date, target_date.isoformat()):
+                print(
+                    f"Refusing to downgrade publication: existing manifest date "
+                    f"{existing_date} is newer than requested target {target_date.isoformat()}."
+                )
+                return
+        except (json.JSONDecodeError, ValueError):
+            print("Existing public manifest is invalid; continuing with validated archive publication.")
+
     manifest_path = ARCHIVE / "index.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest.get("timezone") != "Europe/Moscow":
@@ -74,7 +90,7 @@ def main():
         "generated_at": datetime.now(ZONE).isoformat(),
     }
     tmp_json = PUBLIC / "manifest.tmp.json"
-    tmp_json.write_text(json.dumps(output_manifest, ensure_ascii=False, indent=2) + "\n",
+    tmp_json.write_text(json.dumps(output_manifest, ensure_ascii=False, indent=2) + "\\n",
                         encoding="utf-8")
     tmp_json.replace(PUBLIC / "manifest.json")
     print(f"Published pre-generated {target_date} PNG: {len(data):,} bytes, SHA-256 {digest}")
