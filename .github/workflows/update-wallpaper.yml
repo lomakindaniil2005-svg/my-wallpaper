@@ -99,12 +99,7 @@ jobs:
             fi
             target_date="$REQUESTED_TARGET_DATE"
           else
-            local_hour="$(TZ=Europe/Moscow date +%H)"
-            if [ "$local_hour" -ge 23 ]; then
-              target_date="$(TZ=Europe/Moscow date -d 'tomorrow' +%F)"
-            else
-              target_date="$(TZ=Europe/Moscow date +%F)"
-            fi
+            target_date="$(python -c 'from wallpaper_dates import target_date; print(target_date().isoformat())')"
           fi
           echo "FAKE_DATE=$target_date" >> "$GITHUB_ENV"
           echo "Wallpaper target date: $target_date (Moscow)"
