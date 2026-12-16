@@ -1,0 +1,76 @@
+name: External wallpaper watchdog monitor
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe Worker health endpoint
+        id: probe
+        shell: bash
+        run: |
+          set +e
+          code="$(curl --silent --show-error --location --max-time 25 --retry 1 --retry-delay 3 -o health.json -w '%{http_code}' 'https://broken-cake-ac4d.lomakindaniil2005.workers.dev/health')"
+          rc=$?
+          echo "http_code=$code" >> "$GITHUB_OUTPUT"
+          echo "curl_exit=$rc" >> "$GITHUB_OUTPUT"
+          if [ -f health.json ]; then
+            cat health.json
+          fi
+          if [ "$rc" -ne 0 ] || [ "$code" != "200" ]; then
+            echo "Worker health check failed (curl=$rc, HTTP=$code)"
+            exit 1
+          fi
+
+      - name: Open one incident issue
+        id: incident
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          existing="$(gh issue list --state open --search 'in:title [wallpaper-watchdog]' --json number --jq '.[0].number // empty')"
+          if [ -z "$existing" ]; then
+            gh issue create \
+              --title "[wallpaper-watchdog] Worker health check failed" \
+              --body "The external 15-minute monitor received a non-200 response from https://broken-cake-ac4d.lomakindaniil2005.workers.dev/health. Check the latest workflow run and Worker logs."
+            echo "created=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "An incident issue is already open: #$existing"
+            echo "created=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Send Telegram alert for a new incident
+        if: failure() && steps.incident.outputs.created == 'true'
+        env:
+          BOT_TOKEN: ${{ secrets.WALLPAPER_TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.WALLPAPER_TELEGRAM_CHAT_ID }}
+        shell: bash
+        run: |
+          if [ -z "$BOT_TOKEN" ] || [ -z "$CHAT_ID" ]; then
+            echo "Telegram secrets are not configured; GitHub incident issue was created."
+            exit 0
+          fi
+          curl --silent --show-error --fail \
+            -X POST "https://api.telegram.org/bot$BOT_TOKEN/sendMessage" \
+            -H "Content-Type: application/json" \
+            -d "$(jq -n --arg chat "$CHAT_ID" --arg text "🚨 Внешний монитор: Worker обоев не отвечает или /health вернул не 200. Проверьте GitHub Actions: https://github.com/${{ github.repository }}/actions/workflows/watchdog-health-monitor.yml" '{chat_id:$chat,text:$text,disable_web_page_preview:true}')"
+
+      - name: Close incident after recovery
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          existing="$(gh issue list --state open --search 'in:title [wallpaper-watchdog]' --json number --jq '.[0].number // empty')"
+          if [ -n "$existing" ]; then
+            gh issue close "$existing" --comment "External health monitor recovered: /health returned HTTP 200."
+          fi
