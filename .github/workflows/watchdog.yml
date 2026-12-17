@@ -2,7 +2,8 @@ name: Wallpaper publication watchdog
 
 on:
   schedule:
-    # Moscow 23:50 checks tomorrow's pre-published wallpaper before the iPhone Shortcut runs at 00:00.
+    # Moscow 23:35 and 23:50 check tomorrow's pre-published wallpaper before the iPhone Shortcut runs at 00:00.
+    - cron: "35 20 * * *"
     - cron: "50 20 * * *"
     # Repeated post-midnight checks recover today's publication if the pre-midnight run was delayed or missed.
     - cron: "15 21 * * *"
