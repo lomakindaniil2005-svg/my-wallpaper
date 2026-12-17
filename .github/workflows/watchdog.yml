@@ -2,14 +2,12 @@ name: Wallpaper publication watchdog
 
 on:
   schedule:
-    # Moscow 23:35 and 23:50 check tomorrow's pre-published wallpaper before the iPhone Shortcut runs at 00:00.
+    # All checks finish before the iPhone refresh at 00:00 Moscow.
+    - cron: "25 20 * * *"
     - cron: "35 20 * * *"
+    - cron: "45 20 * * *"
     - cron: "50 20 * * *"
-    # Repeated post-midnight checks recover today's publication if the pre-midnight run was delayed or missed.
-    - cron: "15 21 * * *"
-    - cron: "45 21 * * *"
-    - cron: "15 22 * * *"
-    - cron: "15 23 * * *"
+    - cron: "55 20 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -103,9 +101,10 @@ jobs:
         if: steps.check.outputs.stale == 'true' && steps.active.outputs.active == 'false'
         env:
           GH_TOKEN: ${{ github.token }}
+          TARGET_DATE: ${{ steps.check.outputs.expected_date }}
         run: |
           set -euo pipefail
-          payload="$(jq -n --arg target "$expected_date" '{ref:"main",inputs:{generation_mode:"daily",target_date:$target}}')"
+          payload="$(jq -n --arg target "$TARGET_DATE" '{ref:"main",inputs:{generation_mode:"daily",target_date:$target}}')"
           curl --fail-with-body --silent --show-error --retry 2 --retry-delay 5 \
             -X POST \
             -H "Authorization: Bearer $GH_TOKEN" \
