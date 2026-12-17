@@ -18,9 +18,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # Publish tomorrow's pre-generated wallpaper at 23:30 Moscow, leaving a 30-minute buffer before the iPhone Shortcut runs.
-    # The watchdog performs an explicit-date recovery at 23:50 Moscow if this publication is still stale.
-    - cron: "30 20 * * *"
+    # Publish tomorrow's pre-generated wallpaper at 23:15 Moscow, leaving 45 minutes before the iPhone Shortcut runs.
+    # The watchdog checks at 23:35 and 23:50 Moscow and can recover with an explicit target date.
+    - cron: "15 20 * * *"
 
 permissions:
   contents: write
