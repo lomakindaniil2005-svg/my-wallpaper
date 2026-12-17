@@ -18,10 +18,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # Prepare tomorrow before midnight Moscow time; heartbeat uses python -c to avoid heredoc indentation failures.
-    - cron: "50 20 * * *"
-    # Fallback after Moscow midnight: publish the current calendar day if the pre-midnight run was missed.
-    - cron: "5 21 * * *"
+    # Publish tomorrow's pre-generated wallpaper at 23:30 Moscow, leaving a 30-minute buffer before the iPhone Shortcut runs.
+    # The watchdog performs an explicit-date recovery at 23:50 Moscow if this publication is still stale.
+    - cron: "30 20 * * *"
 
 permissions:
   contents: write
