@@ -2,7 +2,9 @@ name: Wallpaper publication watchdog
 
 on:
   schedule:
-    # Moscow 00:15, 00:45, 01:15 and 02:15. Repeated checks recover from delayed or missed runs.
+    # Moscow 23:50 checks tomorrow's pre-published wallpaper before the iPhone Shortcut runs at 00:00.
+    - cron: "50 20 * * *"
+    # Repeated post-midnight checks recover today's publication if the pre-midnight run was delayed or missed.
     - cron: "15 21 * * *"
     - cron: "45 21 * * *"
     - cron: "15 22 * * *"
@@ -36,7 +38,12 @@ jobs:
         id: check
         run: |
           set -euo pipefail
-          expected_date="$(TZ=Europe/Moscow date +%F)"
+          moscow_hour="$(TZ=Europe/Moscow date +%H%M)"
+          if [ "$moscow_hour" -ge 2000 ]; then
+            expected_date="$(TZ=Europe/Moscow date -d 'tomorrow' +%F)"
+          else
+            expected_date="$(TZ=Europe/Moscow date +%F)"
+          fi
           base="https://lomakindaniil2005-svg.github.io/my-wallpaper"
           stamp="$(date +%s)"
           if ! curl --fail --silent --show-error --location --retry 3 --retry-delay 5 "$base/manifest.json?watchdog=$stamp" -o /tmp/manifest.json; then
@@ -97,7 +104,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          curl --fail-with-body --silent --show-error --retry 2 --retry-delay 5             -X POST             -H "Authorization: Bearer $GH_TOKEN"             -H "Accept: application/vnd.github+json"             -H "X-GitHub-Api-Version: 2022-11-28"             "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/update-wallpaper.yml/dispatches"             -d '{"ref":"main","inputs":{"generation_mode":"daily"}}'
+          payload="$(jq -n --arg target "$expected_date" '{ref:"main",inputs:{generation_mode:"daily",target_date:$target}}')"
+          curl --fail-with-body --silent --show-error --retry 2 --retry-delay 5 \
+            -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/update-wallpaper.yml/dispatches" \
+            -d "$payload"
           echo "Recovery workflow successfully queued."
       - name: Report watchdog result
         if: always()
