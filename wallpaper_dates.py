@@ -3,7 +3,7 @@ from datetime import date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
 
 MOSCOW = ZoneInfo("Europe/Moscow")
-PUBLICATION_CUTOFF = time(20, 0)
+PUBLICATION_CUTOFF = time(23, 10)
 
 
 def target_date(now=None):
