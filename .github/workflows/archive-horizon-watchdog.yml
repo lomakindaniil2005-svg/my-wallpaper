@@ -2,8 +2,8 @@ name: Wallpaper archive horizon watchdog
 
 on:
   schedule:
-    # 23:45 Moscow every day; archive health is checked before the iPhone refresh at 00:00.
-    - cron: "45 20 * * *"
+    # 18:00 Moscow every day; leaves a large buffer for archive repair before midnight.
+    - cron: "0 15 * * *"
   workflow_dispatch:
 
 permissions:
