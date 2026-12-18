@@ -7,7 +7,7 @@ PUBLICATION_CUTOFF = time(23, 10)
 
 
 def target_date(now=None):
-    """Return today's date before 20:00 Moscow, otherwise tomorrow's."""
+    """Return today's date before 23:10 Moscow, otherwise tomorrow's."""
     now = now or datetime.now(MOSCOW)
     if now.tzinfo is None:
         now = now.replace(tzinfo=MOSCOW)
