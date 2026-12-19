@@ -18,9 +18,9 @@ on:
   push:
     branches: [main]
   schedule:
-    # Publish tomorrow's pre-generated wallpaper at 23:15 Moscow, leaving 45 minutes before the iPhone Shortcut runs.
-    # The watchdog checks at 23:35 and 23:50 Moscow and can recover with an explicit target date.
-    - cron: "15 20 * * *"
+    # Publish tomorrow's pre-generated wallpaper at 18:00 Moscow, giving GitHub Actions
+    # several hours of queue-delay tolerance before the iPhone Shortcut runs at midnight.
+    - cron: "0 15 * * *"
 
 permissions:
   contents: write
@@ -97,6 +97,15 @@ jobs:
               exit 1
             fi
             target_date="$REQUESTED_TARGET_DATE"
+          elif [ "$EVENT_NAME" = "schedule" ]; then
+            # The scheduled run is deliberately early. Before midnight it publishes tomorrow;
+            # if GitHub delays it until after midnight, it publishes the current Moscow date.
+            moscow_hour="$(TZ=Europe/Moscow date +%H)"
+            if [ "$moscow_hour" -ge 18 ]; then
+              target_date="$(TZ=Europe/Moscow date -d 'tomorrow' +%F)"
+            else
+              target_date="$(TZ=Europe/Moscow date +%F)"
+            fi
           else
             target_date="$(python -c 'from wallpaper_dates import target_date; print(target_date().isoformat())')"
           fi
