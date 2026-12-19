@@ -2,12 +2,12 @@ name: Wallpaper publication watchdog
 
 on:
   schedule:
-    # All checks finish before the iPhone refresh at 00:00 Moscow.
-    - cron: "25 20 * * *"
-    - cron: "35 20 * * *"
-    - cron: "45 20 * * *"
-    - cron: "50 20 * * *"
-    - cron: "55 20 * * *"
+    # Verify tomorrow's image throughout the evening, well before the midnight iPhone refresh.
+    - cron: "30 15 * * *"
+    - cron: "30 16 * * *"
+    - cron: "30 17 * * *"
+    - cron: "30 18 * * *"
+    - cron: "30 19 * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -38,7 +38,7 @@ jobs:
         run: |
           set -euo pipefail
           moscow_hour="$(TZ=Europe/Moscow date +%H%M)"
-          if [ "$moscow_hour" -ge 2000 ]; then
+          if [ "$moscow_hour" -ge 1800 ]; then
             expected_date="$(TZ=Europe/Moscow date -d 'tomorrow' +%F)"
           else
             expected_date="$(TZ=Europe/Moscow date +%F)"
