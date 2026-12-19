@@ -166,7 +166,7 @@ jobs:
             git fetch origin main
             git checkout -B wallpaper-heartbeat origin/main
             mkdir -p .github/wallpaper
-            python -c 'import json; from datetime import datetime; from pathlib import Path; from zoneinfo import ZoneInfo; now = datetime.now(ZoneInfo("Europe/Moscow")).isoformat(); data = {"last_workflow_activity": now, "last_success_at": now, "publication_step_status": "success", "timezone": "Europe/Moscow", "workflow_run_id": "${{ github.run_id }}", "source_commit": "${{ github.sha }}", "site": "https://lomakindaniil2005-svg.github.io/my-wallpaper/", "image": "https://lomakindaniil2005-svg.github.io/my-wallpaper/wallpaper.png"}; Path(".github/wallpaper/last-success.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")'
+            python -c 'import json; from datetime import datetime; from pathlib import Path; from zoneinfo import ZoneInfo; now = datetime.now(ZoneInfo("Europe/Moscow")).isoformat(); data = {"last_workflow_activity": now, "last_success_at": now, "publication_step_status": "success", "timezone": "Europe/Moscow", "workflow_run_id": "${{ github.run_id }}", "source_commit": "${{ github.sha }}", "site": "https://lomakindaniil2005-svg.github.io/my-wallpaper/", "image": "https://lomakindaniil2005-svg.github.io/my-wallpaper/wallpaper.png"}; Path(".github/wallpaper/last-success.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")'
             python -m json.tool .github/wallpaper/last-success.json >/dev/null
             git add .github/wallpaper/last-success.json
             git commit -m "chore: wallpaper successful publication heartbeat [skip ci]"
