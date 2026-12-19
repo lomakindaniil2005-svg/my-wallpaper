@@ -156,10 +156,8 @@ jobs:
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
-      - name: Record daily heartbeat
-        if: always() && steps.checkout.outcome == 'success'
-        env:
-          PUBLISH_STATUS: ${{ steps.deployment.outcome || 'not_reached' }}
+      - name: Record successful publication
+        if: steps.deployment.outcome == 'success' && steps.checkout.outcome == 'success'
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -168,18 +166,18 @@ jobs:
             git fetch origin main
             git checkout -B wallpaper-heartbeat origin/main
             mkdir -p .github/wallpaper
-            python -c 'import json, os; from datetime import datetime; from pathlib import Path; from zoneinfo import ZoneInfo; data = {"last_workflow_activity": datetime.now(ZoneInfo("Europe/Moscow")).isoformat(), "publication_step_status": os.environ["PUBLISH_STATUS"], "timezone": "Europe/Moscow", "workflow_run_id": "${{ github.run_id }}", "source_commit": "${{ github.sha }}", "site": "https://lomakindaniil2005-svg.github.io/my-wallpaper/", "image": "https://lomakindaniil2005-svg.github.io/my-wallpaper/wallpaper.png"}; Path(".github/wallpaper/last-success.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")'
+            python -c 'import json; from datetime import datetime; from pathlib import Path; from zoneinfo import ZoneInfo; now = datetime.now(ZoneInfo("Europe/Moscow")).isoformat(); data = {"last_workflow_activity": now, "last_success_at": now, "publication_step_status": "success", "timezone": "Europe/Moscow", "workflow_run_id": "${{ github.run_id }}", "source_commit": "${{ github.sha }}", "site": "https://lomakindaniil2005-svg.github.io/my-wallpaper/", "image": "https://lomakindaniil2005-svg.github.io/my-wallpaper/wallpaper.png"}; Path(".github/wallpaper/last-success.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")'
             python -m json.tool .github/wallpaper/last-success.json >/dev/null
             git add .github/wallpaper/last-success.json
-            git commit -m "chore: wallpaper publication heartbeat [skip ci]"
+            git commit -m "chore: wallpaper successful publication heartbeat [skip ci]"
             if git push origin HEAD:main; then
-              echo "Daily repository heartbeat committed."
+              echo "Successful publication heartbeat committed."
               exit 0
             fi
             echo "Heartbeat push conflict; retry $attempt/3."
             sleep 3
           done
-          echo "Could not write repository heartbeat."
+          echo "Could not write successful publication heartbeat."
           exit 1
 
   recover-once:
