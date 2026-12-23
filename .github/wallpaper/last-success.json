@@ -1,9 +1,9 @@
 {
-  "last_workflow_activity": "2026-12-23T23:28:44.605189+03:00",
-  "publication_step_status": "success",
+  "last_workflow_activity": "2026-12-23T23:31:20.580483+03:00",
+  "publication_step_status": "failure",
   "timezone": "Europe/Moscow",
-  "workflow_run_id": "51430769441",
-  "source_commit": "e65f878b5f229b2b0ff12b01429e70a70dbf7364",
+  "workflow_run_id": "51431312286",
+  "source_commit": "0e98b301d513f10283582e3158f5c96edad8e4d0",
   "site": "https://lomakindaniil2005-svg.github.io/my-wallpaper/",
   "image": "https://lomakindaniil2005-svg.github.io/my-wallpaper/wallpaper.png"
 }
