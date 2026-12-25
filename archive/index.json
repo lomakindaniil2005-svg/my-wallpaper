@@ -1,0 +1,3666 @@
+{
+  "schema_version": 1,
+  "timezone": "Europe/Moscow",
+  "generated_at": "2026-12-25T23:28:41.216980+03:00",
+  "horizon_months": 12,
+  "start_date": "2026-12-25",
+  "end_date": "2027-12-24",
+  "total_days": 365,
+  "width": 1320,
+  "height": 2868,
+  "total_bytes": 261047278,
+  "reused_files": 364,
+  "rendered_files": 1,
+  "files": [
+    {
+      "date": "2026-12-25",
+      "path": "archive/2026/wallpaper-2026-12-25.png",
+      "sha256": "30e952c21fcb630c3864f4e982e52d9c0ff0bfcccc042fb81b89d509a5ee2742",
+      "bytes": 731440,
+      "day_of_year": 359,
+      "days_in_year": 365,
+      "days_remaining": 7,
+      "year_progress_percent": 98.36
+    },
+    {
+      "date": "2026-12-26",
+      "path": "archive/2026/wallpaper-2026-12-26.png",
+      "sha256": "69aad503d71cc8a6ca07f62dfc94d2b9f33cd20614a6df8c4591a5b25094a45e",
+      "bytes": 729148,
+      "day_of_year": 360,
+      "days_in_year": 365,
+      "days_remaining": 6,
+      "year_progress_percent": 98.63
+    },
+    {
+      "date": "2026-12-27",
+      "path": "archive/2026/wallpaper-2026-12-27.png",
+      "sha256": "1bc87d537bbcb8c2438f7caf7a4d5880106286c71177ad8b3843d13c7b6bacda",
+      "bytes": 729361,
+      "day_of_year": 361,
+      "days_in_year": 365,
+      "days_remaining": 5,
+      "year_progress_percent": 98.9
+    },
+    {
+      "date": "2026-12-28",
+      "path": "archive/2026/wallpaper-2026-12-28.png",
+      "sha256": "78fc4af1e855668e339a4ee4ac7f3092df3c54f1e6ccc1c210f46cd25d7db03c",
+      "bytes": 732115,
+      "day_of_year": 362,
+      "days_in_year": 365,
+      "days_remaining": 4,
+      "year_progress_percent": 99.18
+    },
+    {
+      "date": "2026-12-29",
+      "path": "archive/2026/wallpaper-2026-12-29.png",
+      "sha256": "56620dbf1014b563171a6f0a6c162bc49ad463860a43fe8ee47b081d6f358651",
+      "bytes": 732099,
+      "day_of_year": 363,
+      "days_in_year": 365,
+      "days_remaining": 3,
+      "year_progress_percent": 99.45
+    },
+    {
+      "date": "2026-12-30",
+      "path": "archive/2026/wallpaper-2026-12-30.png",
+      "sha256": "8cbe42cf26fb7c22ea96615bc08015db56559f58db23912ac6e152cc255e35a0",
+      "bytes": 730898,
+      "day_of_year": 364,
+      "days_in_year": 365,
+      "days_remaining": 2,
+      "year_progress_percent": 99.73
+    },
+    {
+      "date": "2026-12-31",
+      "path": "archive/2026/wallpaper-2026-12-31.png",
+      "sha256": "6ece7af79d2fe04d783163c7ed3506a8b0be996692493715d4a98ce4928a90bf",
+      "bytes": 730046,
+      "day_of_year": 365,
+      "days_in_year": 365,
+      "days_remaining": 1,
+      "year_progress_percent": 100.0
+    },
+    {
+      "date": "2027-01-01",
+      "path": "archive/2027/wallpaper-2027-01-01.png",
+      "sha256": "b5006523f336edd058afd1332584608ae3146990f15fcab6d89dc017bcb35d96",
+      "bytes": 702112,
+      "day_of_year": 1,
+      "days_in_year": 365,
+      "days_remaining": 365,
+      "year_progress_percent": 0.27
+    },
+    {
+      "date": "2027-01-02",
+      "path": "archive/2027/wallpaper-2027-01-02.png",
+      "sha256": "d00df599a2902daa40e539e921b79b0b7611e787819976b590836d35a00e7857",
+      "bytes": 701262,
+      "day_of_year": 2,
+      "days_in_year": 365,
+      "days_remaining": 364,
+      "year_progress_percent": 0.55
+    },
+    {
+      "date": "2027-01-03",
+      "path": "archive/2027/wallpaper-2027-01-03.png",
+      "sha256": "97fca273f9c5af0b39f87b89713a4aca906e0153873bdfa3c5d72497bf2cbfbb",
+      "bytes": 703245,
+      "day_of_year": 3,
+      "days_in_year": 365,
+      "days_remaining": 363,
+      "year_progress_percent": 0.82
+    },
+    {
+      "date": "2027-01-04",
+      "path": "archive/2027/wallpaper-2027-01-04.png",
+      "sha256": "21b7e1e64e9bcd8c0ab6b0446126cbfc4a6b65e8661b0b61d35034e62c145f54",
+      "bytes": 699182,
+      "day_of_year": 4,
+      "days_in_year": 365,
+      "days_remaining": 362,
+      "year_progress_percent": 1.1
+    },
+    {
+      "date": "2027-01-05",
+      "path": "archive/2027/wallpaper-2027-01-05.png",
+      "sha256": "695e0a33acefe09bf84ba0d853d5f16d69aa758f346fa1fc929aaf96bd17e997",
+      "bytes": 701024,
+      "day_of_year": 5,
+      "days_in_year": 365,
+      "days_remaining": 361,
+      "year_progress_percent": 1.37
+    },
+    {
+      "date": "2027-01-06",
+      "path": "archive/2027/wallpaper-2027-01-06.png",
+      "sha256": "f42a962f0af16412b270b4d230236907415253acb3b903991e5024ac30086d0a",
+      "bytes": 703995,
+      "day_of_year": 6,
+      "days_in_year": 365,
+      "days_remaining": 360,
+      "year_progress_percent": 1.64
+    },
+    {
+      "date": "2027-01-07",
+      "path": "archive/2027/wallpaper-2027-01-07.png",
+      "sha256": "aa47c79a9814c67494cf204150c600cd4de04013102e46eba04ba472cb4c5682",
+      "bytes": 703996,
+      "day_of_year": 7,
+      "days_in_year": 365,
+      "days_remaining": 359,
+      "year_progress_percent": 1.92
+    },
+    {
+      "date": "2027-01-08",
+      "path": "archive/2027/wallpaper-2027-01-08.png",
+      "sha256": "d4213ea4cbf38d1245fcf457fbd62844ae8c4c6e345ecb37631b1aaf83ae8f30",
+      "bytes": 704471,
+      "day_of_year": 8,
+      "days_in_year": 365,
+      "days_remaining": 358,
+      "year_progress_percent": 2.19
+    },
+    {
+      "date": "2027-01-09",
+      "path": "archive/2027/wallpaper-2027-01-09.png",
+      "sha256": "039838a467894ebab903a4f232fea68b3a62646d5f5b7fe3b6cd093d50f55de6",
+      "bytes": 704324,
+      "day_of_year": 9,
+      "days_in_year": 365,
+      "days_remaining": 357,
+      "year_progress_percent": 2.47
+    },
+    {
+      "date": "2027-01-10",
+      "path": "archive/2027/wallpaper-2027-01-10.png",
+      "sha256": "30a43239622e2f5102ef032f7bfc47562c2a3e36ffb49e69b651610022a57b35",
+      "bytes": 702660,
+      "day_of_year": 10,
+      "days_in_year": 365,
+      "days_remaining": 356,
+      "year_progress_percent": 2.74
+    },
+    {
+      "date": "2027-01-11",
+      "path": "archive/2027/wallpaper-2027-01-11.png",
+      "sha256": "e8d111230bc02c13e967d69b722972114008cf10427f54badfdb2265419d5d67",
+      "bytes": 703608,
+      "day_of_year": 11,
+      "days_in_year": 365,
+      "days_remaining": 355,
+      "year_progress_percent": 3.01
+    },
+    {
+      "date": "2027-01-12",
+      "path": "archive/2027/wallpaper-2027-01-12.png",
+      "sha256": "8f123c2168220921a0555d752826e17afea4e6fcf12dc704a344632e7be64d3f",
+      "bytes": 707100,
+      "day_of_year": 12,
+      "days_in_year": 365,
+      "days_remaining": 354,
+      "year_progress_percent": 3.29
+    },
+    {
+      "date": "2027-01-13",
+      "path": "archive/2027/wallpaper-2027-01-13.png",
+      "sha256": "843757b96c6053209ec9953a713e6200892d052b0271a32de0f688ad7fe8c336",
+      "bytes": 704703,
+      "day_of_year": 13,
+      "days_in_year": 365,
+      "days_remaining": 353,
+      "year_progress_percent": 3.56
+    },
+    {
+      "date": "2027-01-14",
+      "path": "archive/2027/wallpaper-2027-01-14.png",
+      "sha256": "345a86889d93792efb58d6803736221a55a6647c28346339a7bdb28b85065405",
+      "bytes": 704825,
+      "day_of_year": 14,
+      "days_in_year": 365,
+      "days_remaining": 352,
+      "year_progress_percent": 3.84
+    },
+    {
+      "date": "2027-01-15",
+      "path": "archive/2027/wallpaper-2027-01-15.png",
+      "sha256": "181fd72bc4b0cb3ca113d6be24d7bcfd48c52496efa0ba207231bf8232aee994",
+      "bytes": 702914,
+      "day_of_year": 15,
+      "days_in_year": 365,
+      "days_remaining": 351,
+      "year_progress_percent": 4.11
+    },
+    {
+      "date": "2027-01-16",
+      "path": "archive/2027/wallpaper-2027-01-16.png",
+      "sha256": "0bac655b240e10da4b5b3cd27da9f63740213e5c14b2c6a6f7660a62ed246a8d",
+      "bytes": 699774,
+      "day_of_year": 16,
+      "days_in_year": 365,
+      "days_remaining": 350,
+      "year_progress_percent": 4.38
+    },
+    {
+      "date": "2027-01-17",
+      "path": "archive/2027/wallpaper-2027-01-17.png",
+      "sha256": "5ad2f0bd94d8ab56888b514aec81d0e9fbcbea81d0ae9e4ba135b978ba1c245f",
+      "bytes": 703344,
+      "day_of_year": 17,
+      "days_in_year": 365,
+      "days_remaining": 349,
+      "year_progress_percent": 4.66
+    },
+    {
+      "date": "2027-01-18",
+      "path": "archive/2027/wallpaper-2027-01-18.png",
+      "sha256": "e5ec12b6242a7654e8258080d3f76dfe8563a18efb6f966566d4dd0aab363b07",
+      "bytes": 702871,
+      "day_of_year": 18,
+      "days_in_year": 365,
+      "days_remaining": 348,
+      "year_progress_percent": 4.93
+    },
+    {
+      "date": "2027-01-19",
+      "path": "archive/2027/wallpaper-2027-01-19.png",
+      "sha256": "e29483391ddda848f70464d77b02d9f217295c58cfeb1376672ee493c1deede3",
+      "bytes": 706152,
+      "day_of_year": 19,
+      "days_in_year": 365,
+      "days_remaining": 347,
+      "year_progress_percent": 5.21
+    },
+    {
+      "date": "2027-01-20",
+      "path": "archive/2027/wallpaper-2027-01-20.png",
+      "sha256": "47e749d920b4816e392c11a8fb5efe0a385749bfb57ce61f96a582e91d4434c8",
+      "bytes": 703684,
+      "day_of_year": 20,
+      "days_in_year": 365,
+      "days_remaining": 346,
+      "year_progress_percent": 5.48
+    },
+    {
+      "date": "2027-01-21",
+      "path": "archive/2027/wallpaper-2027-01-21.png",
+      "sha256": "9dfad9bcc5f63b2b798540acff54d974571cb8884845af930bfec2225006dfb9",
+      "bytes": 705257,
+      "day_of_year": 21,
+      "days_in_year": 365,
+      "days_remaining": 345,
+      "year_progress_percent": 5.75
+    },
+    {
+      "date": "2027-01-22",
+      "path": "archive/2027/wallpaper-2027-01-22.png",
+      "sha256": "e272e9537dbaf0f638da9a5c740158146c4c387c5b4d44c76b099d3d6e2f4c4a",
+      "bytes": 705424,
+      "day_of_year": 22,
+      "days_in_year": 365,
+      "days_remaining": 344,
+      "year_progress_percent": 6.03
+    },
+    {
+      "date": "2027-01-23",
+      "path": "archive/2027/wallpaper-2027-01-23.png",
+      "sha256": "0572aee9477d82cec652defbed5a76239f3ab88569d7710c2dc06f1bb43d38f7",
+      "bytes": 705337,
+      "day_of_year": 23,
+      "days_in_year": 365,
+      "days_remaining": 343,
+      "year_progress_percent": 6.3
+    },
+    {
+      "date": "2027-01-24",
+      "path": "archive/2027/wallpaper-2027-01-24.png",
+      "sha256": "2a2fbf33929dcb9d4b536e8db241481b6d0eabba447599a6aa3887946046218f",
+      "bytes": 705298,
+      "day_of_year": 24,
+      "days_in_year": 365,
+      "days_remaining": 342,
+      "year_progress_percent": 6.58
+    },
+    {
+      "date": "2027-01-25",
+      "path": "archive/2027/wallpaper-2027-01-25.png",
+      "sha256": "978f1f5a6da75c63357e98a103632e8ded6c1a10616fcce506936e4d3a60fdb2",
+      "bytes": 705318,
+      "day_of_year": 25,
+      "days_in_year": 365,
+      "days_remaining": 341,
+      "year_progress_percent": 6.85
+    },
+    {
+      "date": "2027-01-26",
+      "path": "archive/2027/wallpaper-2027-01-26.png",
+      "sha256": "dd5d46d7832b5a08c0986f6a4826a8da07d98e4bc185319e76b2782a0194ca4d",
+      "bytes": 702755,
+      "day_of_year": 26,
+      "days_in_year": 365,
+      "days_remaining": 340,
+      "year_progress_percent": 7.12
+    },
+    {
+      "date": "2027-01-27",
+      "path": "archive/2027/wallpaper-2027-01-27.png",
+      "sha256": "2a179557fa80dd14ae4b15fa9d03f35abb40583322575860897f85b60f9f2d25",
+      "bytes": 704439,
+      "day_of_year": 27,
+      "days_in_year": 365,
+      "days_remaining": 339,
+      "year_progress_percent": 7.4
+    },
+    {
+      "date": "2027-01-28",
+      "path": "archive/2027/wallpaper-2027-01-28.png",
+      "sha256": "fe71b33176e39eb2d7860b4db626550028515fbd5aa946c77866fbb4e1c4accb",
+      "bytes": 703247,
+      "day_of_year": 28,
+      "days_in_year": 365,
+      "days_remaining": 338,
+      "year_progress_percent": 7.67
+    },
+    {
+      "date": "2027-01-29",
+      "path": "archive/2027/wallpaper-2027-01-29.png",
+      "sha256": "e9bc883f834c9482e5aabde38ef720eb9ff61954ed9bd2822a8f48c1db45c7e7",
+      "bytes": 706985,
+      "day_of_year": 29,
+      "days_in_year": 365,
+      "days_remaining": 337,
+      "year_progress_percent": 7.95
+    },
+    {
+      "date": "2027-01-30",
+      "path": "archive/2027/wallpaper-2027-01-30.png",
+      "sha256": "de760e8bc46a97f49aaa7947ca4ada175c84bb8fec0e6143d465835bd414e806",
+      "bytes": 705796,
+      "day_of_year": 30,
+      "days_in_year": 365,
+      "days_remaining": 336,
+      "year_progress_percent": 8.22
+    },
+    {
+      "date": "2027-01-31",
+      "path": "archive/2027/wallpaper-2027-01-31.png",
+      "sha256": "cc31a0d617a1b6bbd78a6566ee2016c92abcd27060774398361a69aa02e25d77",
+      "bytes": 705397,
+      "day_of_year": 31,
+      "days_in_year": 365,
+      "days_remaining": 335,
+      "year_progress_percent": 8.49
+    },
+    {
+      "date": "2027-02-01",
+      "path": "archive/2027/wallpaper-2027-02-01.png",
+      "sha256": "d93cd60afe2a5ee6fce5746123ccabd937b623aa2eae6b388b891e4a3965a1e0",
+      "bytes": 706445,
+      "day_of_year": 32,
+      "days_in_year": 365,
+      "days_remaining": 334,
+      "year_progress_percent": 8.77
+    },
+    {
+      "date": "2027-02-02",
+      "path": "archive/2027/wallpaper-2027-02-02.png",
+      "sha256": "e4b028055944ee472a0958e5baa1470ce02004e4d38169f6160603700ebdbc92",
+      "bytes": 705674,
+      "day_of_year": 33,
+      "days_in_year": 365,
+      "days_remaining": 333,
+      "year_progress_percent": 9.04
+    },
+    {
+      "date": "2027-02-03",
+      "path": "archive/2027/wallpaper-2027-02-03.png",
+      "sha256": "7354e0ce5f4f36cf7ed4fa3b00c24c5c7e2bc06703655f08c77c9d721511b481",
+      "bytes": 706190,
+      "day_of_year": 34,
+      "days_in_year": 365,
+      "days_remaining": 332,
+      "year_progress_percent": 9.32
+    },
+    {
+      "date": "2027-02-04",
+      "path": "archive/2027/wallpaper-2027-02-04.png",
+      "sha256": "7c3096945dfb603f76f515f8517fc212b2e986dbff270b3019fb56703d94557e",
+      "bytes": 706331,
+      "day_of_year": 35,
+      "days_in_year": 365,
+      "days_remaining": 331,
+      "year_progress_percent": 9.59
+    },
+    {
+      "date": "2027-02-05",
+      "path": "archive/2027/wallpaper-2027-02-05.png",
+      "sha256": "f1848719af3b7ca008d9a48ce52f20038ef4ccdc1964eb91524cae4e074aa599",
+      "bytes": 706350,
+      "day_of_year": 36,
+      "days_in_year": 365,
+      "days_remaining": 330,
+      "year_progress_percent": 9.86
+    },
+    {
+      "date": "2027-02-06",
+      "path": "archive/2027/wallpaper-2027-02-06.png",
+      "sha256": "5fff8d1406c4c7f65c9b04ebe5e8258b6219c44dab8a0713dde8d5f6a2c6d0a4",
+      "bytes": 705123,
+      "day_of_year": 37,
+      "days_in_year": 365,
+      "days_remaining": 329,
+      "year_progress_percent": 10.14
+    },
+    {
+      "date": "2027-02-07",
+      "path": "archive/2027/wallpaper-2027-02-07.png",
+      "sha256": "e20306eb59b8b98b8f83f307fdc5052d93cc383d6c86b59c582333743636f3ef",
+      "bytes": 705089,
+      "day_of_year": 38,
+      "days_in_year": 365,
+      "days_remaining": 328,
+      "year_progress_percent": 10.41
+    },
+    {
+      "date": "2027-02-08",
+      "path": "archive/2027/wallpaper-2027-02-08.png",
+      "sha256": "e2b31bd8f2e6f22d6a6e127a83a3ed5dac76e037b5efd4de5893c612d10ee16c",
+      "bytes": 705411,
+      "day_of_year": 39,
+      "days_in_year": 365,
+      "days_remaining": 327,
+      "year_progress_percent": 10.68
+    },
+    {
+      "date": "2027-02-09",
+      "path": "archive/2027/wallpaper-2027-02-09.png",
+      "sha256": "6a7fffe10ae07da98a4a568237b6b23e91acd88c51d414b4d4c29ed4cfaa883b",
+      "bytes": 705153,
+      "day_of_year": 40,
+      "days_in_year": 365,
+      "days_remaining": 326,
+      "year_progress_percent": 10.96
+    },
+    {
+      "date": "2027-02-10",
+      "path": "archive/2027/wallpaper-2027-02-10.png",
+      "sha256": "df9f11d57d854a7328bd14a9e8305f6fb76a32d281778bc10b1bcbcb67a22edd",
+      "bytes": 704802,
+      "day_of_year": 41,
+      "days_in_year": 365,
+      "days_remaining": 325,
+      "year_progress_percent": 11.23
+    },
+    {
+      "date": "2027-02-11",
+      "path": "archive/2027/wallpaper-2027-02-11.png",
+      "sha256": "3324e6f183658515ecb15c56124220abc1f44cc41c2cd46087b8b5ee52c71f78",
+      "bytes": 704425,
+      "day_of_year": 42,
+      "days_in_year": 365,
+      "days_remaining": 324,
+      "year_progress_percent": 11.51
+    },
+    {
+      "date": "2027-02-12",
+      "path": "archive/2027/wallpaper-2027-02-12.png",
+      "sha256": "b99f0a954dbf307847bffb97da8418102d635baccf110a64622c24eba4c2d5af",
+      "bytes": 706672,
+      "day_of_year": 43,
+      "days_in_year": 365,
+      "days_remaining": 323,
+      "year_progress_percent": 11.78
+    },
+    {
+      "date": "2027-02-13",
+      "path": "archive/2027/wallpaper-2027-02-13.png",
+      "sha256": "45206ec13570b2965bc02c8668de329aaa4b0bff86ec1650d97cb303a813c757",
+      "bytes": 703712,
+      "day_of_year": 44,
+      "days_in_year": 365,
+      "days_remaining": 322,
+      "year_progress_percent": 12.05
+    },
+    {
+      "date": "2027-02-14",
+      "path": "archive/2027/wallpaper-2027-02-14.png",
+      "sha256": "7efa539455951908f6ee2e4ec94726916784efefbe56f8bf793447b3231c4112",
+      "bytes": 706432,
+      "day_of_year": 45,
+      "days_in_year": 365,
+      "days_remaining": 321,
+      "year_progress_percent": 12.33
+    },
+    {
+      "date": "2027-02-15",
+      "path": "archive/2027/wallpaper-2027-02-15.png",
+      "sha256": "5abfbf09a3588e18aaf62e434d77ec2ada2a0fefa45788fff95e3588dd11e936",
+      "bytes": 706933,
+      "day_of_year": 46,
+      "days_in_year": 365,
+      "days_remaining": 320,
+      "year_progress_percent": 12.6
+    },
+    {
+      "date": "2027-02-16",
+      "path": "archive/2027/wallpaper-2027-02-16.png",
+      "sha256": "921e38c4d3419c9521e38f93c3a81f3d1d9dc9e9a54a4e0a8c08570602439c0e",
+      "bytes": 706792,
+      "day_of_year": 47,
+      "days_in_year": 365,
+      "days_remaining": 319,
+      "year_progress_percent": 12.88
+    },
+    {
+      "date": "2027-02-17",
+      "path": "archive/2027/wallpaper-2027-02-17.png",
+      "sha256": "f7ba7d8e576459ea38f5f7ef139da17f209fa138cf83e90fc277083182b93bd5",
+      "bytes": 706546,
+      "day_of_year": 48,
+      "days_in_year": 365,
+      "days_remaining": 318,
+      "year_progress_percent": 13.15
+    },
+    {
+      "date": "2027-02-18",
+      "path": "archive/2027/wallpaper-2027-02-18.png",
+      "sha256": "719001f1ecc1125d1fce689a5451a8763fdee2776ecb47b24ef01af55ab07443",
+      "bytes": 705320,
+      "day_of_year": 49,
+      "days_in_year": 365,
+      "days_remaining": 317,
+      "year_progress_percent": 13.42
+    },
+    {
+      "date": "2027-02-19",
+      "path": "archive/2027/wallpaper-2027-02-19.png",
+      "sha256": "e04f5161797e3a5296ceaa462281fb450d5e60296eea684d36cb7171bb7e238f",
+      "bytes": 705895,
+      "day_of_year": 50,
+      "days_in_year": 365,
+      "days_remaining": 316,
+      "year_progress_percent": 13.7
+    },
+    {
+      "date": "2027-02-20",
+      "path": "archive/2027/wallpaper-2027-02-20.png",
+      "sha256": "6bf03f12e7248a835646948703b95e00a237d3fa4fc8ec7368aadf579004225a",
+      "bytes": 706547,
+      "day_of_year": 51,
+      "days_in_year": 365,
+      "days_remaining": 315,
+      "year_progress_percent": 13.97
+    },
+    {
+      "date": "2027-02-21",
+      "path": "archive/2027/wallpaper-2027-02-21.png",
+      "sha256": "e109a38d1940c48266748d711d6bfcb7d92b87b87094fdf33d38be14458bded5",
+      "bytes": 704569,
+      "day_of_year": 52,
+      "days_in_year": 365,
+      "days_remaining": 314,
+      "year_progress_percent": 14.25
+    },
+    {
+      "date": "2027-02-22",
+      "path": "archive/2027/wallpaper-2027-02-22.png",
+      "sha256": "fc0b12dc80fed27efd3a0d0ae65d143bb8e621bee34ff7e6a53f8712d8886ee7",
+      "bytes": 704616,
+      "day_of_year": 53,
+      "days_in_year": 365,
+      "days_remaining": 313,
+      "year_progress_percent": 14.52
+    },
+    {
+      "date": "2027-02-23",
+      "path": "archive/2027/wallpaper-2027-02-23.png",
+      "sha256": "9cde858ce021a8070a94c70ceda15e575f39b88d6b91978032c117dc78b65689",
+      "bytes": 706555,
+      "day_of_year": 54,
+      "days_in_year": 365,
+      "days_remaining": 312,
+      "year_progress_percent": 14.79
+    },
+    {
+      "date": "2027-02-24",
+      "path": "archive/2027/wallpaper-2027-02-24.png",
+      "sha256": "90b8f67e0ef705316d8c051147a9ab38ec2450d5c1a064c028bfcd2724593e8a",
+      "bytes": 703102,
+      "day_of_year": 55,
+      "days_in_year": 365,
+      "days_remaining": 311,
+      "year_progress_percent": 15.07
+    },
+    {
+      "date": "2027-02-25",
+      "path": "archive/2027/wallpaper-2027-02-25.png",
+      "sha256": "decce4ee29503e6c146f2771cb768e7fd5325b61dad31aca5450f39567983ced",
+      "bytes": 706251,
+      "day_of_year": 56,
+      "days_in_year": 365,
+      "days_remaining": 310,
+      "year_progress_percent": 15.34
+    },
+    {
+      "date": "2027-02-26",
+      "path": "archive/2027/wallpaper-2027-02-26.png",
+      "sha256": "c65a2a66baea1edfefcfa1a5915e6c1d4d8a10d8385987d0e916b196add7effe",
+      "bytes": 707517,
+      "day_of_year": 57,
+      "days_in_year": 365,
+      "days_remaining": 309,
+      "year_progress_percent": 15.62
+    },
+    {
+      "date": "2027-02-27",
+      "path": "archive/2027/wallpaper-2027-02-27.png",
+      "sha256": "c8246eaf7b918c8aff5000ae0abd15440424b49e6bc97a136aa17dbf580ca12f",
+      "bytes": 707667,
+      "day_of_year": 58,
+      "days_in_year": 365,
+      "days_remaining": 308,
+      "year_progress_percent": 15.89
+    },
+    {
+      "date": "2027-02-28",
+      "path": "archive/2027/wallpaper-2027-02-28.png",
+      "sha256": "007dcf2e145fb042539f2f54d59e179f13ed372b0f4feb1c494601aa70d05c37",
+      "bytes": 706627,
+      "day_of_year": 59,
+      "days_in_year": 365,
+      "days_remaining": 307,
+      "year_progress_percent": 16.16
+    },
+    {
+      "date": "2027-03-01",
+      "path": "archive/2027/wallpaper-2027-03-01.png",
+      "sha256": "d761d8f1ab11a29a7086fa5e674a06c34bf3b1c848d10b667761614dd9bc2700",
+      "bytes": 705729,
+      "day_of_year": 60,
+      "days_in_year": 365,
+      "days_remaining": 306,
+      "year_progress_percent": 16.44
+    },
+    {
+      "date": "2027-03-02",
+      "path": "archive/2027/wallpaper-2027-03-02.png",
+      "sha256": "bc066f5df211d1c6f8a1f4140a7caea3d2690fca266e839e00380c8d48d074d4",
+      "bytes": 705701,
+      "day_of_year": 61,
+      "days_in_year": 365,
+      "days_remaining": 305,
+      "year_progress_percent": 16.71
+    },
+    {
+      "date": "2027-03-03",
+      "path": "archive/2027/wallpaper-2027-03-03.png",
+      "sha256": "0df757538535dc05813afdf000a5cd75f1b1d28cc090d5f52bb1fea2fedf7040",
+      "bytes": 705777,
+      "day_of_year": 62,
+      "days_in_year": 365,
+      "days_remaining": 304,
+      "year_progress_percent": 16.99
+    },
+    {
+      "date": "2027-03-04",
+      "path": "archive/2027/wallpaper-2027-03-04.png",
+      "sha256": "bd7220b392ab6549468321ef42d3e2039b10acfd1b495da4e7c695ffd83d1b01",
+      "bytes": 704993,
+      "day_of_year": 63,
+      "days_in_year": 365,
+      "days_remaining": 303,
+      "year_progress_percent": 17.26
+    },
+    {
+      "date": "2027-03-05",
+      "path": "archive/2027/wallpaper-2027-03-05.png",
+      "sha256": "c0638e70f48084cdb1936606251729e905e2576445b62a5c7ad8279d4c8a85bd",
+      "bytes": 704238,
+      "day_of_year": 64,
+      "days_in_year": 365,
+      "days_remaining": 302,
+      "year_progress_percent": 17.53
+    },
+    {
+      "date": "2027-03-06",
+      "path": "archive/2027/wallpaper-2027-03-06.png",
+      "sha256": "234f7a9b89035d2e1ef5c38fbfcd9193b1f41c5f9d9cf367ea231923cca7060c",
+      "bytes": 705993,
+      "day_of_year": 65,
+      "days_in_year": 365,
+      "days_remaining": 301,
+      "year_progress_percent": 17.81
+    },
+    {
+      "date": "2027-03-07",
+      "path": "archive/2027/wallpaper-2027-03-07.png",
+      "sha256": "58606dcb5859089fd374debc0c1ba1dc0eb8aae0c76cf9c23b021b15f62837d7",
+      "bytes": 705054,
+      "day_of_year": 66,
+      "days_in_year": 365,
+      "days_remaining": 300,
+      "year_progress_percent": 18.08
+    },
+    {
+      "date": "2027-03-08",
+      "path": "archive/2027/wallpaper-2027-03-08.png",
+      "sha256": "b63a0975d47181b7b40aebca4be3667715016e416db66771e2ed7388efa1979b",
+      "bytes": 705748,
+      "day_of_year": 67,
+      "days_in_year": 365,
+      "days_remaining": 299,
+      "year_progress_percent": 18.36
+    },
+    {
+      "date": "2027-03-09",
+      "path": "archive/2027/wallpaper-2027-03-09.png",
+      "sha256": "5f599763fb2ac27369d808953429ca2cdd331eed9e7f11535797042f2440f9be",
+      "bytes": 708655,
+      "day_of_year": 68,
+      "days_in_year": 365,
+      "days_remaining": 298,
+      "year_progress_percent": 18.63
+    },
+    {
+      "date": "2027-03-10",
+      "path": "archive/2027/wallpaper-2027-03-10.png",
+      "sha256": "7e5bb4b8633a956f435d3c5d63b8a1df7456f9234b65e1d8f7b0e382e38d1aa4",
+      "bytes": 709426,
+      "day_of_year": 69,
+      "days_in_year": 365,
+      "days_remaining": 297,
+      "year_progress_percent": 18.9
+    },
+    {
+      "date": "2027-03-11",
+      "path": "archive/2027/wallpaper-2027-03-11.png",
+      "sha256": "be434a741e211c8f4cc5236c71a2718b4064daf77a4abe7697ffaca00ea1afe0",
+      "bytes": 707385,
+      "day_of_year": 70,
+      "days_in_year": 365,
+      "days_remaining": 296,
+      "year_progress_percent": 19.18
+    },
+    {
+      "date": "2027-03-12",
+      "path": "archive/2027/wallpaper-2027-03-12.png",
+      "sha256": "9963538861a6903aeb0a8916d06685f03594dd6dd097ab4057e44ebed0955752",
+      "bytes": 707314,
+      "day_of_year": 71,
+      "days_in_year": 365,
+      "days_remaining": 295,
+      "year_progress_percent": 19.45
+    },
+    {
+      "date": "2027-03-13",
+      "path": "archive/2027/wallpaper-2027-03-13.png",
+      "sha256": "5906d23e572314c93d63baf6e36ce2723f48e737d1924369c349b6db0a6bcdc2",
+      "bytes": 705786,
+      "day_of_year": 72,
+      "days_in_year": 365,
+      "days_remaining": 294,
+      "year_progress_percent": 19.73
+    },
+    {
+      "date": "2027-03-14",
+      "path": "archive/2027/wallpaper-2027-03-14.png",
+      "sha256": "7f4a06184d2667f33124e3be360c735e38cf35439203e00442271b07c113a371",
+      "bytes": 708970,
+      "day_of_year": 73,
+      "days_in_year": 365,
+      "days_remaining": 293,
+      "year_progress_percent": 20.0
+    },
+    {
+      "date": "2027-03-15",
+      "path": "archive/2027/wallpaper-2027-03-15.png",
+      "sha256": "6d9cc0e4b11a892fa65add6f5bba4bf01b3259b533949908ea06fc0b52944baf",
+      "bytes": 708637,
+      "day_of_year": 74,
+      "days_in_year": 365,
+      "days_remaining": 292,
+      "year_progress_percent": 20.27
+    },
+    {
+      "date": "2027-03-16",
+      "path": "archive/2027/wallpaper-2027-03-16.png",
+      "sha256": "5b154f4eb592b44a2f10feb7a5639039cc417ea224bf92b1d300b4b172ebbafc",
+      "bytes": 708064,
+      "day_of_year": 75,
+      "days_in_year": 365,
+      "days_remaining": 291,
+      "year_progress_percent": 20.55
+    },
+    {
+      "date": "2027-03-17",
+      "path": "archive/2027/wallpaper-2027-03-17.png",
+      "sha256": "6c2432de04a427281afad8d5a626bc3690c929d83a0693032c1fb8ffe979a8ad",
+      "bytes": 710626,
+      "day_of_year": 76,
+      "days_in_year": 365,
+      "days_remaining": 290,
+      "year_progress_percent": 20.82
+    },
+    {
+      "date": "2027-03-18",
+      "path": "archive/2027/wallpaper-2027-03-18.png",
+      "sha256": "6e4f36f45f2d28486454c53e0bbe39dc9a12b9c989a369653b32133a73765875",
+      "bytes": 704542,
+      "day_of_year": 77,
+      "days_in_year": 365,
+      "days_remaining": 289,
+      "year_progress_percent": 21.1
+    },
+    {
+      "date": "2027-03-19",
+      "path": "archive/2027/wallpaper-2027-03-19.png",
+      "sha256": "f6cdd23346a0ce1e0e8468d72647eaf5bc1504cb96f2cc20c34f30378b557b38",
+      "bytes": 705533,
+      "day_of_year": 78,
+      "days_in_year": 365,
+      "days_remaining": 288,
+      "year_progress_percent": 21.37
+    },
+    {
+      "date": "2027-03-20",
+      "path": "archive/2027/wallpaper-2027-03-20.png",
+      "sha256": "58191ba963d2be2b7bfe131fb5b41b5a3d7c535ed88a5ef84dcbd9fb4888f539",
+      "bytes": 708198,
+      "day_of_year": 79,
+      "days_in_year": 365,
+      "days_remaining": 287,
+      "year_progress_percent": 21.64
+    },
+    {
+      "date": "2027-03-21",
+      "path": "archive/2027/wallpaper-2027-03-21.png",
+      "sha256": "4c084d08682fc49b76ea2dc5bf2ad5bf6e516d40290b76b42ad338958de7d616",
+      "bytes": 708124,
+      "day_of_year": 80,
+      "days_in_year": 365,
+      "days_remaining": 286,
+      "year_progress_percent": 21.92
+    },
+    {
+      "date": "2027-03-22",
+      "path": "archive/2027/wallpaper-2027-03-22.png",
+      "sha256": "1cee11eaa6e5f97abbaeaaf45984116f333c5d31239bd9eedae9e0683c58b579",
+      "bytes": 707810,
+      "day_of_year": 81,
+      "days_in_year": 365,
+      "days_remaining": 285,
+      "year_progress_percent": 22.19
+    },
+    {
+      "date": "2027-03-23",
+      "path": "archive/2027/wallpaper-2027-03-23.png",
+      "sha256": "4d63914bad1fa2b26575c0e4a6192aeecf24925f9e4581f3ea17dd595bc4c587",
+      "bytes": 707809,
+      "day_of_year": 82,
+      "days_in_year": 365,
+      "days_remaining": 284,
+      "year_progress_percent": 22.47
+    },
+    {
+      "date": "2027-03-24",
+      "path": "archive/2027/wallpaper-2027-03-24.png",
+      "sha256": "1482ec8dd951d46fc83dec49b405451b9c95709f742cb865dcb2c85b63cefd40",
+      "bytes": 706077,
+      "day_of_year": 83,
+      "days_in_year": 365,
+      "days_remaining": 283,
+      "year_progress_percent": 22.74
+    },
+    {
+      "date": "2027-03-25",
+      "path": "archive/2027/wallpaper-2027-03-25.png",
+      "sha256": "4035f727d1b2b81dee1d2159d52b280de76c4c469ff0bd9bedbed26c43d536a4",
+      "bytes": 709461,
+      "day_of_year": 84,
+      "days_in_year": 365,
+      "days_remaining": 282,
+      "year_progress_percent": 23.01
+    },
+    {
+      "date": "2027-03-26",
+      "path": "archive/2027/wallpaper-2027-03-26.png",
+      "sha256": "77b360072fddf64e8d224af545d867061c04c862cbb8711baeca60c5c15dff20",
+      "bytes": 711192,
+      "day_of_year": 85,
+      "days_in_year": 365,
+      "days_remaining": 281,
+      "year_progress_percent": 23.29
+    },
+    {
+      "date": "2027-03-27",
+      "path": "archive/2027/wallpaper-2027-03-27.png",
+      "sha256": "e7ec2e2f23140554fe54a4cc60813e72f4e8758c2bb896c877738eee7032d3bb",
+      "bytes": 710468,
+      "day_of_year": 86,
+      "days_in_year": 365,
+      "days_remaining": 280,
+      "year_progress_percent": 23.56
+    },
+    {
+      "date": "2027-03-28",
+      "path": "archive/2027/wallpaper-2027-03-28.png",
+      "sha256": "e4a1387de9eebf9ea8e02443f110295b5e8cb94e39f1c9dbcba3e3a50fa03793",
+      "bytes": 710738,
+      "day_of_year": 87,
+      "days_in_year": 365,
+      "days_remaining": 279,
+      "year_progress_percent": 23.84
+    },
+    {
+      "date": "2027-03-29",
+      "path": "archive/2027/wallpaper-2027-03-29.png",
+      "sha256": "bc75885315082800f4ed5b195f37d7fe61610fee40bc2d42bd2c034d204baa74",
+      "bytes": 705878,
+      "day_of_year": 88,
+      "days_in_year": 365,
+      "days_remaining": 278,
+      "year_progress_percent": 24.11
+    },
+    {
+      "date": "2027-03-30",
+      "path": "archive/2027/wallpaper-2027-03-30.png",
+      "sha256": "78afb0e825e28ca0f6e5300f0cfab37d7e4db33d21fa6363bcbc46eb3f3cccb4",
+      "bytes": 706288,
+      "day_of_year": 89,
+      "days_in_year": 365,
+      "days_remaining": 277,
+      "year_progress_percent": 24.38
+    },
+    {
+      "date": "2027-03-31",
+      "path": "archive/2027/wallpaper-2027-03-31.png",
+      "sha256": "6fcaf6aa6f1c61b6f2b5f915779366ab0a81fa0af146124635851d652d559114",
+      "bytes": 705727,
+      "day_of_year": 90,
+      "days_in_year": 365,
+      "days_remaining": 276,
+      "year_progress_percent": 24.66
+    },
+    {
+      "date": "2027-04-01",
+      "path": "archive/2027/wallpaper-2027-04-01.png",
+      "sha256": "323e20bd4aedff01d0c8330da3d2f2224deb41c2d2784974dd68b43d8ae60c43",
+      "bytes": 707977,
+      "day_of_year": 91,
+      "days_in_year": 365,
+      "days_remaining": 275,
+      "year_progress_percent": 24.93
+    },
+    {
+      "date": "2027-04-02",
+      "path": "archive/2027/wallpaper-2027-04-02.png",
+      "sha256": "b4954b21214120d1853381bb9cee12563c8000750d991c9b006c3f438922fcaa",
+      "bytes": 709175,
+      "day_of_year": 92,
+      "days_in_year": 365,
+      "days_remaining": 274,
+      "year_progress_percent": 25.21
+    },
+    {
+      "date": "2027-04-03",
+      "path": "archive/2027/wallpaper-2027-04-03.png",
+      "sha256": "7c2f2caab79c018d5fcc14e35a1173b964b0ac3557322123433d18b82e3b05e7",
+      "bytes": 709690,
+      "day_of_year": 93,
+      "days_in_year": 365,
+      "days_remaining": 273,
+      "year_progress_percent": 25.48
+    },
+    {
+      "date": "2027-04-04",
+      "path": "archive/2027/wallpaper-2027-04-04.png",
+      "sha256": "92ef5b61f6bd1ac37b34006dad9f44e7e177a024eb067e725321d29408cd67bc",
+      "bytes": 710039,
+      "day_of_year": 94,
+      "days_in_year": 365,
+      "days_remaining": 272,
+      "year_progress_percent": 25.75
+    },
+    {
+      "date": "2027-04-05",
+      "path": "archive/2027/wallpaper-2027-04-05.png",
+      "sha256": "ed85ac57589fe634886b7e422a8b61323c97a5800c60bb3281553ca43ebd1503",
+      "bytes": 710634,
+      "day_of_year": 95,
+      "days_in_year": 365,
+      "days_remaining": 271,
+      "year_progress_percent": 26.03
+    },
+    {
+      "date": "2027-04-06",
+      "path": "archive/2027/wallpaper-2027-04-06.png",
+      "sha256": "a8ff407eb5874021d824b350cdce7d986a737da4db19a046bf8258b0036e836e",
+      "bytes": 711549,
+      "day_of_year": 96,
+      "days_in_year": 365,
+      "days_remaining": 270,
+      "year_progress_percent": 26.3
+    },
+    {
+      "date": "2027-04-07",
+      "path": "archive/2027/wallpaper-2027-04-07.png",
+      "sha256": "94b3885b31074d8f713c126f33e9e881b79417b680284a27bf884d89905c7bc2",
+      "bytes": 710336,
+      "day_of_year": 97,
+      "days_in_year": 365,
+      "days_remaining": 269,
+      "year_progress_percent": 26.58
+    },
+    {
+      "date": "2027-04-08",
+      "path": "archive/2027/wallpaper-2027-04-08.png",
+      "sha256": "71ee76d46cad243f4c87b3c5c5f7fb6a55bfe02ac64dd6c3c3b1f6905fe17180",
+      "bytes": 711883,
+      "day_of_year": 98,
+      "days_in_year": 365,
+      "days_remaining": 268,
+      "year_progress_percent": 26.85
+    },
+    {
+      "date": "2027-04-09",
+      "path": "archive/2027/wallpaper-2027-04-09.png",
+      "sha256": "fd49fdc833c41446d1b6a9656cb55ebe5b2be3526c26e8e9526a763d521201dd",
+      "bytes": 707579,
+      "day_of_year": 99,
+      "days_in_year": 365,
+      "days_remaining": 267,
+      "year_progress_percent": 27.12
+    },
+    {
+      "date": "2027-04-10",
+      "path": "archive/2027/wallpaper-2027-04-10.png",
+      "sha256": "aab5ea1c6f282895e362ced6e83f530c73c5ae1a4656c1385a10330995009f67",
+      "bytes": 707542,
+      "day_of_year": 100,
+      "days_in_year": 365,
+      "days_remaining": 266,
+      "year_progress_percent": 27.4
+    },
+    {
+      "date": "2027-04-11",
+      "path": "archive/2027/wallpaper-2027-04-11.png",
+      "sha256": "0d963c473a500d99e841835d13b706fbb1b84d5a859dab4df0338eb8eef2def1",
+      "bytes": 707164,
+      "day_of_year": 101,
+      "days_in_year": 365,
+      "days_remaining": 265,
+      "year_progress_percent": 27.67
+    },
+    {
+      "date": "2027-04-12",
+      "path": "archive/2027/wallpaper-2027-04-12.png",
+      "sha256": "158b467639b7e797ab33fc1ed994ef1d31697a1a2653f7178a7ca3d17c15eb4d",
+      "bytes": 709836,
+      "day_of_year": 102,
+      "days_in_year": 365,
+      "days_remaining": 264,
+      "year_progress_percent": 27.95
+    },
+    {
+      "date": "2027-04-13",
+      "path": "archive/2027/wallpaper-2027-04-13.png",
+      "sha256": "120d28376c79988e98c30784e017609b46705facd1a767db52d0bc6be48556ed",
+      "bytes": 711611,
+      "day_of_year": 103,
+      "days_in_year": 365,
+      "days_remaining": 263,
+      "year_progress_percent": 28.22
+    },
+    {
+      "date": "2027-04-14",
+      "path": "archive/2027/wallpaper-2027-04-14.png",
+      "sha256": "2aa7f54416b5de21fe9ef5051a2bd119b5c17b6737982b8c6524893a1ff5e745",
+      "bytes": 711630,
+      "day_of_year": 104,
+      "days_in_year": 365,
+      "days_remaining": 262,
+      "year_progress_percent": 28.49
+    },
+    {
+      "date": "2027-04-15",
+      "path": "archive/2027/wallpaper-2027-04-15.png",
+      "sha256": "390e0007e533b511a0e9086ad37f2b3f387eb56ad11268a37406bec1940d9589",
+      "bytes": 712830,
+      "day_of_year": 105,
+      "days_in_year": 365,
+      "days_remaining": 261,
+      "year_progress_percent": 28.77
+    },
+    {
+      "date": "2027-04-16",
+      "path": "archive/2027/wallpaper-2027-04-16.png",
+      "sha256": "b15f2de6466099e1253088cabcbd52f0a002029bcc2ad203af60bc65ae87c756",
+      "bytes": 712074,
+      "day_of_year": 106,
+      "days_in_year": 365,
+      "days_remaining": 260,
+      "year_progress_percent": 29.04
+    },
+    {
+      "date": "2027-04-17",
+      "path": "archive/2027/wallpaper-2027-04-17.png",
+      "sha256": "6b35a0adeec6c74e4a297b83a903c8e459a378b32b87cf44066a0d0476f29335",
+      "bytes": 712397,
+      "day_of_year": 107,
+      "days_in_year": 365,
+      "days_remaining": 259,
+      "year_progress_percent": 29.32
+    },
+    {
+      "date": "2027-04-18",
+      "path": "archive/2027/wallpaper-2027-04-18.png",
+      "sha256": "c7fd06c449f6f10e5c53ed5b3452cd21e72b34168bc8daf4275d8ef4b4f133ef",
+      "bytes": 712712,
+      "day_of_year": 108,
+      "days_in_year": 365,
+      "days_remaining": 258,
+      "year_progress_percent": 29.59
+    },
+    {
+      "date": "2027-04-19",
+      "path": "archive/2027/wallpaper-2027-04-19.png",
+      "sha256": "74907aa4993694d912c3c4ea3c0c64ccd2f359afc17f96b6401f85bb7fc186dc",
+      "bytes": 711808,
+      "day_of_year": 109,
+      "days_in_year": 365,
+      "days_remaining": 257,
+      "year_progress_percent": 29.86
+    },
+    {
+      "date": "2027-04-20",
+      "path": "archive/2027/wallpaper-2027-04-20.png",
+      "sha256": "a972b08dc075d93bcde1ee3d10654f72d72a6ab1a533506ef7001990c618b0ac",
+      "bytes": 712334,
+      "day_of_year": 110,
+      "days_in_year": 365,
+      "days_remaining": 256,
+      "year_progress_percent": 30.14
+    },
+    {
+      "date": "2027-04-21",
+      "path": "archive/2027/wallpaper-2027-04-21.png",
+      "sha256": "9437d1789c67c1aa76306270798a3e64887d5dd4bf4190bf00cb8187d48356b7",
+      "bytes": 712904,
+      "day_of_year": 111,
+      "days_in_year": 365,
+      "days_remaining": 255,
+      "year_progress_percent": 30.41
+    },
+    {
+      "date": "2027-04-22",
+      "path": "archive/2027/wallpaper-2027-04-22.png",
+      "sha256": "15e013bd0e6c5410e0c1d08da1d4e990499c3ec5ab3022f4a13e67e758e80a17",
+      "bytes": 713148,
+      "day_of_year": 112,
+      "days_in_year": 365,
+      "days_remaining": 254,
+      "year_progress_percent": 30.68
+    },
+    {
+      "date": "2027-04-23",
+      "path": "archive/2027/wallpaper-2027-04-23.png",
+      "sha256": "f793dc658e9e1797ff2cd85adfe452880cafa499ea3fe77999b3be9e3ac34b7b",
+      "bytes": 712496,
+      "day_of_year": 113,
+      "days_in_year": 365,
+      "days_remaining": 253,
+      "year_progress_percent": 30.96
+    },
+    {
+      "date": "2027-04-24",
+      "path": "archive/2027/wallpaper-2027-04-24.png",
+      "sha256": "812efc740bd893fe28916d7d268f8041724673ad4906c3750704b3862c8b912c",
+      "bytes": 711287,
+      "day_of_year": 114,
+      "days_in_year": 365,
+      "days_remaining": 252,
+      "year_progress_percent": 31.23
+    },
+    {
+      "date": "2027-04-25",
+      "path": "archive/2027/wallpaper-2027-04-25.png",
+      "sha256": "35da916a55513894ad23b5d7d904bbc7d52ae54cffc2a9d5b27442b6c336b0d0",
+      "bytes": 709602,
+      "day_of_year": 115,
+      "days_in_year": 365,
+      "days_remaining": 251,
+      "year_progress_percent": 31.51
+    },
+    {
+      "date": "2027-04-26",
+      "path": "archive/2027/wallpaper-2027-04-26.png",
+      "sha256": "8780aa34b91229f3899f0957fb121bf087140dac50268aa306788aa068fbac79",
+      "bytes": 712847,
+      "day_of_year": 116,
+      "days_in_year": 365,
+      "days_remaining": 250,
+      "year_progress_percent": 31.78
+    },
+    {
+      "date": "2027-04-27",
+      "path": "archive/2027/wallpaper-2027-04-27.png",
+      "sha256": "3aee29f654dcf34f4c1f9db55b053b61472c89653abd96f14013b901409c89d7",
+      "bytes": 712474,
+      "day_of_year": 117,
+      "days_in_year": 365,
+      "days_remaining": 249,
+      "year_progress_percent": 32.05
+    },
+    {
+      "date": "2027-04-28",
+      "path": "archive/2027/wallpaper-2027-04-28.png",
+      "sha256": "cff311e8f688605112c41dbbb063be3b11e9004422ed29b93d037874c50259dc",
+      "bytes": 714329,
+      "day_of_year": 118,
+      "days_in_year": 365,
+      "days_remaining": 248,
+      "year_progress_percent": 32.33
+    },
+    {
+      "date": "2027-04-29",
+      "path": "archive/2027/wallpaper-2027-04-29.png",
+      "sha256": "acf3cfc1741aca8fde8562d94b62331bc5cc22bc5012a05b94abc906fe33be74",
+      "bytes": 713269,
+      "day_of_year": 119,
+      "days_in_year": 365,
+      "days_remaining": 247,
+      "year_progress_percent": 32.6
+    },
+    {
+      "date": "2027-04-30",
+      "path": "archive/2027/wallpaper-2027-04-30.png",
+      "sha256": "8a0cd6b61548f1ce27e389c668435189b04efb3362b628601fbe141ba37f770c",
+      "bytes": 713821,
+      "day_of_year": 120,
+      "days_in_year": 365,
+      "days_remaining": 246,
+      "year_progress_percent": 32.88
+    },
+    {
+      "date": "2027-05-01",
+      "path": "archive/2027/wallpaper-2027-05-01.png",
+      "sha256": "9e447a63b26ddb8a058dc8b15d899edb366a31e3818411ba357ad24daa79356b",
+      "bytes": 713300,
+      "day_of_year": 121,
+      "days_in_year": 365,
+      "days_remaining": 245,
+      "year_progress_percent": 33.15
+    },
+    {
+      "date": "2027-05-02",
+      "path": "archive/2027/wallpaper-2027-05-02.png",
+      "sha256": "c7f44e2317cea1f2ad752e19e1dcac4099a69b8398fade5c8d867c3ebdd4367e",
+      "bytes": 712620,
+      "day_of_year": 122,
+      "days_in_year": 365,
+      "days_remaining": 244,
+      "year_progress_percent": 33.42
+    },
+    {
+      "date": "2027-05-03",
+      "path": "archive/2027/wallpaper-2027-05-03.png",
+      "sha256": "92b9817fecfab38f947ee3c2fe9b52ee57c1bf4fed6a0d7a2a7b08f2e23bc219",
+      "bytes": 712963,
+      "day_of_year": 123,
+      "days_in_year": 365,
+      "days_remaining": 243,
+      "year_progress_percent": 33.7
+    },
+    {
+      "date": "2027-05-04",
+      "path": "archive/2027/wallpaper-2027-05-04.png",
+      "sha256": "f437a637ea31dba34a472e9bacfbc43f06f817e4e25cb84a5478762ab26da1e2",
+      "bytes": 712031,
+      "day_of_year": 124,
+      "days_in_year": 365,
+      "days_remaining": 242,
+      "year_progress_percent": 33.97
+    },
+    {
+      "date": "2027-05-05",
+      "path": "archive/2027/wallpaper-2027-05-05.png",
+      "sha256": "f22588e822f08e3d1224021eb277bad650fc6b7306f0543ec129d43ef07f7d57",
+      "bytes": 712756,
+      "day_of_year": 125,
+      "days_in_year": 365,
+      "days_remaining": 241,
+      "year_progress_percent": 34.25
+    },
+    {
+      "date": "2027-05-06",
+      "path": "archive/2027/wallpaper-2027-05-06.png",
+      "sha256": "e039bb9a5b8e0129b55ad023f7d1ebbd3ee1090167497c9fe98d9a7524ed5a3d",
+      "bytes": 713069,
+      "day_of_year": 126,
+      "days_in_year": 365,
+      "days_remaining": 240,
+      "year_progress_percent": 34.52
+    },
+    {
+      "date": "2027-05-07",
+      "path": "archive/2027/wallpaper-2027-05-07.png",
+      "sha256": "5f89284d69e531de60203b7a160863de27ca29399c5b80b930733d7b57e2de6d",
+      "bytes": 712970,
+      "day_of_year": 127,
+      "days_in_year": 365,
+      "days_remaining": 239,
+      "year_progress_percent": 34.79
+    },
+    {
+      "date": "2027-05-08",
+      "path": "archive/2027/wallpaper-2027-05-08.png",
+      "sha256": "2eaab969a87c0097c7ac64a89cd66d1eec4bcb9bc55d8a2a176502b5c58057b0",
+      "bytes": 712530,
+      "day_of_year": 128,
+      "days_in_year": 365,
+      "days_remaining": 238,
+      "year_progress_percent": 35.07
+    },
+    {
+      "date": "2027-05-09",
+      "path": "archive/2027/wallpaper-2027-05-09.png",
+      "sha256": "c25074103916c04dd2d6c3f4d672946bd394113d9956bc6d5fb4f14d204d9713",
+      "bytes": 714919,
+      "day_of_year": 129,
+      "days_in_year": 365,
+      "days_remaining": 237,
+      "year_progress_percent": 35.34
+    },
+    {
+      "date": "2027-05-10",
+      "path": "archive/2027/wallpaper-2027-05-10.png",
+      "sha256": "a3bc001c96957bbbd693c85462427c0254f07a791c5f6711630d7ac6bc979cc8",
+      "bytes": 715542,
+      "day_of_year": 130,
+      "days_in_year": 365,
+      "days_remaining": 236,
+      "year_progress_percent": 35.62
+    },
+    {
+      "date": "2027-05-11",
+      "path": "archive/2027/wallpaper-2027-05-11.png",
+      "sha256": "603c0866ff3cbaf079feda5a4e53838876ab53469a0e58c2d749c31e1a331b7f",
+      "bytes": 714675,
+      "day_of_year": 131,
+      "days_in_year": 365,
+      "days_remaining": 235,
+      "year_progress_percent": 35.89
+    },
+    {
+      "date": "2027-05-12",
+      "path": "archive/2027/wallpaper-2027-05-12.png",
+      "sha256": "b68b6444d3a3f654ac3c88577522731f813d7eb732485fb28a39ccf073606657",
+      "bytes": 715223,
+      "day_of_year": 132,
+      "days_in_year": 365,
+      "days_remaining": 234,
+      "year_progress_percent": 36.16
+    },
+    {
+      "date": "2027-05-13",
+      "path": "archive/2027/wallpaper-2027-05-13.png",
+      "sha256": "2c464a9d2ed09b4f2ee70ae499278cec57ac482e25bff9decfd2f522d2810b6e",
+      "bytes": 714030,
+      "day_of_year": 133,
+      "days_in_year": 365,
+      "days_remaining": 233,
+      "year_progress_percent": 36.44
+    },
+    {
+      "date": "2027-05-14",
+      "path": "archive/2027/wallpaper-2027-05-14.png",
+      "sha256": "112f39eb97e6802026570d6636b4ce75bfd8d717de0d9f9850e1276c1b78b16b",
+      "bytes": 714085,
+      "day_of_year": 134,
+      "days_in_year": 365,
+      "days_remaining": 232,
+      "year_progress_percent": 36.71
+    },
+    {
+      "date": "2027-05-15",
+      "path": "archive/2027/wallpaper-2027-05-15.png",
+      "sha256": "d92293927a625683d084d204e701f6b1705e858479735fa69a8dcaaf264d522f",
+      "bytes": 713185,
+      "day_of_year": 135,
+      "days_in_year": 365,
+      "days_remaining": 231,
+      "year_progress_percent": 36.99
+    },
+    {
+      "date": "2027-05-16",
+      "path": "archive/2027/wallpaper-2027-05-16.png",
+      "sha256": "e3904a7fbcda192d08516bc09e1651fa937ecf629a26be13b48cb5f85a864586",
+      "bytes": 714366,
+      "day_of_year": 136,
+      "days_in_year": 365,
+      "days_remaining": 230,
+      "year_progress_percent": 37.26
+    },
+    {
+      "date": "2027-05-17",
+      "path": "archive/2027/wallpaper-2027-05-17.png",
+      "sha256": "89e6a246a5f481704168901c429f5fc524b33cd9007d6dcb55aef3f76391783c",
+      "bytes": 712219,
+      "day_of_year": 137,
+      "days_in_year": 365,
+      "days_remaining": 229,
+      "year_progress_percent": 37.53
+    },
+    {
+      "date": "2027-05-18",
+      "path": "archive/2027/wallpaper-2027-05-18.png",
+      "sha256": "747eaab5761c803ed19c908595a4493e75eac4c145bba70d151595e2a08af3a9",
+      "bytes": 714101,
+      "day_of_year": 138,
+      "days_in_year": 365,
+      "days_remaining": 228,
+      "year_progress_percent": 37.81
+    },
+    {
+      "date": "2027-05-19",
+      "path": "archive/2027/wallpaper-2027-05-19.png",
+      "sha256": "7b5ab7a3c8bba305700801945d98a1cd9a039776f23e361bd86b35c6eaee9031",
+      "bytes": 714666,
+      "day_of_year": 139,
+      "days_in_year": 365,
+      "days_remaining": 227,
+      "year_progress_percent": 38.08
+    },
+    {
+      "date": "2027-05-20",
+      "path": "archive/2027/wallpaper-2027-05-20.png",
+      "sha256": "3528db3c5015c32dfc9912389aabe0a231dc05df5bcdd56564e20350596dd9d7",
+      "bytes": 714710,
+      "day_of_year": 140,
+      "days_in_year": 365,
+      "days_remaining": 226,
+      "year_progress_percent": 38.36
+    },
+    {
+      "date": "2027-05-21",
+      "path": "archive/2027/wallpaper-2027-05-21.png",
+      "sha256": "eeb182c9cdcad15a9b64fc8920f69ba19a23b82fc72978fa1a931f2192e7f0f5",
+      "bytes": 716294,
+      "day_of_year": 141,
+      "days_in_year": 365,
+      "days_remaining": 225,
+      "year_progress_percent": 38.63
+    },
+    {
+      "date": "2027-05-22",
+      "path": "archive/2027/wallpaper-2027-05-22.png",
+      "sha256": "aa8c9b43e65dfd47daa78c124cbae6f2965ccdf13b347b829c34f48c6adf2ffa",
+      "bytes": 716196,
+      "day_of_year": 142,
+      "days_in_year": 365,
+      "days_remaining": 224,
+      "year_progress_percent": 38.9
+    },
+    {
+      "date": "2027-05-23",
+      "path": "archive/2027/wallpaper-2027-05-23.png",
+      "sha256": "758fa024e6894c1af435e70fc85861d8619b7a890c6ced545c5d187a6323203c",
+      "bytes": 715271,
+      "day_of_year": 143,
+      "days_in_year": 365,
+      "days_remaining": 223,
+      "year_progress_percent": 39.18
+    },
+    {
+      "date": "2027-05-24",
+      "path": "archive/2027/wallpaper-2027-05-24.png",
+      "sha256": "ff69e9bfe262a0e12e692328b1b7c0555a3a61e21da939a017134f686df08b17",
+      "bytes": 714487,
+      "day_of_year": 144,
+      "days_in_year": 365,
+      "days_remaining": 222,
+      "year_progress_percent": 39.45
+    },
+    {
+      "date": "2027-05-25",
+      "path": "archive/2027/wallpaper-2027-05-25.png",
+      "sha256": "6da2300b0d465d049281f0a86e9ee21f3d6f87f0753fe3d573388341199841a8",
+      "bytes": 714115,
+      "day_of_year": 145,
+      "days_in_year": 365,
+      "days_remaining": 221,
+      "year_progress_percent": 39.73
+    },
+    {
+      "date": "2027-05-26",
+      "path": "archive/2027/wallpaper-2027-05-26.png",
+      "sha256": "d0784540da4cf4d5ba834e09abfdc1dc71b30fbcbf76aef4ac0ebed59c844619",
+      "bytes": 713758,
+      "day_of_year": 146,
+      "days_in_year": 365,
+      "days_remaining": 220,
+      "year_progress_percent": 40.0
+    },
+    {
+      "date": "2027-05-27",
+      "path": "archive/2027/wallpaper-2027-05-27.png",
+      "sha256": "33ac2edd0d4ad1bf68ca44b5c5ea172fd1eaa87631a8faf47b3badd31af3c9a9",
+      "bytes": 714667,
+      "day_of_year": 147,
+      "days_in_year": 365,
+      "days_remaining": 219,
+      "year_progress_percent": 40.27
+    },
+    {
+      "date": "2027-05-28",
+      "path": "archive/2027/wallpaper-2027-05-28.png",
+      "sha256": "9cb326d02bd81116f49c774764203cb9368e52776ef01fad552f1f58fa330522",
+      "bytes": 713895,
+      "day_of_year": 148,
+      "days_in_year": 365,
+      "days_remaining": 218,
+      "year_progress_percent": 40.55
+    },
+    {
+      "date": "2027-05-29",
+      "path": "archive/2027/wallpaper-2027-05-29.png",
+      "sha256": "ee1365f5d5c3a47fb49a29da4b00dbbd2d4f78edf8aacaacc5fa862ab141a0ed",
+      "bytes": 715000,
+      "day_of_year": 149,
+      "days_in_year": 365,
+      "days_remaining": 217,
+      "year_progress_percent": 40.82
+    },
+    {
+      "date": "2027-05-30",
+      "path": "archive/2027/wallpaper-2027-05-30.png",
+      "sha256": "5111cf359ed28b6e9e9d60af49c9c092471eeeab7e7342cdcc3f5da08ea3fe91",
+      "bytes": 708694,
+      "day_of_year": 150,
+      "days_in_year": 365,
+      "days_remaining": 216,
+      "year_progress_percent": 41.1
+    },
+    {
+      "date": "2027-05-31",
+      "path": "archive/2027/wallpaper-2027-05-31.png",
+      "sha256": "2e0417869e95dc32202fc9fba1877d86dd29d9206aeec424fde09b28dca2f1c3",
+      "bytes": 709345,
+      "day_of_year": 151,
+      "days_in_year": 365,
+      "days_remaining": 215,
+      "year_progress_percent": 41.37
+    },
+    {
+      "date": "2027-06-01",
+      "path": "archive/2027/wallpaper-2027-06-01.png",
+      "sha256": "1065fa2b27e31f30746e56655fa2a77b2dc1643ec484ac6641c38a2ed7ff5edd",
+      "bytes": 711204,
+      "day_of_year": 152,
+      "days_in_year": 365,
+      "days_remaining": 214,
+      "year_progress_percent": 41.64
+    },
+    {
+      "date": "2027-06-02",
+      "path": "archive/2027/wallpaper-2027-06-02.png",
+      "sha256": "60494f7f0e45744a874c5f9cad0ffb5886aa17b93386d5d1e788eda2d5276827",
+      "bytes": 711762,
+      "day_of_year": 153,
+      "days_in_year": 365,
+      "days_remaining": 213,
+      "year_progress_percent": 41.92
+    },
+    {
+      "date": "2027-06-03",
+      "path": "archive/2027/wallpaper-2027-06-03.png",
+      "sha256": "7c3d6eaf52fcfa37748b853647899e55179d54b7dd24bba8d191d47b837c2016",
+      "bytes": 711789,
+      "day_of_year": 154,
+      "days_in_year": 365,
+      "days_remaining": 212,
+      "year_progress_percent": 42.19
+    },
+    {
+      "date": "2027-06-04",
+      "path": "archive/2027/wallpaper-2027-06-04.png",
+      "sha256": "4c094585dfae793c8fe16ef0e85d8c1e0327986a0e1ac822f9ec3561f0c69eac",
+      "bytes": 711991,
+      "day_of_year": 155,
+      "days_in_year": 365,
+      "days_remaining": 211,
+      "year_progress_percent": 42.47
+    },
+    {
+      "date": "2027-06-05",
+      "path": "archive/2027/wallpaper-2027-06-05.png",
+      "sha256": "b13010afbfcaa17ba7ed015739fc6213c844cbca191c8412b1f56f2b488edd19",
+      "bytes": 711214,
+      "day_of_year": 156,
+      "days_in_year": 365,
+      "days_remaining": 210,
+      "year_progress_percent": 42.74
+    },
+    {
+      "date": "2027-06-06",
+      "path": "archive/2027/wallpaper-2027-06-06.png",
+      "sha256": "6f40e5edcc65d1f282e4808fc417c45482ecff851cfebcb8457d6ad1e31b2167",
+      "bytes": 714818,
+      "day_of_year": 157,
+      "days_in_year": 365,
+      "days_remaining": 209,
+      "year_progress_percent": 43.01
+    },
+    {
+      "date": "2027-06-07",
+      "path": "archive/2027/wallpaper-2027-06-07.png",
+      "sha256": "e849daba6a9bc88099187df82ab7965421a7ebd8e10b9bcdf8506af2f5635485",
+      "bytes": 714686,
+      "day_of_year": 158,
+      "days_in_year": 365,
+      "days_remaining": 208,
+      "year_progress_percent": 43.29
+    },
+    {
+      "date": "2027-06-08",
+      "path": "archive/2027/wallpaper-2027-06-08.png",
+      "sha256": "b8dd660a2f34ff813afbb79a7d0c067fb189ad31d14e7dd34520c079b13a6e3e",
+      "bytes": 714526,
+      "day_of_year": 159,
+      "days_in_year": 365,
+      "days_remaining": 207,
+      "year_progress_percent": 43.56
+    },
+    {
+      "date": "2027-06-09",
+      "path": "archive/2027/wallpaper-2027-06-09.png",
+      "sha256": "7458943145f889cd6aabdd4fc0e5c7f60a2d1a8f3512aa6eecfcd627a28cf28b",
+      "bytes": 717087,
+      "day_of_year": 160,
+      "days_in_year": 365,
+      "days_remaining": 206,
+      "year_progress_percent": 43.84
+    },
+    {
+      "date": "2027-06-10",
+      "path": "archive/2027/wallpaper-2027-06-10.png",
+      "sha256": "4ba1d6176cb054b54ee8b429582de52d467f74b8d0bfe8a016374db05122027c",
+      "bytes": 711294,
+      "day_of_year": 161,
+      "days_in_year": 365,
+      "days_remaining": 205,
+      "year_progress_percent": 44.11
+    },
+    {
+      "date": "2027-06-11",
+      "path": "archive/2027/wallpaper-2027-06-11.png",
+      "sha256": "1a1b952959edc79bc306b0d6f65d342952958dbd0e2d0ca65c64770e1b3aaf76",
+      "bytes": 711627,
+      "day_of_year": 162,
+      "days_in_year": 365,
+      "days_remaining": 204,
+      "year_progress_percent": 44.38
+    },
+    {
+      "date": "2027-06-12",
+      "path": "archive/2027/wallpaper-2027-06-12.png",
+      "sha256": "bfe410bfc47ba2b996a0d32ea1528c8470c9c18bb3a13a248aa2b91edf476e57",
+      "bytes": 711333,
+      "day_of_year": 163,
+      "days_in_year": 365,
+      "days_remaining": 203,
+      "year_progress_percent": 44.66
+    },
+    {
+      "date": "2027-06-13",
+      "path": "archive/2027/wallpaper-2027-06-13.png",
+      "sha256": "81f3c8349ca2a0d796fbb6c3202854d6e81a8331124dea63970f5845cd94b8dc",
+      "bytes": 713330,
+      "day_of_year": 164,
+      "days_in_year": 365,
+      "days_remaining": 202,
+      "year_progress_percent": 44.93
+    },
+    {
+      "date": "2027-06-14",
+      "path": "archive/2027/wallpaper-2027-06-14.png",
+      "sha256": "c38119a0ad429da92ac51f2d2d602a24b1b13d1c6aef82edd877996ed25e3172",
+      "bytes": 714056,
+      "day_of_year": 165,
+      "days_in_year": 365,
+      "days_remaining": 201,
+      "year_progress_percent": 45.21
+    },
+    {
+      "date": "2027-06-15",
+      "path": "archive/2027/wallpaper-2027-06-15.png",
+      "sha256": "a9f316cf43bf0e96b32df8ab865b58f4a470d3bc28dcc29b95679f0cd6cc87f5",
+      "bytes": 714426,
+      "day_of_year": 166,
+      "days_in_year": 365,
+      "days_remaining": 200,
+      "year_progress_percent": 45.48
+    },
+    {
+      "date": "2027-06-16",
+      "path": "archive/2027/wallpaper-2027-06-16.png",
+      "sha256": "b4f1a62f3572af90ee49a08ebe91e30c09dbf44781a622ce3ce5d4b26de13166",
+      "bytes": 714963,
+      "day_of_year": 167,
+      "days_in_year": 365,
+      "days_remaining": 199,
+      "year_progress_percent": 45.75
+    },
+    {
+      "date": "2027-06-17",
+      "path": "archive/2027/wallpaper-2027-06-17.png",
+      "sha256": "32f76497cbc3cd051bc9d16dddbab506fbfee73f3d9a70f74c4d8974f54c0562",
+      "bytes": 716470,
+      "day_of_year": 168,
+      "days_in_year": 365,
+      "days_remaining": 198,
+      "year_progress_percent": 46.03
+    },
+    {
+      "date": "2027-06-18",
+      "path": "archive/2027/wallpaper-2027-06-18.png",
+      "sha256": "490765e90e33a72d2e2c42fe66ad27b2ebcbd69c0e298d3d25be62f51ddf6920",
+      "bytes": 716703,
+      "day_of_year": 169,
+      "days_in_year": 365,
+      "days_remaining": 197,
+      "year_progress_percent": 46.3
+    },
+    {
+      "date": "2027-06-19",
+      "path": "archive/2027/wallpaper-2027-06-19.png",
+      "sha256": "b3d7f4670cd7150fe070a53c7bdc26bd0981c86647fdb2e0b4a6de234af74af7",
+      "bytes": 716169,
+      "day_of_year": 170,
+      "days_in_year": 365,
+      "days_remaining": 196,
+      "year_progress_percent": 46.58
+    },
+    {
+      "date": "2027-06-20",
+      "path": "archive/2027/wallpaper-2027-06-20.png",
+      "sha256": "fad19d9a7a88d53e9b2f4e85097bea41a84a616791856e714f5bac1da2c12958",
+      "bytes": 716946,
+      "day_of_year": 171,
+      "days_in_year": 365,
+      "days_remaining": 195,
+      "year_progress_percent": 46.85
+    },
+    {
+      "date": "2027-06-21",
+      "path": "archive/2027/wallpaper-2027-06-21.png",
+      "sha256": "fe14d033c91211fd9cdc591dea8307ce7cef3b5e3f1ba50673abf65f5e71c969",
+      "bytes": 710681,
+      "day_of_year": 172,
+      "days_in_year": 365,
+      "days_remaining": 194,
+      "year_progress_percent": 47.12
+    },
+    {
+      "date": "2027-06-22",
+      "path": "archive/2027/wallpaper-2027-06-22.png",
+      "sha256": "237ec6d51dd920794fd8c037073d5ffb6a8966e267d1f22791eea7d60ac179f3",
+      "bytes": 712404,
+      "day_of_year": 173,
+      "days_in_year": 365,
+      "days_remaining": 193,
+      "year_progress_percent": 47.4
+    },
+    {
+      "date": "2027-06-23",
+      "path": "archive/2027/wallpaper-2027-06-23.png",
+      "sha256": "525a3015f33deeb554ae6e3c5d5bb42c68ad060e6b1911085f5ed17b01ee1ee7",
+      "bytes": 710994,
+      "day_of_year": 174,
+      "days_in_year": 365,
+      "days_remaining": 192,
+      "year_progress_percent": 47.67
+    },
+    {
+      "date": "2027-06-24",
+      "path": "archive/2027/wallpaper-2027-06-24.png",
+      "sha256": "a2fb2a70f88883c12499a1c3ded08f96db6b085a59b2580bfac36f82881740c0",
+      "bytes": 712976,
+      "day_of_year": 175,
+      "days_in_year": 365,
+      "days_remaining": 191,
+      "year_progress_percent": 47.95
+    },
+    {
+      "date": "2027-06-25",
+      "path": "archive/2027/wallpaper-2027-06-25.png",
+      "sha256": "dd8ba8b03595ed47922e7f52907c5f87b04bb4e344bb2bfc16ed50453269ef8f",
+      "bytes": 715072,
+      "day_of_year": 176,
+      "days_in_year": 365,
+      "days_remaining": 190,
+      "year_progress_percent": 48.22
+    },
+    {
+      "date": "2027-06-26",
+      "path": "archive/2027/wallpaper-2027-06-26.png",
+      "sha256": "c9bc825961ef204e2dc2239fe6648b6a4a4b0aff08533375fea35cc1f9ca0be6",
+      "bytes": 715644,
+      "day_of_year": 177,
+      "days_in_year": 365,
+      "days_remaining": 189,
+      "year_progress_percent": 48.49
+    },
+    {
+      "date": "2027-06-27",
+      "path": "archive/2027/wallpaper-2027-06-27.png",
+      "sha256": "0442dcb7c0db0814afc89d6c1838829697f296f71eb0e865edace3ddda509b4b",
+      "bytes": 716254,
+      "day_of_year": 178,
+      "days_in_year": 365,
+      "days_remaining": 188,
+      "year_progress_percent": 48.77
+    },
+    {
+      "date": "2027-06-28",
+      "path": "archive/2027/wallpaper-2027-06-28.png",
+      "sha256": "6db5fde57cc0a80b7236c8a9b7f0d100f9dc582800dc419acf4c2f7eaf769611",
+      "bytes": 715884,
+      "day_of_year": 179,
+      "days_in_year": 365,
+      "days_remaining": 187,
+      "year_progress_percent": 49.04
+    },
+    {
+      "date": "2027-06-29",
+      "path": "archive/2027/wallpaper-2027-06-29.png",
+      "sha256": "2805e492bed38863e8956adc21a3fd80a9c24408ec9b6c6dadf5640ad20c0d75",
+      "bytes": 715671,
+      "day_of_year": 180,
+      "days_in_year": 365,
+      "days_remaining": 186,
+      "year_progress_percent": 49.32
+    },
+    {
+      "date": "2027-06-30",
+      "path": "archive/2027/wallpaper-2027-06-30.png",
+      "sha256": "5caeacb4c7f46b1916eac9864c32e8b1f51d32fb9d54ead19ab11213c69aab78",
+      "bytes": 716212,
+      "day_of_year": 181,
+      "days_in_year": 365,
+      "days_remaining": 185,
+      "year_progress_percent": 49.59
+    },
+    {
+      "date": "2027-07-01",
+      "path": "archive/2027/wallpaper-2027-07-01.png",
+      "sha256": "238a8f7bbb5fca0d3412339749604ef0c600d285fea77b292bc656adbeddf07a",
+      "bytes": 714501,
+      "day_of_year": 182,
+      "days_in_year": 365,
+      "days_remaining": 184,
+      "year_progress_percent": 49.86
+    },
+    {
+      "date": "2027-07-02",
+      "path": "archive/2027/wallpaper-2027-07-02.png",
+      "sha256": "e0f53dee6c53d677c948603e480ac17ab0759a8dfc4de4a76825c9eeb026e951",
+      "bytes": 713550,
+      "day_of_year": 183,
+      "days_in_year": 365,
+      "days_remaining": 183,
+      "year_progress_percent": 50.14
+    },
+    {
+      "date": "2027-07-03",
+      "path": "archive/2027/wallpaper-2027-07-03.png",
+      "sha256": "4edb3b4b0bda85fb5dcb740939d759aac08440d361b1678fec175905a12bd98c",
+      "bytes": 714600,
+      "day_of_year": 184,
+      "days_in_year": 365,
+      "days_remaining": 182,
+      "year_progress_percent": 50.41
+    },
+    {
+      "date": "2027-07-04",
+      "path": "archive/2027/wallpaper-2027-07-04.png",
+      "sha256": "b896faf206f73dfc90c9a50f0b6ce81f66b3a414bb8cb38ba6524e8a6e2db683",
+      "bytes": 710570,
+      "day_of_year": 185,
+      "days_in_year": 365,
+      "days_remaining": 181,
+      "year_progress_percent": 50.68
+    },
+    {
+      "date": "2027-07-05",
+      "path": "archive/2027/wallpaper-2027-07-05.png",
+      "sha256": "da596d7a09138157ddfa7e48c3434ff2cba3b2d22aac9459529ab383bc9d8788",
+      "bytes": 711516,
+      "day_of_year": 186,
+      "days_in_year": 365,
+      "days_remaining": 180,
+      "year_progress_percent": 50.96
+    },
+    {
+      "date": "2027-07-06",
+      "path": "archive/2027/wallpaper-2027-07-06.png",
+      "sha256": "270f647d87f3ff5cb821dfdfce3a4da519bdc4487b544ec2428b138c16fdb66e",
+      "bytes": 710299,
+      "day_of_year": 187,
+      "days_in_year": 365,
+      "days_remaining": 179,
+      "year_progress_percent": 51.23
+    },
+    {
+      "date": "2027-07-07",
+      "path": "archive/2027/wallpaper-2027-07-07.png",
+      "sha256": "3e6d677b94504f64d2843c9cf9f9f8b90a79221bacc5eacbd21b961813309d4a",
+      "bytes": 710010,
+      "day_of_year": 188,
+      "days_in_year": 365,
+      "days_remaining": 178,
+      "year_progress_percent": 51.51
+    },
+    {
+      "date": "2027-07-08",
+      "path": "archive/2027/wallpaper-2027-07-08.png",
+      "sha256": "1ffc1ed5dc1ac2ed6259b85ef983656aa77430c4317567c83cd33c38b96c633c",
+      "bytes": 711255,
+      "day_of_year": 189,
+      "days_in_year": 365,
+      "days_remaining": 177,
+      "year_progress_percent": 51.78
+    },
+    {
+      "date": "2027-07-09",
+      "path": "archive/2027/wallpaper-2027-07-09.png",
+      "sha256": "b773df025e70456f77a3ed1314aa1d31da7e989f66ee9615f7faa8fffe05965d",
+      "bytes": 710074,
+      "day_of_year": 190,
+      "days_in_year": 365,
+      "days_remaining": 176,
+      "year_progress_percent": 52.05
+    },
+    {
+      "date": "2027-07-10",
+      "path": "archive/2027/wallpaper-2027-07-10.png",
+      "sha256": "ba88a4a1fdd03d996c06b326ad339a3b9654b5a49225a540b909fc9931fee4cc",
+      "bytes": 712832,
+      "day_of_year": 191,
+      "days_in_year": 365,
+      "days_remaining": 175,
+      "year_progress_percent": 52.33
+    },
+    {
+      "date": "2027-07-11",
+      "path": "archive/2027/wallpaper-2027-07-11.png",
+      "sha256": "5f35efde4ae5df6d1f39921cc732bcaff0608c47107f118784e92eb5e51df14a",
+      "bytes": 714114,
+      "day_of_year": 192,
+      "days_in_year": 365,
+      "days_remaining": 174,
+      "year_progress_percent": 52.6
+    },
+    {
+      "date": "2027-07-12",
+      "path": "archive/2027/wallpaper-2027-07-12.png",
+      "sha256": "694a5f57bceae36d29521c1aedf44a2ff68860471b5f3a520e4fe1f3941dae66",
+      "bytes": 714419,
+      "day_of_year": 193,
+      "days_in_year": 365,
+      "days_remaining": 173,
+      "year_progress_percent": 52.88
+    },
+    {
+      "date": "2027-07-13",
+      "path": "archive/2027/wallpaper-2027-07-13.png",
+      "sha256": "a63fc563cd7ed9cbe12798c554aac962acb12be874f8e58f30d57bbcdcb2abaf",
+      "bytes": 714541,
+      "day_of_year": 194,
+      "days_in_year": 365,
+      "days_remaining": 172,
+      "year_progress_percent": 53.15
+    },
+    {
+      "date": "2027-07-14",
+      "path": "archive/2027/wallpaper-2027-07-14.png",
+      "sha256": "282926bc8b6a1822051c7c40d76cad90da8e885b2e65cde63c4bc7d075d9134a",
+      "bytes": 712655,
+      "day_of_year": 195,
+      "days_in_year": 365,
+      "days_remaining": 171,
+      "year_progress_percent": 53.42
+    },
+    {
+      "date": "2027-07-15",
+      "path": "archive/2027/wallpaper-2027-07-15.png",
+      "sha256": "c6396241bff933bbe5d64b9d26e421a11760c47f1cee3ada176724ee5f160df1",
+      "bytes": 713276,
+      "day_of_year": 196,
+      "days_in_year": 365,
+      "days_remaining": 170,
+      "year_progress_percent": 53.7
+    },
+    {
+      "date": "2027-07-16",
+      "path": "archive/2027/wallpaper-2027-07-16.png",
+      "sha256": "50b38aaee89b164f58bc0c7c9153a4dcf540a6a575fea4e60ef95c0ff8132f34",
+      "bytes": 714884,
+      "day_of_year": 197,
+      "days_in_year": 365,
+      "days_remaining": 169,
+      "year_progress_percent": 53.97
+    },
+    {
+      "date": "2027-07-17",
+      "path": "archive/2027/wallpaper-2027-07-17.png",
+      "sha256": "a33aaccaa50ea21b7a3a13ee4c9c23f4f0e805a5782e0e068cb63f948b632102",
+      "bytes": 712858,
+      "day_of_year": 198,
+      "days_in_year": 365,
+      "days_remaining": 168,
+      "year_progress_percent": 54.25
+    },
+    {
+      "date": "2027-07-18",
+      "path": "archive/2027/wallpaper-2027-07-18.png",
+      "sha256": "67a91ceac2de63ef09167fca322249e68ca4fd6d457f377bad431286df84f941",
+      "bytes": 713598,
+      "day_of_year": 199,
+      "days_in_year": 365,
+      "days_remaining": 167,
+      "year_progress_percent": 54.52
+    },
+    {
+      "date": "2027-07-19",
+      "path": "archive/2027/wallpaper-2027-07-19.png",
+      "sha256": "ec2752dc11db8b75f3228ee0fc3fe0080119342eb9c09c709d99ab5b102f7328",
+      "bytes": 714449,
+      "day_of_year": 200,
+      "days_in_year": 365,
+      "days_remaining": 166,
+      "year_progress_percent": 54.79
+    },
+    {
+      "date": "2027-07-20",
+      "path": "archive/2027/wallpaper-2027-07-20.png",
+      "sha256": "cf510489807bb4562ab2f5350ad88ac340c2d8d85b2ff340924aaad8c9daa980",
+      "bytes": 712934,
+      "day_of_year": 201,
+      "days_in_year": 365,
+      "days_remaining": 165,
+      "year_progress_percent": 55.07
+    },
+    {
+      "date": "2027-07-21",
+      "path": "archive/2027/wallpaper-2027-07-21.png",
+      "sha256": "65520f0d2c8a0bb10197aeaf9255d6083e0e754986f7ec4283c3a01807130e73",
+      "bytes": 716148,
+      "day_of_year": 202,
+      "days_in_year": 365,
+      "days_remaining": 164,
+      "year_progress_percent": 55.34
+    },
+    {
+      "date": "2027-07-22",
+      "path": "archive/2027/wallpaper-2027-07-22.png",
+      "sha256": "261d31bcf2c793e7af71c8788384f6cf8d98505f51b51f5b6fa65a5f1982867b",
+      "bytes": 716616,
+      "day_of_year": 203,
+      "days_in_year": 365,
+      "days_remaining": 163,
+      "year_progress_percent": 55.62
+    },
+    {
+      "date": "2027-07-23",
+      "path": "archive/2027/wallpaper-2027-07-23.png",
+      "sha256": "b877f41f871751ecc6f862c45963a546d4fc79f8e5bbdbdeb06f27dc319a58fe",
+      "bytes": 716560,
+      "day_of_year": 204,
+      "days_in_year": 365,
+      "days_remaining": 162,
+      "year_progress_percent": 55.89
+    },
+    {
+      "date": "2027-07-24",
+      "path": "archive/2027/wallpaper-2027-07-24.png",
+      "sha256": "ec67b047c1ff1fa844398e0da5304101ccf15a2f6e70517419d30cfd706c9996",
+      "bytes": 716392,
+      "day_of_year": 205,
+      "days_in_year": 365,
+      "days_remaining": 161,
+      "year_progress_percent": 56.16
+    },
+    {
+      "date": "2027-07-25",
+      "path": "archive/2027/wallpaper-2027-07-25.png",
+      "sha256": "631d032f5090c78334eb7476dcdb845b9a445559f1534efcc85007f2307c5413",
+      "bytes": 713629,
+      "day_of_year": 206,
+      "days_in_year": 365,
+      "days_remaining": 160,
+      "year_progress_percent": 56.44
+    },
+    {
+      "date": "2027-07-26",
+      "path": "archive/2027/wallpaper-2027-07-26.png",
+      "sha256": "b04a34dea3e683b98f355417746bcea5d8daac9dd1406d4e49d93b846ae8a4b3",
+      "bytes": 715656,
+      "day_of_year": 207,
+      "days_in_year": 365,
+      "days_remaining": 159,
+      "year_progress_percent": 56.71
+    },
+    {
+      "date": "2027-07-27",
+      "path": "archive/2027/wallpaper-2027-07-27.png",
+      "sha256": "7c6de7ca8925244140fad860988cfc4b19a33203de961520e6066dacaad9c038",
+      "bytes": 715249,
+      "day_of_year": 208,
+      "days_in_year": 365,
+      "days_remaining": 158,
+      "year_progress_percent": 56.99
+    },
+    {
+      "date": "2027-07-28",
+      "path": "archive/2027/wallpaper-2027-07-28.png",
+      "sha256": "d943420bafc1d5c68a0e7ba8cac11a7b0a2a1fabd6a0ce0c943fe27bc9dc3bdd",
+      "bytes": 715724,
+      "day_of_year": 209,
+      "days_in_year": 365,
+      "days_remaining": 157,
+      "year_progress_percent": 57.26
+    },
+    {
+      "date": "2027-07-29",
+      "path": "archive/2027/wallpaper-2027-07-29.png",
+      "sha256": "ed7c8b34f64f61c736e06ff980139dc1cbec53d1e3a6680c0c98e20f2ac35d6f",
+      "bytes": 715269,
+      "day_of_year": 210,
+      "days_in_year": 365,
+      "days_remaining": 156,
+      "year_progress_percent": 57.53
+    },
+    {
+      "date": "2027-07-30",
+      "path": "archive/2027/wallpaper-2027-07-30.png",
+      "sha256": "9e12fafa9a2e83da6b9ff2164a9dd506538d4add8ebe7afc62121ef910d96a72",
+      "bytes": 716575,
+      "day_of_year": 211,
+      "days_in_year": 365,
+      "days_remaining": 155,
+      "year_progress_percent": 57.81
+    },
+    {
+      "date": "2027-07-31",
+      "path": "archive/2027/wallpaper-2027-07-31.png",
+      "sha256": "3a0572d70f5f6884bfa0c0d1c9a2af6bda80fff0abaa6d368d0b600277ccf9da",
+      "bytes": 716679,
+      "day_of_year": 212,
+      "days_in_year": 365,
+      "days_remaining": 154,
+      "year_progress_percent": 58.08
+    },
+    {
+      "date": "2027-08-01",
+      "path": "archive/2027/wallpaper-2027-08-01.png",
+      "sha256": "4ba093f09e3f07d45f132182a79285b330f41abb8654bcb8b56b43080d3ccb1f",
+      "bytes": 716867,
+      "day_of_year": 213,
+      "days_in_year": 365,
+      "days_remaining": 153,
+      "year_progress_percent": 58.36
+    },
+    {
+      "date": "2027-08-02",
+      "path": "archive/2027/wallpaper-2027-08-02.png",
+      "sha256": "1ebfac1f472f56a44beaeb1652211f36c1bfe3dddd631e45c67d9a9221c3b778",
+      "bytes": 717649,
+      "day_of_year": 214,
+      "days_in_year": 365,
+      "days_remaining": 152,
+      "year_progress_percent": 58.63
+    },
+    {
+      "date": "2027-08-03",
+      "path": "archive/2027/wallpaper-2027-08-03.png",
+      "sha256": "159a7f67eb4f8a4ca9a43534790f8ed07f0bc1dadf28be1665a42212b1033285",
+      "bytes": 717507,
+      "day_of_year": 215,
+      "days_in_year": 365,
+      "days_remaining": 151,
+      "year_progress_percent": 58.9
+    },
+    {
+      "date": "2027-08-04",
+      "path": "archive/2027/wallpaper-2027-08-04.png",
+      "sha256": "e93c49b871d3ffbe9326582731b39e6bd1204426e8088426a83c36a3662d289c",
+      "bytes": 716490,
+      "day_of_year": 216,
+      "days_in_year": 365,
+      "days_remaining": 150,
+      "year_progress_percent": 59.18
+    },
+    {
+      "date": "2027-08-05",
+      "path": "archive/2027/wallpaper-2027-08-05.png",
+      "sha256": "3b70dec67b560dbcdff967d7c9d206b51504a8fee0fb18f76579e964c52b3c2b",
+      "bytes": 716308,
+      "day_of_year": 217,
+      "days_in_year": 365,
+      "days_remaining": 149,
+      "year_progress_percent": 59.45
+    },
+    {
+      "date": "2027-08-06",
+      "path": "archive/2027/wallpaper-2027-08-06.png",
+      "sha256": "efc2caea2e55300cbdb57e38128534b1c9d22736d0d943821c4a08d79d67b832",
+      "bytes": 717666,
+      "day_of_year": 218,
+      "days_in_year": 365,
+      "days_remaining": 148,
+      "year_progress_percent": 59.73
+    },
+    {
+      "date": "2027-08-07",
+      "path": "archive/2027/wallpaper-2027-08-07.png",
+      "sha256": "a727753de82193e02edc3edf9e382471caaed0d112b1a2942b3c3c04d29eee37",
+      "bytes": 717273,
+      "day_of_year": 219,
+      "days_in_year": 365,
+      "days_remaining": 147,
+      "year_progress_percent": 60.0
+    },
+    {
+      "date": "2027-08-08",
+      "path": "archive/2027/wallpaper-2027-08-08.png",
+      "sha256": "4521c1d493b544b8613d510f28e2bc31719f8045590529893dc0fb443d199b15",
+      "bytes": 717956,
+      "day_of_year": 220,
+      "days_in_year": 365,
+      "days_remaining": 146,
+      "year_progress_percent": 60.27
+    },
+    {
+      "date": "2027-08-09",
+      "path": "archive/2027/wallpaper-2027-08-09.png",
+      "sha256": "91872a1a3c0bfd95a4da4d5323d8647f220188aed4180f3b0b85c2ec040928c3",
+      "bytes": 716697,
+      "day_of_year": 221,
+      "days_in_year": 365,
+      "days_remaining": 145,
+      "year_progress_percent": 60.55
+    },
+    {
+      "date": "2027-08-10",
+      "path": "archive/2027/wallpaper-2027-08-10.png",
+      "sha256": "eb9bb0ebbcfbe16b07682d8645ccf7d6eebfdb8b03ea020049a760ae32a9a23d",
+      "bytes": 718495,
+      "day_of_year": 222,
+      "days_in_year": 365,
+      "days_remaining": 144,
+      "year_progress_percent": 60.82
+    },
+    {
+      "date": "2027-08-11",
+      "path": "archive/2027/wallpaper-2027-08-11.png",
+      "sha256": "ca5870e5bc94601adfba07a7d0fee594b42a63c2fc27854fa1788ef2eb6a0b20",
+      "bytes": 715408,
+      "day_of_year": 223,
+      "days_in_year": 365,
+      "days_remaining": 143,
+      "year_progress_percent": 61.1
+    },
+    {
+      "date": "2027-08-12",
+      "path": "archive/2027/wallpaper-2027-08-12.png",
+      "sha256": "7cc9eb971fc6641e94f879a2d54db117a4d911b5693a1238c664dc5ef2d1ba16",
+      "bytes": 717140,
+      "day_of_year": 224,
+      "days_in_year": 365,
+      "days_remaining": 142,
+      "year_progress_percent": 61.37
+    },
+    {
+      "date": "2027-08-13",
+      "path": "archive/2027/wallpaper-2027-08-13.png",
+      "sha256": "2d0c584adc45e26432489d519840d693179af74ac0146e0632420daefb11443c",
+      "bytes": 717560,
+      "day_of_year": 225,
+      "days_in_year": 365,
+      "days_remaining": 141,
+      "year_progress_percent": 61.64
+    },
+    {
+      "date": "2027-08-14",
+      "path": "archive/2027/wallpaper-2027-08-14.png",
+      "sha256": "70fb4ec5a33e69d16d1fe6a282696f2d207a7c5b5069384c20295f0cb49bbcc8",
+      "bytes": 717843,
+      "day_of_year": 226,
+      "days_in_year": 365,
+      "days_remaining": 140,
+      "year_progress_percent": 61.92
+    },
+    {
+      "date": "2027-08-15",
+      "path": "archive/2027/wallpaper-2027-08-15.png",
+      "sha256": "6c6db46592ae1d58d1b62afe4ca1f5e217884f079401c73de7f41e993a70d347",
+      "bytes": 717221,
+      "day_of_year": 227,
+      "days_in_year": 365,
+      "days_remaining": 139,
+      "year_progress_percent": 62.19
+    },
+    {
+      "date": "2027-08-16",
+      "path": "archive/2027/wallpaper-2027-08-16.png",
+      "sha256": "f6a3a7ba700e259d057762f4560d5e78a6452ea695c757b5610acf9cf21941f8",
+      "bytes": 717383,
+      "day_of_year": 228,
+      "days_in_year": 365,
+      "days_remaining": 138,
+      "year_progress_percent": 62.47
+    },
+    {
+      "date": "2027-08-17",
+      "path": "archive/2027/wallpaper-2027-08-17.png",
+      "sha256": "c6119568174a84647f8b02a7edaff75c57e5a43dcce93904deb1be673e5665f1",
+      "bytes": 717922,
+      "day_of_year": 229,
+      "days_in_year": 365,
+      "days_remaining": 137,
+      "year_progress_percent": 62.74
+    },
+    {
+      "date": "2027-08-18",
+      "path": "archive/2027/wallpaper-2027-08-18.png",
+      "sha256": "cf22733cf6611b600aec9e3e0e9dcd79be44857ffc7baf69fb8500b7e0a85a5b",
+      "bytes": 719130,
+      "day_of_year": 230,
+      "days_in_year": 365,
+      "days_remaining": 136,
+      "year_progress_percent": 63.01
+    },
+    {
+      "date": "2027-08-19",
+      "path": "archive/2027/wallpaper-2027-08-19.png",
+      "sha256": "b0f13c422ae4f207ece17238e03030ca4b2f9993521184d0859b929d6526393c",
+      "bytes": 719209,
+      "day_of_year": 231,
+      "days_in_year": 365,
+      "days_remaining": 135,
+      "year_progress_percent": 63.29
+    },
+    {
+      "date": "2027-08-20",
+      "path": "archive/2027/wallpaper-2027-08-20.png",
+      "sha256": "fd0df613ea2db247f05eb95693f75515e92d4666edfabd1de7d279f27ca9acef",
+      "bytes": 719443,
+      "day_of_year": 232,
+      "days_in_year": 365,
+      "days_remaining": 134,
+      "year_progress_percent": 63.56
+    },
+    {
+      "date": "2027-08-21",
+      "path": "archive/2027/wallpaper-2027-08-21.png",
+      "sha256": "766a8f585b57943f43ec54088ee870fea4872641ee88402d481157be3aba570d",
+      "bytes": 719283,
+      "day_of_year": 233,
+      "days_in_year": 365,
+      "days_remaining": 133,
+      "year_progress_percent": 63.84
+    },
+    {
+      "date": "2027-08-22",
+      "path": "archive/2027/wallpaper-2027-08-22.png",
+      "sha256": "f1300dfa214a1f1c95f51a36679b4b5523703deed87d9bd369a92e3dab381b0a",
+      "bytes": 717002,
+      "day_of_year": 234,
+      "days_in_year": 365,
+      "days_remaining": 132,
+      "year_progress_percent": 64.11
+    },
+    {
+      "date": "2027-08-23",
+      "path": "archive/2027/wallpaper-2027-08-23.png",
+      "sha256": "08d4de3bc338db02fcee1d4c26da62732fc6746b735832c3a19d80e13dbecf68",
+      "bytes": 716122,
+      "day_of_year": 235,
+      "days_in_year": 365,
+      "days_remaining": 131,
+      "year_progress_percent": 64.38
+    },
+    {
+      "date": "2027-08-24",
+      "path": "archive/2027/wallpaper-2027-08-24.png",
+      "sha256": "69550d327ae7b34cd01fa01737355b0be4b4eb6b34c92264c2174b561ad2157d",
+      "bytes": 716697,
+      "day_of_year": 236,
+      "days_in_year": 365,
+      "days_remaining": 130,
+      "year_progress_percent": 64.66
+    },
+    {
+      "date": "2027-08-25",
+      "path": "archive/2027/wallpaper-2027-08-25.png",
+      "sha256": "15828636968d8ccdf9ebc95a5c61572cde5f9734a5bd1d5057c88985377ee522",
+      "bytes": 717346,
+      "day_of_year": 237,
+      "days_in_year": 365,
+      "days_remaining": 129,
+      "year_progress_percent": 64.93
+    },
+    {
+      "date": "2027-08-26",
+      "path": "archive/2027/wallpaper-2027-08-26.png",
+      "sha256": "f0d37f8f9d3d3947ad1f15d603c3ead619d12eed0aff8dbdb06d3d34f4d72708",
+      "bytes": 717619,
+      "day_of_year": 238,
+      "days_in_year": 365,
+      "days_remaining": 128,
+      "year_progress_percent": 65.21
+    },
+    {
+      "date": "2027-08-27",
+      "path": "archive/2027/wallpaper-2027-08-27.png",
+      "sha256": "e6d790afe5c4576523e10a8b5cd3eea3cd9284daad8220b39f7b1e527d7164fb",
+      "bytes": 718133,
+      "day_of_year": 239,
+      "days_in_year": 365,
+      "days_remaining": 127,
+      "year_progress_percent": 65.48
+    },
+    {
+      "date": "2027-08-28",
+      "path": "archive/2027/wallpaper-2027-08-28.png",
+      "sha256": "6953e692ecc5855a69a40a1ab43782e9b884a9b9f18f3d55f6124affedfb1601",
+      "bytes": 718755,
+      "day_of_year": 240,
+      "days_in_year": 365,
+      "days_remaining": 126,
+      "year_progress_percent": 65.75
+    },
+    {
+      "date": "2027-08-29",
+      "path": "archive/2027/wallpaper-2027-08-29.png",
+      "sha256": "7e0ad0372e0f3312dcbc38124293f2a734c612e30891c297344dc8c058b8e945",
+      "bytes": 718208,
+      "day_of_year": 241,
+      "days_in_year": 365,
+      "days_remaining": 125,
+      "year_progress_percent": 66.03
+    },
+    {
+      "date": "2027-08-30",
+      "path": "archive/2027/wallpaper-2027-08-30.png",
+      "sha256": "c6c23c6e33724c9f29daee389986b667d1869402cd98692fc3fcdd1550237c8d",
+      "bytes": 718631,
+      "day_of_year": 242,
+      "days_in_year": 365,
+      "days_remaining": 124,
+      "year_progress_percent": 66.3
+    },
+    {
+      "date": "2027-08-31",
+      "path": "archive/2027/wallpaper-2027-08-31.png",
+      "sha256": "c3e87de88ca049c730fd066928f46938e7b1f4284a1638edf6666ba9dc768709",
+      "bytes": 718623,
+      "day_of_year": 243,
+      "days_in_year": 365,
+      "days_remaining": 123,
+      "year_progress_percent": 66.58
+    },
+    {
+      "date": "2027-09-01",
+      "path": "archive/2027/wallpaper-2027-09-01.png",
+      "sha256": "9d67ce89d6f3d78ddd5d9fd6482abd0dd1128194303ec7f23e4cd0b85bfaff8a",
+      "bytes": 718155,
+      "day_of_year": 244,
+      "days_in_year": 365,
+      "days_remaining": 122,
+      "year_progress_percent": 66.85
+    },
+    {
+      "date": "2027-09-02",
+      "path": "archive/2027/wallpaper-2027-09-02.png",
+      "sha256": "dd81166d8d7b113cdcd0d93e79c3c2e8e119ceb0a926001c47208a24682f8023",
+      "bytes": 716082,
+      "day_of_year": 245,
+      "days_in_year": 365,
+      "days_remaining": 121,
+      "year_progress_percent": 67.12
+    },
+    {
+      "date": "2027-09-03",
+      "path": "archive/2027/wallpaper-2027-09-03.png",
+      "sha256": "d957ba2193060898fc5356d63ef5ec234480b4789d59949ecfcac883c704adfd",
+      "bytes": 715384,
+      "day_of_year": 246,
+      "days_in_year": 365,
+      "days_remaining": 120,
+      "year_progress_percent": 67.4
+    },
+    {
+      "date": "2027-09-04",
+      "path": "archive/2027/wallpaper-2027-09-04.png",
+      "sha256": "8cf1df1532e697c1b006e10f81280d03d54bb5ee7b571a54da6f834fe4658fe7",
+      "bytes": 716362,
+      "day_of_year": 247,
+      "days_in_year": 365,
+      "days_remaining": 119,
+      "year_progress_percent": 67.67
+    },
+    {
+      "date": "2027-09-05",
+      "path": "archive/2027/wallpaper-2027-09-05.png",
+      "sha256": "544c7c4b56a00b36ddffcb11644af483de9be144868b20d653b27d7a5a70083f",
+      "bytes": 717951,
+      "day_of_year": 248,
+      "days_in_year": 365,
+      "days_remaining": 118,
+      "year_progress_percent": 67.95
+    },
+    {
+      "date": "2027-09-06",
+      "path": "archive/2027/wallpaper-2027-09-06.png",
+      "sha256": "7d28fadf30f2a9293a8150a7c6674f705d3bf0f992ff441a1886dbd8d6751363",
+      "bytes": 716607,
+      "day_of_year": 249,
+      "days_in_year": 365,
+      "days_remaining": 117,
+      "year_progress_percent": 68.22
+    },
+    {
+      "date": "2027-09-07",
+      "path": "archive/2027/wallpaper-2027-09-07.png",
+      "sha256": "246685cb8d502b694bf6dec64e8bae4d4ad396227af06e00f9ee1882978b834f",
+      "bytes": 715997,
+      "day_of_year": 250,
+      "days_in_year": 365,
+      "days_remaining": 116,
+      "year_progress_percent": 68.49
+    },
+    {
+      "date": "2027-09-08",
+      "path": "archive/2027/wallpaper-2027-09-08.png",
+      "sha256": "e3339b64f3d67a71d7d9fd04b1e7d019e61d41c1c144891e2420967a05c90d8f",
+      "bytes": 717488,
+      "day_of_year": 251,
+      "days_in_year": 365,
+      "days_remaining": 115,
+      "year_progress_percent": 68.77
+    },
+    {
+      "date": "2027-09-09",
+      "path": "archive/2027/wallpaper-2027-09-09.png",
+      "sha256": "0db7d77b310da98662819eef7d3927ce4257d2bf0c42f8354faa3ac4ff234815",
+      "bytes": 717785,
+      "day_of_year": 252,
+      "days_in_year": 365,
+      "days_remaining": 114,
+      "year_progress_percent": 69.04
+    },
+    {
+      "date": "2027-09-10",
+      "path": "archive/2027/wallpaper-2027-09-10.png",
+      "sha256": "85edecb40b1bbad02588f195eb6978f40ed769d0b9f8cf1035fc02ea9488cb12",
+      "bytes": 719473,
+      "day_of_year": 253,
+      "days_in_year": 365,
+      "days_remaining": 113,
+      "year_progress_percent": 69.32
+    },
+    {
+      "date": "2027-09-11",
+      "path": "archive/2027/wallpaper-2027-09-11.png",
+      "sha256": "2d36c212ed144f12d3f22baeb85728a1888189a5c5364dfd2a872201e59870db",
+      "bytes": 719496,
+      "day_of_year": 254,
+      "days_in_year": 365,
+      "days_remaining": 112,
+      "year_progress_percent": 69.59
+    },
+    {
+      "date": "2027-09-12",
+      "path": "archive/2027/wallpaper-2027-09-12.png",
+      "sha256": "7173c3e76b0fb386374245d0cd7bcb9be19a7d38cbb28b7647852af311f9de00",
+      "bytes": 718995,
+      "day_of_year": 255,
+      "days_in_year": 365,
+      "days_remaining": 111,
+      "year_progress_percent": 69.86
+    },
+    {
+      "date": "2027-09-13",
+      "path": "archive/2027/wallpaper-2027-09-13.png",
+      "sha256": "cb269a38a1c4c725fc5cd59aa7ba94dae59be5e25dc843833e1a11cc12ec84ca",
+      "bytes": 714867,
+      "day_of_year": 256,
+      "days_in_year": 365,
+      "days_remaining": 110,
+      "year_progress_percent": 70.14
+    },
+    {
+      "date": "2027-09-14",
+      "path": "archive/2027/wallpaper-2027-09-14.png",
+      "sha256": "31f27df3322f9dc40e5b524bb9d0bfff781a2c543175377c793a021047bf138e",
+      "bytes": 715933,
+      "day_of_year": 257,
+      "days_in_year": 365,
+      "days_remaining": 109,
+      "year_progress_percent": 70.41
+    },
+    {
+      "date": "2027-09-15",
+      "path": "archive/2027/wallpaper-2027-09-15.png",
+      "sha256": "0c958f26119f0161836a643d47976d50eb34abf7f0909a7138f3d992602d9448",
+      "bytes": 714763,
+      "day_of_year": 258,
+      "days_in_year": 365,
+      "days_remaining": 108,
+      "year_progress_percent": 70.68
+    },
+    {
+      "date": "2027-09-16",
+      "path": "archive/2027/wallpaper-2027-09-16.png",
+      "sha256": "89dada440601975228838666a6d465570ab822b49039ae9b070e00ae3eea9613",
+      "bytes": 713716,
+      "day_of_year": 259,
+      "days_in_year": 365,
+      "days_remaining": 107,
+      "year_progress_percent": 70.96
+    },
+    {
+      "date": "2027-09-17",
+      "path": "archive/2027/wallpaper-2027-09-17.png",
+      "sha256": "a3526c9217e394f0d23571d9e3b205c1d2e0632be9d6c8cb78aafb2f14fa9645",
+      "bytes": 714765,
+      "day_of_year": 260,
+      "days_in_year": 365,
+      "days_remaining": 106,
+      "year_progress_percent": 71.23
+    },
+    {
+      "date": "2027-09-18",
+      "path": "archive/2027/wallpaper-2027-09-18.png",
+      "sha256": "a414dfc7b14637f8ca9d925ffbc08e7854b21acce709d0650d8839ab4b66c4a9",
+      "bytes": 715428,
+      "day_of_year": 261,
+      "days_in_year": 365,
+      "days_remaining": 105,
+      "year_progress_percent": 71.51
+    },
+    {
+      "date": "2027-09-19",
+      "path": "archive/2027/wallpaper-2027-09-19.png",
+      "sha256": "31287094b4c8b3ddad0922377f9c798bfa5a818bd55d454f3c6548c93b954748",
+      "bytes": 716470,
+      "day_of_year": 262,
+      "days_in_year": 365,
+      "days_remaining": 104,
+      "year_progress_percent": 71.78
+    },
+    {
+      "date": "2027-09-20",
+      "path": "archive/2027/wallpaper-2027-09-20.png",
+      "sha256": "9878b773f2dda8d264fd6bc8e1badcd5bb6de3342036e2a6bcebcf81f0d64ae0",
+      "bytes": 715434,
+      "day_of_year": 263,
+      "days_in_year": 365,
+      "days_remaining": 103,
+      "year_progress_percent": 72.05
+    },
+    {
+      "date": "2027-09-21",
+      "path": "archive/2027/wallpaper-2027-09-21.png",
+      "sha256": "6931c0b645dc1a47863ff1e84fd597197308e2f8e2fef1a1fab7fe496235003a",
+      "bytes": 716751,
+      "day_of_year": 264,
+      "days_in_year": 365,
+      "days_remaining": 102,
+      "year_progress_percent": 72.33
+    },
+    {
+      "date": "2027-09-22",
+      "path": "archive/2027/wallpaper-2027-09-22.png",
+      "sha256": "3aa4dc93a775e862aa4b86a77d95d31e8c80dfbc430340c198e22002e9cf65ed",
+      "bytes": 717085,
+      "day_of_year": 265,
+      "days_in_year": 365,
+      "days_remaining": 101,
+      "year_progress_percent": 72.6
+    },
+    {
+      "date": "2027-09-23",
+      "path": "archive/2027/wallpaper-2027-09-23.png",
+      "sha256": "bbb99ff44ecb724a4c43d47343b6a500172f61abe7f1d9722da9ff1013849b33",
+      "bytes": 717415,
+      "day_of_year": 266,
+      "days_in_year": 365,
+      "days_remaining": 100,
+      "year_progress_percent": 72.88
+    },
+    {
+      "date": "2027-09-24",
+      "path": "archive/2027/wallpaper-2027-09-24.png",
+      "sha256": "1f2b08a609617a45acf437b7c1e91ad35a638f4be07a3f31075afd7c3bf1b443",
+      "bytes": 718670,
+      "day_of_year": 267,
+      "days_in_year": 365,
+      "days_remaining": 99,
+      "year_progress_percent": 73.15
+    },
+    {
+      "date": "2027-09-25",
+      "path": "archive/2027/wallpaper-2027-09-25.png",
+      "sha256": "38176b77f29daffb34656bc914c440fd3b62e3d07f52197632dcd0a0f4f48f30",
+      "bytes": 719243,
+      "day_of_year": 268,
+      "days_in_year": 365,
+      "days_remaining": 98,
+      "year_progress_percent": 73.42
+    },
+    {
+      "date": "2027-09-26",
+      "path": "archive/2027/wallpaper-2027-09-26.png",
+      "sha256": "8a5177db547d911c15573ca90696c477590a0e4651b656bdc825369b575f8c1b",
+      "bytes": 718266,
+      "day_of_year": 269,
+      "days_in_year": 365,
+      "days_remaining": 97,
+      "year_progress_percent": 73.7
+    },
+    {
+      "date": "2027-09-27",
+      "path": "archive/2027/wallpaper-2027-09-27.png",
+      "sha256": "33305b70510d406c3a9ccde5e7ec2283ec41220ac63754893455676c09e9bd1e",
+      "bytes": 717999,
+      "day_of_year": 270,
+      "days_in_year": 365,
+      "days_remaining": 96,
+      "year_progress_percent": 73.97
+    },
+    {
+      "date": "2027-09-28",
+      "path": "archive/2027/wallpaper-2027-09-28.png",
+      "sha256": "df8dd5f62f6b1d39754c9fa7707e7d5813ee76074161b16ef4496b67904a885c",
+      "bytes": 716498,
+      "day_of_year": 271,
+      "days_in_year": 365,
+      "days_remaining": 95,
+      "year_progress_percent": 74.25
+    },
+    {
+      "date": "2027-09-29",
+      "path": "archive/2027/wallpaper-2027-09-29.png",
+      "sha256": "126f1ae05adf6f5381ee5c8d70c2ad78078acd1cd8dabbbd541f7f2421cb2b78",
+      "bytes": 716089,
+      "day_of_year": 272,
+      "days_in_year": 365,
+      "days_remaining": 94,
+      "year_progress_percent": 74.52
+    },
+    {
+      "date": "2027-09-30",
+      "path": "archive/2027/wallpaper-2027-09-30.png",
+      "sha256": "18d8a179fab94fcd2906b6a369c96053a35a40b4ac90926824976ac048626151",
+      "bytes": 717641,
+      "day_of_year": 273,
+      "days_in_year": 365,
+      "days_remaining": 93,
+      "year_progress_percent": 74.79
+    },
+    {
+      "date": "2027-10-01",
+      "path": "archive/2027/wallpaper-2027-10-01.png",
+      "sha256": "b8ce97b03296e176cf7643c9902558a5f44a126a35543f4d42d5b27f5f263301",
+      "bytes": 715740,
+      "day_of_year": 274,
+      "days_in_year": 365,
+      "days_remaining": 92,
+      "year_progress_percent": 75.07
+    },
+    {
+      "date": "2027-10-02",
+      "path": "archive/2027/wallpaper-2027-10-02.png",
+      "sha256": "768374577c7dcb00189434b0b8d5ee3eb0e31bc999368656ece7b550e4e07f1d",
+      "bytes": 718924,
+      "day_of_year": 275,
+      "days_in_year": 365,
+      "days_remaining": 91,
+      "year_progress_percent": 75.34
+    },
+    {
+      "date": "2027-10-03",
+      "path": "archive/2027/wallpaper-2027-10-03.png",
+      "sha256": "8a2c2636f12f2b3c94d0ca28d51f0bd48f5b1dd55b1e46a42b6612864f085ec1",
+      "bytes": 719636,
+      "day_of_year": 276,
+      "days_in_year": 365,
+      "days_remaining": 90,
+      "year_progress_percent": 75.62
+    },
+    {
+      "date": "2027-10-04",
+      "path": "archive/2027/wallpaper-2027-10-04.png",
+      "sha256": "b24db4cef3979070fda5b1818fd245802898f0be5656664cbeda44446c4960e2",
+      "bytes": 719833,
+      "day_of_year": 277,
+      "days_in_year": 365,
+      "days_remaining": 89,
+      "year_progress_percent": 75.89
+    },
+    {
+      "date": "2027-10-05",
+      "path": "archive/2027/wallpaper-2027-10-05.png",
+      "sha256": "97bdcfda700a3a9250eae7767450c87d7fb50629365143d1ab859a166d63d092",
+      "bytes": 718750,
+      "day_of_year": 278,
+      "days_in_year": 365,
+      "days_remaining": 88,
+      "year_progress_percent": 76.16
+    },
+    {
+      "date": "2027-10-06",
+      "path": "archive/2027/wallpaper-2027-10-06.png",
+      "sha256": "d1cad7375c3d8d4cb8487821e8e3478254f726ccaf9b06439a8515dd9972fe52",
+      "bytes": 718166,
+      "day_of_year": 279,
+      "days_in_year": 365,
+      "days_remaining": 87,
+      "year_progress_percent": 76.44
+    },
+    {
+      "date": "2027-10-07",
+      "path": "archive/2027/wallpaper-2027-10-07.png",
+      "sha256": "1783bf426ee38dff6efe1c431c573af4ecdf40245caf2c6d95d8ba075d225f62",
+      "bytes": 719253,
+      "day_of_year": 280,
+      "days_in_year": 365,
+      "days_remaining": 86,
+      "year_progress_percent": 76.71
+    },
+    {
+      "date": "2027-10-08",
+      "path": "archive/2027/wallpaper-2027-10-08.png",
+      "sha256": "8fb3b3b72e446089fca9a71128e16b3651a599139283e101e90dc3f0d71a9a82",
+      "bytes": 717557,
+      "day_of_year": 281,
+      "days_in_year": 365,
+      "days_remaining": 85,
+      "year_progress_percent": 76.99
+    },
+    {
+      "date": "2027-10-09",
+      "path": "archive/2027/wallpaper-2027-10-09.png",
+      "sha256": "5f97d11c53c7fdde00ef6bf8914003e54306228d7613dd9a171bb453e5c2ca17",
+      "bytes": 717253,
+      "day_of_year": 282,
+      "days_in_year": 365,
+      "days_remaining": 84,
+      "year_progress_percent": 77.26
+    },
+    {
+      "date": "2027-10-10",
+      "path": "archive/2027/wallpaper-2027-10-10.png",
+      "sha256": "f16edaa848d5119098ecf4e1b387095c53c30a989f7d2da78d53f84fab49db09",
+      "bytes": 716380,
+      "day_of_year": 283,
+      "days_in_year": 365,
+      "days_remaining": 83,
+      "year_progress_percent": 77.53
+    },
+    {
+      "date": "2027-10-11",
+      "path": "archive/2027/wallpaper-2027-10-11.png",
+      "sha256": "dbbd6dafa8b5e4b5fed0df97ceaed0755229b099d54e6a7c867b42f14447ab76",
+      "bytes": 720086,
+      "day_of_year": 284,
+      "days_in_year": 365,
+      "days_remaining": 82,
+      "year_progress_percent": 77.81
+    },
+    {
+      "date": "2027-10-12",
+      "path": "archive/2027/wallpaper-2027-10-12.png",
+      "sha256": "c0316955663854c8e0d9aafd041de9474fa43a7f7a64e0d1700822dee8f881d3",
+      "bytes": 719218,
+      "day_of_year": 285,
+      "days_in_year": 365,
+      "days_remaining": 81,
+      "year_progress_percent": 78.08
+    },
+    {
+      "date": "2027-10-13",
+      "path": "archive/2027/wallpaper-2027-10-13.png",
+      "sha256": "73387db438cfc928442e5405500a457250bf114f1366ca4900cf187800adab4b",
+      "bytes": 720456,
+      "day_of_year": 286,
+      "days_in_year": 365,
+      "days_remaining": 80,
+      "year_progress_percent": 78.36
+    },
+    {
+      "date": "2027-10-14",
+      "path": "archive/2027/wallpaper-2027-10-14.png",
+      "sha256": "d670930971d23dd89cfe99519cb1f29dbc2e97187ad94678185792013b4fcbdb",
+      "bytes": 722938,
+      "day_of_year": 287,
+      "days_in_year": 365,
+      "days_remaining": 79,
+      "year_progress_percent": 78.63
+    },
+    {
+      "date": "2027-10-15",
+      "path": "archive/2027/wallpaper-2027-10-15.png",
+      "sha256": "fbe438a293e4eb27eb1653554a9388e4f29bd8528595202d04f2c7a0cc52666e",
+      "bytes": 723476,
+      "day_of_year": 288,
+      "days_in_year": 365,
+      "days_remaining": 78,
+      "year_progress_percent": 78.9
+    },
+    {
+      "date": "2027-10-16",
+      "path": "archive/2027/wallpaper-2027-10-16.png",
+      "sha256": "d56a0565ae89c7fda79b077c390c2a6e67474ed5891b493437dfc8e0d6c2985b",
+      "bytes": 724050,
+      "day_of_year": 289,
+      "days_in_year": 365,
+      "days_remaining": 77,
+      "year_progress_percent": 79.18
+    },
+    {
+      "date": "2027-10-17",
+      "path": "archive/2027/wallpaper-2027-10-17.png",
+      "sha256": "e147ac64951e20702b25ca5b443e1a8f4a540a151ec9a2d8433b19507b898faa",
+      "bytes": 722771,
+      "day_of_year": 290,
+      "days_in_year": 365,
+      "days_remaining": 76,
+      "year_progress_percent": 79.45
+    },
+    {
+      "date": "2027-10-18",
+      "path": "archive/2027/wallpaper-2027-10-18.png",
+      "sha256": "14c3462f8cdb241a5f6041e1b1bb1cb9deae7826df3cd62c8d109bb56408ccb2",
+      "bytes": 721172,
+      "day_of_year": 291,
+      "days_in_year": 365,
+      "days_remaining": 75,
+      "year_progress_percent": 79.73
+    },
+    {
+      "date": "2027-10-19",
+      "path": "archive/2027/wallpaper-2027-10-19.png",
+      "sha256": "1f8b1fef87c254cb73437d77622bcc0d4971610b54bfbf2fcee37f04eabebf8b",
+      "bytes": 726380,
+      "day_of_year": 292,
+      "days_in_year": 365,
+      "days_remaining": 74,
+      "year_progress_percent": 80.0
+    },
+    {
+      "date": "2027-10-20",
+      "path": "archive/2027/wallpaper-2027-10-20.png",
+      "sha256": "93ebefc92b368a2e06887789f39cdead9f39ac7ff13c220e1c5121d38c991375",
+      "bytes": 726593,
+      "day_of_year": 293,
+      "days_in_year": 365,
+      "days_remaining": 73,
+      "year_progress_percent": 80.27
+    },
+    {
+      "date": "2027-10-21",
+      "path": "archive/2027/wallpaper-2027-10-21.png",
+      "sha256": "2261c3e43727cc7c9a82aa2c03776aac1be53bb09e2fe104a3065ea0a378d711",
+      "bytes": 725698,
+      "day_of_year": 294,
+      "days_in_year": 365,
+      "days_remaining": 72,
+      "year_progress_percent": 80.55
+    },
+    {
+      "date": "2027-10-22",
+      "path": "archive/2027/wallpaper-2027-10-22.png",
+      "sha256": "fe90c095070fbc32ec300195ae3654e2e11f282b9ab7a2b2f64046a672c909f5",
+      "bytes": 726992,
+      "day_of_year": 295,
+      "days_in_year": 365,
+      "days_remaining": 71,
+      "year_progress_percent": 80.82
+    },
+    {
+      "date": "2027-10-23",
+      "path": "archive/2027/wallpaper-2027-10-23.png",
+      "sha256": "d98967de2f8e95d506661fa4e8c7bc484dc3f4a7516b5180756147d3b4900d1d",
+      "bytes": 722200,
+      "day_of_year": 296,
+      "days_in_year": 365,
+      "days_remaining": 70,
+      "year_progress_percent": 81.1
+    },
+    {
+      "date": "2027-10-24",
+      "path": "archive/2027/wallpaper-2027-10-24.png",
+      "sha256": "2263364f63dc01b137b355969f7f12ec38f4186437f1ec86fabfdd774e49e966",
+      "bytes": 722361,
+      "day_of_year": 297,
+      "days_in_year": 365,
+      "days_remaining": 69,
+      "year_progress_percent": 81.37
+    },
+    {
+      "date": "2027-10-25",
+      "path": "archive/2027/wallpaper-2027-10-25.png",
+      "sha256": "a6162dfa9628817977fe282396cf56d71b9a38089760802e947f87ffc73f15b2",
+      "bytes": 725354,
+      "day_of_year": 298,
+      "days_in_year": 365,
+      "days_remaining": 68,
+      "year_progress_percent": 81.64
+    },
+    {
+      "date": "2027-10-26",
+      "path": "archive/2027/wallpaper-2027-10-26.png",
+      "sha256": "f751f3c3e4dfc9869aa1a6475ac4f18898e00da8aff74a9b1a7e040cfdd8de65",
+      "bytes": 725188,
+      "day_of_year": 299,
+      "days_in_year": 365,
+      "days_remaining": 67,
+      "year_progress_percent": 81.92
+    },
+    {
+      "date": "2027-10-27",
+      "path": "archive/2027/wallpaper-2027-10-27.png",
+      "sha256": "e299d85d75e01011f575e69764977450453c28a3ff85a75bc31772cc583a3845",
+      "bytes": 726036,
+      "day_of_year": 300,
+      "days_in_year": 365,
+      "days_remaining": 66,
+      "year_progress_percent": 82.19
+    },
+    {
+      "date": "2027-10-28",
+      "path": "archive/2027/wallpaper-2027-10-28.png",
+      "sha256": "488aa68a2cd47a00e031085c0515e632ef0237c6f169d98b5f343e9a55ca2016",
+      "bytes": 727308,
+      "day_of_year": 301,
+      "days_in_year": 365,
+      "days_remaining": 65,
+      "year_progress_percent": 82.47
+    },
+    {
+      "date": "2027-10-29",
+      "path": "archive/2027/wallpaper-2027-10-29.png",
+      "sha256": "1ea7f2e35433214feaafb060472b46843e6e7dfd54ee1ec513a3b8d4ec4dbdaa",
+      "bytes": 726526,
+      "day_of_year": 302,
+      "days_in_year": 365,
+      "days_remaining": 64,
+      "year_progress_percent": 82.74
+    },
+    {
+      "date": "2027-10-30",
+      "path": "archive/2027/wallpaper-2027-10-30.png",
+      "sha256": "98dc0a45f66c6cda19f8ab848e187d6e1819cdc92c718dde842a51938562cfc9",
+      "bytes": 729623,
+      "day_of_year": 303,
+      "days_in_year": 365,
+      "days_remaining": 63,
+      "year_progress_percent": 83.01
+    },
+    {
+      "date": "2027-10-31",
+      "path": "archive/2027/wallpaper-2027-10-31.png",
+      "sha256": "3dea7e069d472d2dd5c8bd0d8ae008a191ef2e8f4cbe00612ce7973e77f24166",
+      "bytes": 730331,
+      "day_of_year": 304,
+      "days_in_year": 365,
+      "days_remaining": 62,
+      "year_progress_percent": 83.29
+    },
+    {
+      "date": "2027-11-01",
+      "path": "archive/2027/wallpaper-2027-11-01.png",
+      "sha256": "4423068d58e9800a41fb1320cbd8d9acaf210785d6de24e7c794c5b8d3096222",
+      "bytes": 730811,
+      "day_of_year": 305,
+      "days_in_year": 365,
+      "days_remaining": 61,
+      "year_progress_percent": 83.56
+    },
+    {
+      "date": "2027-11-02",
+      "path": "archive/2027/wallpaper-2027-11-02.png",
+      "sha256": "49568969443fbdd9f833dc821444f7a5fefaa3a6f761d0ac5a4e219ce7b51169",
+      "bytes": 731433,
+      "day_of_year": 306,
+      "days_in_year": 365,
+      "days_remaining": 60,
+      "year_progress_percent": 83.84
+    },
+    {
+      "date": "2027-11-03",
+      "path": "archive/2027/wallpaper-2027-11-03.png",
+      "sha256": "18bd6cef0ad2e80856636a7410d8f8c7f9a567f1ca79396e2bc7bd02b6d9f266",
+      "bytes": 726668,
+      "day_of_year": 307,
+      "days_in_year": 365,
+      "days_remaining": 59,
+      "year_progress_percent": 84.11
+    },
+    {
+      "date": "2027-11-04",
+      "path": "archive/2027/wallpaper-2027-11-04.png",
+      "sha256": "4af5e9e33aa7f1fe4934969c6094ff89e93d5cba77d3e11b9a2731a06eeb3a56",
+      "bytes": 728601,
+      "day_of_year": 308,
+      "days_in_year": 365,
+      "days_remaining": 58,
+      "year_progress_percent": 84.38
+    },
+    {
+      "date": "2027-11-05",
+      "path": "archive/2027/wallpaper-2027-11-05.png",
+      "sha256": "66b811efe7ff62a0948c0ff4a930a60980b4ab4b800afb8fe73d9857004d7405",
+      "bytes": 727739,
+      "day_of_year": 309,
+      "days_in_year": 365,
+      "days_remaining": 57,
+      "year_progress_percent": 84.66
+    },
+    {
+      "date": "2027-11-06",
+      "path": "archive/2027/wallpaper-2027-11-06.png",
+      "sha256": "6a65cc9aae6d3f61ffa284f25fd4ffb8bb5cc4ee3f7d05a02af509e8438c0af4",
+      "bytes": 730013,
+      "day_of_year": 310,
+      "days_in_year": 365,
+      "days_remaining": 56,
+      "year_progress_percent": 84.93
+    },
+    {
+      "date": "2027-11-07",
+      "path": "archive/2027/wallpaper-2027-11-07.png",
+      "sha256": "8f766c36718bf721b40929a1d825d0a188feadc27d0e38e0cac37972bc096c8a",
+      "bytes": 729917,
+      "day_of_year": 311,
+      "days_in_year": 365,
+      "days_remaining": 55,
+      "year_progress_percent": 85.21
+    },
+    {
+      "date": "2027-11-08",
+      "path": "archive/2027/wallpaper-2027-11-08.png",
+      "sha256": "38579d0cc6c2976f98c8936f50e7a322ce4c18fc281db793c28b1d6976c1b6e1",
+      "bytes": 728469,
+      "day_of_year": 312,
+      "days_in_year": 365,
+      "days_remaining": 54,
+      "year_progress_percent": 85.48
+    },
+    {
+      "date": "2027-11-09",
+      "path": "archive/2027/wallpaper-2027-11-09.png",
+      "sha256": "2344987e1caa2b883cb520304c6198f2a6a89f30a20413c58e70f40e222587ca",
+      "bytes": 731182,
+      "day_of_year": 313,
+      "days_in_year": 365,
+      "days_remaining": 53,
+      "year_progress_percent": 85.75
+    },
+    {
+      "date": "2027-11-10",
+      "path": "archive/2027/wallpaper-2027-11-10.png",
+      "sha256": "b48de012eca9c72d24db6fc980a7175a5e5b547abf004fcaef7f2d1e935b1baa",
+      "bytes": 730591,
+      "day_of_year": 314,
+      "days_in_year": 365,
+      "days_remaining": 52,
+      "year_progress_percent": 86.03
+    },
+    {
+      "date": "2027-11-11",
+      "path": "archive/2027/wallpaper-2027-11-11.png",
+      "sha256": "732ddf30d5bfa28a5563dd22e0db5e535ebf5003d4699e8d89529d62566e6933",
+      "bytes": 731704,
+      "day_of_year": 315,
+      "days_in_year": 365,
+      "days_remaining": 51,
+      "year_progress_percent": 86.3
+    },
+    {
+      "date": "2027-11-12",
+      "path": "archive/2027/wallpaper-2027-11-12.png",
+      "sha256": "482fbced73292f965753c0412653c6dcb97a92ea211c4c39dd75307fdafdc298",
+      "bytes": 727498,
+      "day_of_year": 316,
+      "days_in_year": 365,
+      "days_remaining": 50,
+      "year_progress_percent": 86.58
+    },
+    {
+      "date": "2027-11-13",
+      "path": "archive/2027/wallpaper-2027-11-13.png",
+      "sha256": "4cda80d3e4d7fda461545f9bd0643f3aac69365da878323fa68e647e63f0cbc3",
+      "bytes": 725707,
+      "day_of_year": 317,
+      "days_in_year": 365,
+      "days_remaining": 49,
+      "year_progress_percent": 86.85
+    },
+    {
+      "date": "2027-11-14",
+      "path": "archive/2027/wallpaper-2027-11-14.png",
+      "sha256": "edf52589dc6a43315612a0bec660fd10753cefc76bec00703844a9983da3906c",
+      "bytes": 726373,
+      "day_of_year": 318,
+      "days_in_year": 365,
+      "days_remaining": 48,
+      "year_progress_percent": 87.12
+    },
+    {
+      "date": "2027-11-15",
+      "path": "archive/2027/wallpaper-2027-11-15.png",
+      "sha256": "d53330cb19ab52c2bd958553c40b9dfe49dc55d974396fc1ccd33c553e8a5e6d",
+      "bytes": 726749,
+      "day_of_year": 319,
+      "days_in_year": 365,
+      "days_remaining": 47,
+      "year_progress_percent": 87.4
+    },
+    {
+      "date": "2027-11-16",
+      "path": "archive/2027/wallpaper-2027-11-16.png",
+      "sha256": "9a8b9e3c0971cfb9f47484d86a008c6790b8748b5789a477e169e1c2dd0a7c67",
+      "bytes": 720924,
+      "day_of_year": 320,
+      "days_in_year": 365,
+      "days_remaining": 46,
+      "year_progress_percent": 87.67
+    },
+    {
+      "date": "2027-11-17",
+      "path": "archive/2027/wallpaper-2027-11-17.png",
+      "sha256": "37a7539ba312fd304e208cd0acbd687828aff6d391c15fcec56aedca54e1cdf6",
+      "bytes": 723971,
+      "day_of_year": 321,
+      "days_in_year": 365,
+      "days_remaining": 45,
+      "year_progress_percent": 87.95
+    },
+    {
+      "date": "2027-11-18",
+      "path": "archive/2027/wallpaper-2027-11-18.png",
+      "sha256": "3f9f400e3c4d64dd9b62340ed16e5fddd6b04bbe621da2912028c00ebc19e097",
+      "bytes": 730493,
+      "day_of_year": 322,
+      "days_in_year": 365,
+      "days_remaining": 44,
+      "year_progress_percent": 88.22
+    },
+    {
+      "date": "2027-11-19",
+      "path": "archive/2027/wallpaper-2027-11-19.png",
+      "sha256": "0a03ecb801de2310fb0019cb6c5d6dba02f8f7a53e0ea1fd0bb8af8d2049b24c",
+      "bytes": 724740,
+      "day_of_year": 323,
+      "days_in_year": 365,
+      "days_remaining": 43,
+      "year_progress_percent": 88.49
+    },
+    {
+      "date": "2027-11-20",
+      "path": "archive/2027/wallpaper-2027-11-20.png",
+      "sha256": "2cef44b01a902d1166f06579e760134af8468e32866c7fac19bb41dab4086cb9",
+      "bytes": 724906,
+      "day_of_year": 324,
+      "days_in_year": 365,
+      "days_remaining": 42,
+      "year_progress_percent": 88.77
+    },
+    {
+      "date": "2027-11-21",
+      "path": "archive/2027/wallpaper-2027-11-21.png",
+      "sha256": "f274ba2ef868024bb9de853a5aa4f8c209094aecc876236ab310b03ba70938e9",
+      "bytes": 725350,
+      "day_of_year": 325,
+      "days_in_year": 365,
+      "days_remaining": 41,
+      "year_progress_percent": 89.04
+    },
+    {
+      "date": "2027-11-22",
+      "path": "archive/2027/wallpaper-2027-11-22.png",
+      "sha256": "e4000ebe5ef6f78f2568a6e4ce662d11d29298ecf2e4384aab9e1eb69022ecd5",
+      "bytes": 727963,
+      "day_of_year": 326,
+      "days_in_year": 365,
+      "days_remaining": 40,
+      "year_progress_percent": 89.32
+    },
+    {
+      "date": "2027-11-23",
+      "path": "archive/2027/wallpaper-2027-11-23.png",
+      "sha256": "9465f8cb0bf58e010563a9fb501cf3a17beee528e5719bc04ac6d071c0347d4e",
+      "bytes": 726386,
+      "day_of_year": 327,
+      "days_in_year": 365,
+      "days_remaining": 39,
+      "year_progress_percent": 89.59
+    },
+    {
+      "date": "2027-11-24",
+      "path": "archive/2027/wallpaper-2027-11-24.png",
+      "sha256": "a4d83ec1d9bf48dfa72daa12f251a47b8cea40c4abe63010993d6754400641b0",
+      "bytes": 726412,
+      "day_of_year": 328,
+      "days_in_year": 365,
+      "days_remaining": 38,
+      "year_progress_percent": 89.86
+    },
+    {
+      "date": "2027-11-25",
+      "path": "archive/2027/wallpaper-2027-11-25.png",
+      "sha256": "3b2f2ef85886bca0288f872bf40b8a111b459f5454acdf5653c6b0e7465fa780",
+      "bytes": 728846,
+      "day_of_year": 329,
+      "days_in_year": 365,
+      "days_remaining": 37,
+      "year_progress_percent": 90.14
+    },
+    {
+      "date": "2027-11-26",
+      "path": "archive/2027/wallpaper-2027-11-26.png",
+      "sha256": "73be220587940a503e978eb443f7f2712113a085bf9c539dcdcad80f7403b5ff",
+      "bytes": 725903,
+      "day_of_year": 330,
+      "days_in_year": 365,
+      "days_remaining": 36,
+      "year_progress_percent": 90.41
+    },
+    {
+      "date": "2027-11-27",
+      "path": "archive/2027/wallpaper-2027-11-27.png",
+      "sha256": "dbfc71a639818f2ddf12993e65e12a3ebd03a51f9e6c171ee9dcf0076c6ba2a2",
+      "bytes": 725913,
+      "day_of_year": 331,
+      "days_in_year": 365,
+      "days_remaining": 35,
+      "year_progress_percent": 90.68
+    },
+    {
+      "date": "2027-11-28",
+      "path": "archive/2027/wallpaper-2027-11-28.png",
+      "sha256": "e92fb9bb41879597280eb2907d92b81ddbd053fa099550ccfc350acf74abd9e4",
+      "bytes": 723781,
+      "day_of_year": 332,
+      "days_in_year": 365,
+      "days_remaining": 34,
+      "year_progress_percent": 90.96
+    },
+    {
+      "date": "2027-11-29",
+      "path": "archive/2027/wallpaper-2027-11-29.png",
+      "sha256": "af1839a6651c28559fd3c23783b805180d33b30c06d2dc7fb59d6f7884e7cfaf",
+      "bytes": 727960,
+      "day_of_year": 333,
+      "days_in_year": 365,
+      "days_remaining": 33,
+      "year_progress_percent": 91.23
+    },
+    {
+      "date": "2027-11-30",
+      "path": "archive/2027/wallpaper-2027-11-30.png",
+      "sha256": "696a9d51e8c2e6cd75dcd87ac14ae88ab5cb10c6653f72088e21422fbc92810b",
+      "bytes": 724456,
+      "day_of_year": 334,
+      "days_in_year": 365,
+      "days_remaining": 32,
+      "year_progress_percent": 91.51
+    },
+    {
+      "date": "2027-12-01",
+      "path": "archive/2027/wallpaper-2027-12-01.png",
+      "sha256": "01f08f4e7e5a1d122006a39f265f1badacc34cedd118ca450d5f94f294d2570f",
+      "bytes": 724229,
+      "day_of_year": 335,
+      "days_in_year": 365,
+      "days_remaining": 31,
+      "year_progress_percent": 91.78
+    },
+    {
+      "date": "2027-12-02",
+      "path": "archive/2027/wallpaper-2027-12-02.png",
+      "sha256": "5dd9214b2c16b59a3c854c0b5ba56648660546a270bbf50a433542de1d6fcf3c",
+      "bytes": 729827,
+      "day_of_year": 336,
+      "days_in_year": 365,
+      "days_remaining": 30,
+      "year_progress_percent": 92.05
+    },
+    {
+      "date": "2027-12-03",
+      "path": "archive/2027/wallpaper-2027-12-03.png",
+      "sha256": "0087a37d3827baee13d41f550bce3e4704eb6143810e8616a95b47b88dea855a",
+      "bytes": 726895,
+      "day_of_year": 337,
+      "days_in_year": 365,
+      "days_remaining": 29,
+      "year_progress_percent": 92.33
+    },
+    {
+      "date": "2027-12-04",
+      "path": "archive/2027/wallpaper-2027-12-04.png",
+      "sha256": "45adcfcc19a4492ef476a135aeaac8d858fed7e40f48e62a2fbb53e789031a58",
+      "bytes": 726814,
+      "day_of_year": 338,
+      "days_in_year": 365,
+      "days_remaining": 28,
+      "year_progress_percent": 92.6
+    },
+    {
+      "date": "2027-12-05",
+      "path": "archive/2027/wallpaper-2027-12-05.png",
+      "sha256": "3f84ca265ea4ae4ff98e0cf7720a4d19f15a443be17694fede43479123f7808d",
+      "bytes": 726737,
+      "day_of_year": 339,
+      "days_in_year": 365,
+      "days_remaining": 27,
+      "year_progress_percent": 92.88
+    },
+    {
+      "date": "2027-12-06",
+      "path": "archive/2027/wallpaper-2027-12-06.png",
+      "sha256": "862aabaa2869cfa494ca8afd277fc6ea80fec1e64ab2d58bed50d008ac4f86bf",
+      "bytes": 726452,
+      "day_of_year": 340,
+      "days_in_year": 365,
+      "days_remaining": 26,
+      "year_progress_percent": 93.15
+    },
+    {
+      "date": "2027-12-07",
+      "path": "archive/2027/wallpaper-2027-12-07.png",
+      "sha256": "abde8a1e575202a10f915ffef3553295bbc84b971b83f20449711d62739f1ed5",
+      "bytes": 725847,
+      "day_of_year": 341,
+      "days_in_year": 365,
+      "days_remaining": 25,
+      "year_progress_percent": 93.42
+    },
+    {
+      "date": "2027-12-08",
+      "path": "archive/2027/wallpaper-2027-12-08.png",
+      "sha256": "61fa677ea273b19b7efec8b7f15802e9000345f6ed170c0173caa996277facf3",
+      "bytes": 724950,
+      "day_of_year": 342,
+      "days_in_year": 365,
+      "days_remaining": 24,
+      "year_progress_percent": 93.7
+    },
+    {
+      "date": "2027-12-09",
+      "path": "archive/2027/wallpaper-2027-12-09.png",
+      "sha256": "8e92f0da67ffc0ef69e7f67d9572c6755844bc59657e89d43531af42faa65844",
+      "bytes": 727072,
+      "day_of_year": 343,
+      "days_in_year": 365,
+      "days_remaining": 23,
+      "year_progress_percent": 93.97
+    },
+    {
+      "date": "2027-12-10",
+      "path": "archive/2027/wallpaper-2027-12-10.png",
+      "sha256": "4789e387027db753df5c50c285578ab41682c83fa4e5bcaedbd6c02ff5e32c1e",
+      "bytes": 723701,
+      "day_of_year": 344,
+      "days_in_year": 365,
+      "days_remaining": 22,
+      "year_progress_percent": 94.25
+    },
+    {
+      "date": "2027-12-11",
+      "path": "archive/2027/wallpaper-2027-12-11.png",
+      "sha256": "600978223d8f846cd156b9cd0d943dda3226c3f81c47e7996a828bd6eacbc952",
+      "bytes": 725822,
+      "day_of_year": 345,
+      "days_in_year": 365,
+      "days_remaining": 21,
+      "year_progress_percent": 94.52
+    },
+    {
+      "date": "2027-12-12",
+      "path": "archive/2027/wallpaper-2027-12-12.png",
+      "sha256": "2e88bbfc2a9120b322a2377c1e90bee8e7b20dfc0ebe6fe5f725b2155375cae1",
+      "bytes": 725240,
+      "day_of_year": 346,
+      "days_in_year": 365,
+      "days_remaining": 20,
+      "year_progress_percent": 94.79
+    },
+    {
+      "date": "2027-12-13",
+      "path": "archive/2027/wallpaper-2027-12-13.png",
+      "sha256": "61cfec6b44b5e2e6cf446d3d0d2e82873e629c976d64737f8918479d74eb1736",
+      "bytes": 724065,
+      "day_of_year": 347,
+      "days_in_year": 365,
+      "days_remaining": 19,
+      "year_progress_percent": 95.07
+    },
+    {
+      "date": "2027-12-14",
+      "path": "archive/2027/wallpaper-2027-12-14.png",
+      "sha256": "2d9c64a66f7d7a8821d304d2a86d72407eddb0556069862cbe111d2f33d7db2b",
+      "bytes": 728051,
+      "day_of_year": 348,
+      "days_in_year": 365,
+      "days_remaining": 18,
+      "year_progress_percent": 95.34
+    },
+    {
+      "date": "2027-12-15",
+      "path": "archive/2027/wallpaper-2027-12-15.png",
+      "sha256": "0a946358fb98248fd2ac20cc5812062e5315c980b0a72453d276408173ed2d38",
+      "bytes": 725894,
+      "day_of_year": 349,
+      "days_in_year": 365,
+      "days_remaining": 17,
+      "year_progress_percent": 95.62
+    },
+    {
+      "date": "2027-12-16",
+      "path": "archive/2027/wallpaper-2027-12-16.png",
+      "sha256": "53e3e0ccb309ab4e77117cf7bd48248fd27069cca420b7601d063965e70d73df",
+      "bytes": 726286,
+      "day_of_year": 350,
+      "days_in_year": 365,
+      "days_remaining": 16,
+      "year_progress_percent": 95.89
+    },
+    {
+      "date": "2027-12-17",
+      "path": "archive/2027/wallpaper-2027-12-17.png",
+      "sha256": "2a34657c279af84c4a420a3af3c43ec6a60f7ecd331769997f444db73f59015c",
+      "bytes": 726388,
+      "day_of_year": 351,
+      "days_in_year": 365,
+      "days_remaining": 15,
+      "year_progress_percent": 96.16
+    },
+    {
+      "date": "2027-12-18",
+      "path": "archive/2027/wallpaper-2027-12-18.png",
+      "sha256": "cec5fe0070de4090ef2c4942839c2256da2ed056b244022b0409bd90eb99f128",
+      "bytes": 727153,
+      "day_of_year": 352,
+      "days_in_year": 365,
+      "days_remaining": 14,
+      "year_progress_percent": 96.44
+    },
+    {
+      "date": "2027-12-19",
+      "path": "archive/2027/wallpaper-2027-12-19.png",
+      "sha256": "7880684b740edc5643d3d0d5ae82d4cf23817093f66b9bd6bf6fd63879f2cb64",
+      "bytes": 726709,
+      "day_of_year": 353,
+      "days_in_year": 365,
+      "days_remaining": 13,
+      "year_progress_percent": 96.71
+    },
+    {
+      "date": "2027-12-20",
+      "path": "archive/2027/wallpaper-2027-12-20.png",
+      "sha256": "8eaa32e37bebd842420e6a85dbe41ee89f37fc9b7768cf181ecff5dcd33b49c6",
+      "bytes": 726642,
+      "day_of_year": 354,
+      "days_in_year": 365,
+      "days_remaining": 12,
+      "year_progress_percent": 96.99
+    },
+    {
+      "date": "2027-12-21",
+      "path": "archive/2027/wallpaper-2027-12-21.png",
+      "sha256": "b629a749b7cf04a92dc46b3eca7f86bc2347a7fddb9588f6bbc6be30da05f0f7",
+      "bytes": 727049,
+      "day_of_year": 355,
+      "days_in_year": 365,
+      "days_remaining": 11,
+      "year_progress_percent": 97.26
+    },
+    {
+      "date": "2027-12-22",
+      "path": "archive/2027/wallpaper-2027-12-22.png",
+      "sha256": "264596cc0dccb6ff56099c9068cc8755a4fb5b934b58b9a31372736155520d4d",
+      "bytes": 726530,
+      "day_of_year": 356,
+      "days_in_year": 365,
+      "days_remaining": 10,
+      "year_progress_percent": 97.53
+    },
+    {
+      "date": "2027-12-23",
+      "path": "archive/2027/wallpaper-2027-12-23.png",
+      "sha256": "a9e8c1e90fb5173e74d581ada88f550d47011965583178c9afbda9062f4a9e89",
+      "bytes": 730608,
+      "day_of_year": 357,
+      "days_in_year": 365,
+      "days_remaining": 9,
+      "year_progress_percent": 97.81
+    },
+    {
+      "date": "2027-12-24",
+      "path": "archive/2027/wallpaper-2027-12-24.png",
+      "sha256": "13aac0e8a08419530aceb2b7871e2b12a867a1e14247e15a6eb956f775f070eb",
+      "bytes": 729645,
+      "day_of_year": 358,
+      "days_in_year": 365,
+      "days_remaining": 8,
+      "year_progress_percent": 98.08
+    }
+  ]
+}
